@@ -17,6 +17,25 @@
 .learning-help{display:flex;flex-wrap:wrap;align-items:flex-start;gap:.55rem;margin-top:.8rem}
 .support{margin-top:.45rem}.support summary,.term .support summary{display:list-item;min-height:44px;width:fit-content;padding:.55rem .65rem;color:var(--accent);font-weight:650;cursor:pointer;border:1px solid var(--line);border-radius:10px;list-style-position:inside}
 .support[open]{width:100%}.support>div{padding:.4rem .65rem}.translated{color:var(--muted)}.card-example{display:grid;gap:.2rem;margin-top:.45rem}.review-example:not(:empty){margin-top:.65rem}
+
+.quiz-answered{margin-top:.65rem}
+.quiz-answered summary{cursor:pointer;min-height:44px;display:list-item;padding:.55rem .1rem;color:var(--accent)}
+@media(max-width:739px){
+  main:has(.quiz-running){padding-block:.65rem}
+  .quiz-heading h1{font-size:1.25rem;margin-bottom:.55rem}
+  .quiz-heading .lead{display:none}
+  .quiz-panel{padding:.75rem;line-height:1.35}
+  .quiz-panel .quiz-progress{display:block;margin:.35rem 0 .6rem}
+  .quiz-panel .question{font-size:1.2rem;margin-top:.25rem}
+  .quiz-panel .choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem;margin-top:.65rem}
+  .quiz-panel .choices button{min-width:0;overflow-wrap:anywhere;min-height:44px;padding:.45rem .55rem}
+  .quiz-panel .learning-help{gap:.35rem;margin-top:.35rem}
+  .quiz-panel .support{margin-top:.15rem}
+  .quiz-panel .support>div{padding:.35rem .1rem}
+  .quiz-panel .feedback{margin-top:.55rem;padding:.65rem}
+  .quiz-panel .space,.quiz-exit{margin-top:.55rem}
+  .quiz-next button{width:100%}
+}
 </style>
 </head>
 <body>
@@ -291,7 +310,7 @@ function renderQuiz() {
     : done ? sentenceExample(q.explanation) : support('Vinkki', hint);
   const choices = q.options.map((value,i) => `<button type="button" data-answer="${i}"${q.kind === 'kaannos' ? ` lang="${quiz.language}"` : ''}${done ? ` disabled class="${value === q.answer ? 'correct' : value === quiz.selected ? 'bad' : ''}"` : ''}>${esc(value)}</button>`).join('');
   const detail = q.kind === 'kaannos' ? `<p>Oikea käännös <strong lang="${quiz.language}">${esc(q.answer)}</strong></p>` : `<p>Oikea vastaus <strong>${esc(q.answer)}</strong></p><p>${esc(q.explanation)}</p>`;
-  main.innerHTML = title + `<section class="panel"><div class="muted">${quiz.index+1} / ${quiz.questions.length}</div><progress class="quiz-progress" max="${quiz.questions.length}" value="${quiz.index + Number(done)}" aria-label="Eteneminen"></progress><p class="muted">${kinds[q.kind]}</p><h2 class="question" tabindex="-1">${esc(q.text)}</h2><div class="choices">${choices}</div><div class="learning-help">${quizSupport}</div>${done ? `<div class="feedback${correct ? '' : ' bad'}" tabindex="-1" role="status"><strong>${correct ? 'Oikein' : 'Väärin'}</strong>${detail}</div><div class="actions space">${button('next-question',quiz.index+1===quiz.questions.length ? 'Näytä tulos' : 'Seuraava kysymys', true)}</div>` : ''}</section><div class="space">${button('new-quiz','Valitse toinen harjoitus')}</div>`;
+  main.innerHTML = `<div class="quiz-running"><div class="quiz-heading">${title}</div><section class="panel quiz-panel"><div class="muted">${quiz.index+1} / ${quiz.questions.length}</div><progress class="quiz-progress" max="${quiz.questions.length}" value="${quiz.index + Number(done)}" aria-label="Eteneminen"></progress><p class="muted">${kinds[q.kind]}</p><h2 class="question" tabindex="-1">${esc(q.text)}</h2>${done ? `<details class="quiz-answered"><summary>Näytä vastausvaihtoehdot</summary><div class="choices">${choices}</div></details>` : `<div class="choices">${choices}</div>`}<div class="learning-help">${quizSupport}</div>${done ? `<div class="feedback${correct ? '' : ' bad'}" tabindex="-1" role="status"><strong>${correct ? 'Oikein' : 'Väärin'}</strong>${detail}</div><div class="actions space quiz-next">${button('next-question',quiz.index+1===quiz.questions.length ? 'Näytä tulos' : 'Seuraava kysymys', true)}</div>` : ''}</section><div class="space quiz-exit">${button('new-quiz','Valitse toinen harjoitus')}</div></div>`;
 }
 function answer(index) {
   if (!quiz || quiz.selected !== null) return;
@@ -304,7 +323,7 @@ function answer(index) {
     updateStats(q.id,{streak,due:previous.due && streak < 2});
   } else updateStats(q.id,{errors:previous.errors+1,streak:0,due:true});
   renderQuiz();
-  query('.feedback').focus();
+  query('.feedback').focus({preventScroll:true});
 }
 function renderReview() {
   const savedEntries = [...state.progress].filter(([id])=>byId.has(id));
