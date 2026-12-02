@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f6f3">
+<meta name="description" content="Harjoittele sanastoa, verbirektioita ja nominien taivutusta. Valmistaudu Suomen kieli 1 -kokeeseen.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<title>SuomiOpas – Valmentava B1–B2</title>
+<style>__STYLE__</style>
+</head>
+<body>
+<header class="top"><div class="frame bar">
+<a href="#sanastot" class="brand" aria-label="SuomiOpas, sanastot"><span class="mark" aria-hidden="true">S</span><strong>SuomiOpas</strong></a>
+<div class="tools"><label class="sr" for="language">Käännöskieli</label><select id="language" aria-label="Käännöskieli"><option value="en" lang="en">English</option><option value="ru" lang="ru">Русский</option><option value="uk" lang="uk">Українська</option></select><button id="theme" class="icon" type="button" aria-label="Vaihda tummaan teemaan">☾</button></div>
+</div></header>
+<div class="frame layout">
+<nav class="nav" aria-label="Päävalikko">
+<a href="#sanastot">Sanastot</a><a href="#rektiot">Rektiot</a><a href="#kortit">Kortit</a><a href="#harjoitukset">Harjoitukset</a><a href="#kertaus">Kertaus</a>
+</nav>
+<main id="main" tabindex="-1"></main>
+</div>
+<dialog id="welcome" aria-labelledby="welcome-title">
+<div class="dialog-inner"><span class="mark" aria-hidden="true">S</span><h2 id="welcome-title">Valitse käännöskieli</h2><p>Sovelluksen kieli on suomi. Voit vaihtaa käännöskielen myöhemmin ylävalikosta.</p><div class="welcome-actions"><button class="primary" data-language="en" lang="en">English</button><button data-language="ru" lang="ru">Русский</button><button data-language="uk" lang="uk">Українська</button></div></div>
+</dialog>
+<dialog id="study-help" aria-labelledby="study-help-title"><div class="dialog-inner"><div class="exam-meta"><h2 id="study-help-title">Ohje</h2><button id="study-help-close" type="button">Sulje</button></div><div id="study-help-body"></div></div></dialog>
+<script id="lexicon" type="application/json">__LEXICON__</script>
+<script id="learning-help" type="application/json">__LEARNING_HELP__</script>
+<script>__APP__</script>
+</body>
+</html>
