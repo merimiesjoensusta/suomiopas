@@ -6,13 +6,13 @@ const root=path.join(__dirname,'..');
 const page = fs.readFileSync(path.join(root,'index.html'),'utf8');
 const data = page.match(/id="lexicon" type="application\/json">(.*?)<\/script>/s)[1];
 const records = JSON.parse(data);
-assert.equal(records.length,352);
+assert.equal(records.length,439);
 assert.equal(records.filter(x=>x.core).length,46);
 assert.ok(records.every(x=>x.fi && x.en.length && x.ru.length));
 const store={};
 const nodes = new Map();
 const element = sel => {
- if(!nodes.has(sel)) nodes.set(sel,{value:'',innerHTML:'',textContent:'',setAttribute(){},addEventListener(){},focus(){},showModal(){this.open=true},close(){this.open=false}});
+ if(!nodes.has(sel)) nodes.set(sel,{value:'',innerHTML:'',textContent:'',events:{},setAttribute(){},addEventListener(type,fn){(this.events[type]??=[]).push(fn)},focus(){},showModal(){this.open=true},close(){this.open=false}});
  return nodes.get(sel);
 };
 element('#lexicon').textContent=data;
@@ -29,6 +29,7 @@ const context=vm.createContext({
  setInterval:()=>{}, localStorage:{getItem:k=>store[k]??null,setItem:(k,v)=>{store[k]=v;},removeItem:k=>delete store[k]},assert
 });
 vm.runInContext(page.match(/<script>([\s\S]*?)<\/script>/)[1],context);
+vm.runInContext(`assert.equal(state.trainingSize,10); assert.equal(state.progress.size,0); assert.equal(Object.keys(grammarProgress.questions).length,0);`,context);
 vm.runInContext(`
 assert.ok(welcome.open);
 assert.match(main.innerHTML,/Sanastot/);
@@ -89,7 +90,7 @@ buildQuiz('sekoitus','',true);
 assert.equal(quiz.questions.length,1);
 assert.equal(quiz.questions[0].id,first.id);
 `,context);
-console.log('Passed: all 352 bilingual records and 46 core items, onboarding, bilingual search, filters, all five quiz modes, error tracking, review and progress persistence.');
+console.log('Passed: all 439 bilingual records and 46 core items, onboarding, bilingual search, filters, all five quiz modes, error tracking, review and progress persistence.');
 vm.runInContext(`
 assert.equal(new Set(examItems.map(item=>item.topic)).size,7);
 assert.equal(new Set(examItems.map(item=>item.format)).size,6);
@@ -124,8 +125,8 @@ screen='kortit';
 for (const language of ['en','ru','uk']) {
  setLanguage(language);
  cards.topic=''; cards.onlyMistakes=false; cards.mode='kaikki'; buildDeck();
- assert.equal(cards.deck.length,352);
- assert.equal(new Set(cards.deck.map(c=>c.item.id)).size,352);
+ assert.equal(cards.deck.length,439);
+ assert.equal(new Set(cards.deck.map(c=>c.item.id)).size,439);
  for (const direction of ['fi','translation']) {
   cards.direction=direction;
   for (const item of entries) {
@@ -151,13 +152,13 @@ for (const language of ['en','ru','uk']) {
   assert.ok(main.innerHTML.includes(esc(learningHelp.sentences[r.fi][language])),item.id+' translated core example');
  }
 }
-assert.equal(entries.filter(item=>item.cardPattern).length,126);
+assert.equal(entries.filter(item=>item.cardPattern).length,156);
 cards.mode='kesken'; buildDeck();
 assert.ok(cards.deck.every(c=>!statsFor(c.item.id).known));
 cards.mode='kaikki'; cards.onlyMistakes=true; buildDeck();
 assert.ok(cards.deck.every(c=>statsFor(c.item.id).due));
 `,context);
-console.log('Card audit passed: 352 entries × 3 languages × 2 directions; all 126 usage patterns; 49 core rection cards × 3 languages; no answers leaked on front; learned/error filters preserved.');
+console.log('Card audit passed: 439 entries × 3 languages × 2 directions; all 156 usage patterns; 49 core rection cards × 3 languages; no answers leaked on front; learned/error filters preserved.');
 
 vm.runInContext(`
 assert.equal(nominalWords.length,35);
@@ -233,3 +234,92 @@ assert.equal(loadExam().questions.length,21);assert.equal(loadExam().index,2);
 var consoleResult={entries:entries.length,nominals:nominalWords.length,questions:grammarBank.length,sourcePairs:grammarData.originalKeys.length,gaps:grammarData.gaps.length};
 `,context);
 console.log('V2 tests passed:',vm.runInContext('consoleResult',context));
+
+const cultureSource=JSON.parse(fs.readFileSync(path.join(__dirname,'culture-sources.json'),'utf8'));
+assert.equal(cultureSource.sheets.length,5);
+assert.ok(cultureSource.sheets.every(s=>s.questions.length===12));
+const allSourceIds=new Set(cultureSource.sheets.flatMap(s=>s.questions.flat()));
+assert.deepEqual([...allSourceIds].sort(),learning.culture.lexemeIds.slice().sort());
+assert.equal(learning.culture.added.length,87);
+assert.equal(learning.culture.lexemeIds.length,95);
+assert.equal(records.length-learning.culture.added.length,352);
+assert.equal(new Set(records.map(w=>w.id.normalize('NFC').toLocaleLowerCase('fi'))).size,records.length);
+assert.ok(learning.culture.added.every(id=>allSourceIds.has(id)));
+const release=JSON.parse(fs.readFileSync(path.join(__dirname,'release.json'),'utf8'));
+assert.deepEqual(learning.release,release);
+assert.match(page,/class="app-version"[^>]*>v2\.1\.0 · 05\.12\.2026<\/small>/);
+assert.ok(fs.readFileSync(path.join(root,'sw.js'),'utf8').includes(':v'+release.version+'-'+release.date.replaceAll('-','')));
+assert.doesNotMatch(page,/__VERSION__|__RELEASE_DATE__|__LEXICON__|__APP__/);
+
+vm.runInContext(`
+assert.equal(learningHelp.culture.questions.length,16);
+for(const id of learningHelp.culture.added){
+ const w=byId.get(id);
+ for(const lang of ['en','ru','uk'])assert.ok(w[lang][0]&&w.phrase[lang]&&learningHelp.sentences[w.examples[0]][lang],id+' '+lang);
+ assert.ok(w.definitions[0]&&w.topics.includes(learningHelp.culture.topic),id);
+ if(w.cardPattern)assert.ok(w.rections.length,id);
+}
+const clickAction=action=>{
+ const target={dataset:{action},closest(){return this;}};
+ for(const fn of query('#main').events.click)fn({target});
+};
+for(const size of [10,20,30]){
+ setTrainingSize(size);
+ assert.equal(JSON.parse(localStorage.getItem(key)).trainingSize,size);
+ for(const language of ['en','ru','uk']){
+  state.language=language;
+  for(const topic of ['',learningHelp.culture.topic])for(const kind of Object.keys(kinds)){
+   buildQuiz(kind,topic);
+   assert.equal(quiz.questions.length,Math.min(size,quizAvailable(kind,topic)),language+' '+topic+' '+kind);
+   assert.equal(new Set(quiz.questions.map(q=>q.kind+':'+q.text)).size,quiz.questions.length);
+   if(kind==='sekoitus')assert.equal(new Set(quiz.questions.map(q=>q.id)).size,quiz.questions.length);
+   for(const q of quiz.questions){assert.equal(new Set(q.options).size,4);assert.ok(q.options.includes(q.answer));}
+  }
+ }
+ screen='nominit';
+ for(const mode of Object.keys(grammarModes))for(const format of ['input','choice']){
+  grammarFilter={mode,type:'',tag:'',format,selection:'balanced'};
+  startGrammar();
+  assert.equal(grammarRun.questions.length,Math.min(size,filteredGrammarPool().length));
+  assert.equal(new Set(grammarRun.questions.map(q=>q.id)).size,grammarRun.questions.length);
+ }
+ clickAction('gram-original');assert.equal(grammarRun.questions.length,24);
+ clickAction('gram-gaps');assert.equal(grammarRun.questions.length,8);
+ examStart('practice','mixed');assert.equal(examQuestions().length,size);
+ assert.equal(new Set(examQuestions().map(q=>q.id)).size,size);
+ assert.equal(new Set(examQuestions().map(q=>q.topic)).size,7);
+ for(let topic=0;topic<7;topic++){
+  examStart('practice',topic);
+  assert.equal(examQuestions().length,Math.min(size,examPracticeAvailable(topic)));
+  assert.equal(new Set(examQuestions().map(q=>q.id)).size,examQuestions().length);
+ }
+ examStart('exam');assert.equal(examQuestions().length,25);
+ assert.equal(new Set(examQuestions().map(q=>q.id)).size,25);
+ renderExam();assert.doesNotMatch(main.innerHTML,/Vinkki|Käännä tehtävä/);
+}
+assert.equal(cleanWordProgress({trainingSize:30,progress:{}}).trainingSize,30);
+assert.equal(cleanWordProgress({progress:{}}).trainingSize,10);
+for(const value of [-1,0,9,40,Infinity,'30',null])assert.equal(validTrainingSize(value),10);
+screen='harjoitukset';quiz=null;query('#quiz-kind').value='aukot';query('#quiz-topic').value=learningHelp.culture.topic;
+const sizeTarget={id:'',dataset:{trainingSize:''},value:'30'};
+for(const fn of query('#main').events.change)fn({target:sizeTarget});
+assert.equal(state.trainingSize,30);
+assert.match(query('#quiz-availability').textContent,/Harjoitus: 8 tehtävää/);
+assert.match(query('#quiz-availability').textContent,/ei toisteta/);
+screen='koetreenit';examRun=null;query('#exam-topic').value='4';updateTrainingAvailability();
+assert.match(query('#exam-availability').textContent,/Harjoitus: 30/);
+assert.match(query('#mixed-title').textContent,/30/);
+screen='sanastot';clickAction('culture-topic');
+assert.equal(filters.sanastot.topic,learningHelp.culture.topic);
+assert.equal(query('#result-count').textContent,'95 tulosta');
+assert.match(query('#culture-source').innerHTML,/RyhmäRenki/);
+filters.sanastot.search='здравый смысл';state.language='ru';renderResults(false);assert.match(query('#entries').innerHTML,/maalaisjärki/);
+state.language='uk';filters.sanastot.search='ткацький';renderResults(false);assert.match(query('#entries').innerHTML,/kangaspuut/);
+state.language='en';filters.sanastot.search='speaking clock';renderResults(false);assert.match(query('#entries').innerHTML,/Neiti Aika/);
+setTrainingSize(30);
+`,context);
+// Re-run startup in a new JavaScript realm using the same browser storage.
+const reloaded=vm.createContext({document:context.document,navigator:{},location:{hash:'',protocol:'file:'},window:{addEventListener(){}},matchMedia:()=>({matches:false}),setInterval:()=>{},localStorage:context.localStorage,assert});
+vm.runInContext(page.match(/<script>([\s\S]*?)<\/script>/)[1],reloaded);
+vm.runInContext(`assert.equal(state.trainingSize,30);assert.ok(state.progress.size>0);`,reloaded);
+console.log('V2.1 tests passed: 5 sheets / 60 source questions, 87 new + 8 reused entries, 16 context tasks, all 10/20/30 modes, no duplicates, fixed 24/8/25 sets, stored preference, backup migration and embedded release version.');

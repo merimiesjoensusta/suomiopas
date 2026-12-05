@@ -25,7 +25,7 @@ function cleanWordProgress(data){
  if(!data?.progress||typeof data.progress!=='object')throw Error('Virheellinen sanastotiedosto.');
  const progress={};
  for(const [id,s] of Object.entries(data.progress))if(byId.has(id)&&s&&typeof s==='object')progress[id]={known:s.known===true,due:s.due===true,errors:Number.isSafeInteger(s.errors)&&s.errors>=0?s.errors:0,streak:Number.isSafeInteger(s.streak)&&s.streak>=0?s.streak:0};
- return {language:['en','ru','uk'].includes(data.language)?data.language:currentLanguage(),theme:['dark','light'].includes(data.theme)?data.theme:state.theme,progress};
+ return {language:['en','ru','uk'].includes(data.language)?data.language:currentLanguage(),theme:['dark','light'].includes(data.theme)?data.theme:state.theme,trainingSize:validTrainingSize(data.trainingSize),progress};
 }
 function loadGrammar(){try {const s=JSON.parse(localStorage.getItem(grammarKey));if(s)return cleanProgress(s);}catch{}return {version:2,questions:{},tags:{}};}
 let grammarProgress=loadGrammar();
@@ -78,6 +78,7 @@ function recordGrammar(q,response,assisted=false){
 }
 function grammarWeight(q){const s=grammarProgress.questions[q.id];const ts=(q.primaryTags||[]).map(t=>grammarProgress.tags[t]).filter(Boolean);return 1+(s?.due?6:0)+(s?0:1)+ts.reduce((n,t)=>n+(t.attempts>=3?3*t.errors/t.attempts:0),0);}
 function selectGrammar(pool,n=10,adaptive=false){
+ if(n<=0)return [];
  // Weighted random order, then spread questions across words before filling gaps.
  const ordered=adaptive?pool.map(q=>({q,k:-Math.log(Math.max(Math.random(),1e-8))/grammarWeight(q)})).sort((a,b)=>a.k-b.k).map(x=>x.q):shuffle(pool);
  const used=new Set(),out=[];
@@ -95,11 +96,16 @@ function grammarOptions(q){
  const wrong=shuffle([...new Set(pool)]).filter(x=>x&&!gramCorrect(q,x)).slice(0,3);
  return shuffle([q.answers[0],...wrong]);
 }
-function startGrammar(review=false,customPool=null){
+function filteredGrammarPool(review=false){
  const f=grammarFilter;
- let pool=customPool||grammarBank.filter(q=>(f.mode==='mixed'||q.mode===f.mode)&&(!f.type||byId.get(q.lexemeIds[0]).morphology.type===f.type)&&(!f.tag||q.tags.includes(f.tag)));
+ let pool=grammarBank.filter(q=>(f.mode==='mixed'||q.mode===f.mode)&&(!f.type||byId.get(q.lexemeIds[0]).morphology.type===f.type)&&(!f.tag||q.tags.includes(f.tag)));
  if(review||f.selection==='errors')pool=pool.filter(q=>grammarProgress.questions[q.id]?.due);
- const questions=selectGrammar(pool,10,f.selection==='adaptive').map(q=>({...q,options:grammarOptions(q)}));
+ return pool;
+}
+function startGrammar(review=false,customPool=null){
+ let pool=customPool||filteredGrammarPool(review);
+ if(customPool&&(review||grammarFilter.selection==='errors'))pool=pool.filter(q=>grammarProgress.questions[q.id]?.due);
+ const questions=selectGrammar(pool,state.trainingSize,grammarFilter.selection==='adaptive').map(q=>({...q,options:grammarOptions(q)}));
  grammarRun={questions,index:0,responses:questions.map(()=>({draft:'',checked:false,assisted:false,hints:0})),finished:false};
 }
 function morphHTML(item){const m=item.morphology;if(!m)return '';
@@ -118,7 +124,7 @@ function renderGrammar(){
  const f=grammarFilter;
  const tags=[...new Set(grammarBank.flatMap(q=>q.tags))].sort(sorting.compare);
  main.innerHTML=heading('Nominien taivutus','Perusmuoto, vartalo ja sijamuodot · harjoittele omaan tahtiin.')+
- `<section class="panel stack"><label for="gram-mode">Harjoitustyyppi</label><select id="gram-mode">${Object.entries(grammarModes).map(([v,l])=>option(v,l,f.mode)).join('')}</select><div class="filters"><label>Malli<select id="gram-type">${option('','Kaikki mallit',f.type)+Object.values(grammarData.rules).filter(r=>!r.id.startsWith('gap-')).map(r=>option(r.id,r.label,f.type)).join('')}</select></label><label>Kielioppi<select id="gram-tag">${option('','Kaikki kategoriat',f.tag)+tags.map(t=>option(t,t,f.tag)).join('')}</select></label></div><div class="filters"><label>Vastaaminen<select id="gram-format">${option('input','Kirjoita itse',f.format)+option('choice','Valitse vastaus',f.format)}</select></label><label>Valinta<select id="gram-selection">${[['balanced','Tasapainoinen'],['adaptive','Mukautuva'],['errors','Virheiden kertaus']].map(([v,l])=>option(v,l,f.selection)).join('')}</select></label></div>${button('gram-start','Aloita · enintään 10',true)}${button('gram-original','Oppitunnin 24 perusmuotoa')}${button('gram-gaps','Oppitunnin 8 lausetta')}</section>
+ `<section class="panel stack"><label for="gram-mode">Harjoitustyyppi</label><select id="gram-mode">${Object.entries(grammarModes).map(([v,l])=>option(v,l,f.mode)).join('')}</select><div class="filters"><label>Malli<select id="gram-type">${option('','Kaikki mallit',f.type)+Object.values(grammarData.rules).filter(r=>!r.id.startsWith('gap-')).map(r=>option(r.id,r.label,f.type)).join('')}</select></label><label>Kielioppi<select id="gram-tag">${option('','Kaikki kategoriat',f.tag)+tags.map(t=>option(t,t,f.tag)).join('')}</select></label></div><div class="filters"><label>Vastaaminen<select id="gram-format">${option('input','Kirjoita itse',f.format)+option('choice','Valitse vastaus',f.format)}</select></label><label>Valinta<select id="gram-selection">${[['balanced','Tasapainoinen'],['adaptive','Mukautuva'],['errors','Virheiden kertaus']].map(([v,l])=>option(v,l,f.selection)).join('')}</select></label></div>${trainingSizeHTML('grammar')}<p class="muted" role="status" id="gram-availability">${trainingCountText(filteredGrammarPool().length)}</p>${button('gram-start','Aloita harjoitus',true)}${button('gram-original','Oppitunnin 24 perusmuotoa')}${button('gram-gaps','Oppitunnin 8 lausetta')}</section>
  <section class="panel stack space"><h2>Opi sanatyypit</h2><p>Perusmuoto on sanakirjamuoto. Vartaloon liitetään taivutuspääte. Esimerkiksi tavoite → tavoittee-n.</p><label for="morph-word">Sana</label><select id="morph-word">${nominalWords.map(w=>option(w.id,w.fi,'')).join('')}</select>${button('morph-open','Avaa muodot ja selitys')}</section>
  <p class="space"><a href="#koetreenit">Koetreenit · 90 minuutin harjoituskoe</a></p><p><a href="#kertaus">Oma kertaus ja kielioppitilastot</a></p><details class="panel space"><summary>Lähteet ja tietosuoja</summary><p>Vastaukset ja edistyminen tallentuvat tähän selaimeen. Sovellus ei lähetä niitä palvelimelle.</p>${grammarData.sources.map(([label,url])=>`<p><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a></p>`).join('')}</details>`;
 }
@@ -144,7 +150,7 @@ function grammarStatsHTML(){
 main.addEventListener('input',e=>{if(e.target.id==='gram-response'&&grammarRun&&!grammarRun.finished)grammarRun.responses[grammarRun.index].draft=e.target.value;});
 main.addEventListener('keydown',e=>{if(e.target.id==='gram-response'&&e.key==='Enter'){e.preventDefault();checkGrammar(e.target.value);}});
 main.addEventListener('change',async e=>{
- if(e.target.id.startsWith('gram-')&&e.target.id.slice(5) in grammarFilter)grammarFilter[e.target.id.slice(5)]=e.target.value;
+ if(e.target.id.startsWith('gram-')&&e.target.id.slice(5) in grammarFilter){grammarFilter[e.target.id.slice(5)]=e.target.value;updateTrainingAvailability();}
  if(e.target.id==='progress-import'){
   try{const file=e.target.files[0];if(!file||file.size>2e6)throw Error('Tiedosto puuttuu tai on liian suuri.');const data=JSON.parse(await file.text());
    if(data.app!=='SuomiOpas'||data.version!==2||!data.grammar?.questions||!data.grammar.tags||!data.words?.progress)throw Error('Tiedoston muoto ei ole oikea.');
@@ -152,7 +158,7 @@ main.addEventListener('change',async e=>{
    const words=cleanWordProgress(data.words),grammar=cleanProgress(data.grammar);
    const beforeWords=localStorage.getItem(key),beforeGrammar=localStorage.getItem(grammarKey);
    try{localStorage.setItem(key,JSON.stringify(words));localStorage.setItem(grammarKey,JSON.stringify(grammar));}catch(err){try{if(beforeWords===null)localStorage.removeItem(key);else localStorage.setItem(key,beforeWords);if(beforeGrammar===null)localStorage.removeItem(grammarKey);else localStorage.setItem(grammarKey,beforeGrammar);}catch{}throw err;}
-   grammarProgress=grammar;state.progress=new Map(Object.entries(words.progress));state.language=words.language;state.theme=words.theme;languageSelect.value=state.language;theme();renderReview();
+   grammarProgress=grammar;state.progress=new Map(Object.entries(words.progress));state.language=words.language;state.theme=words.theme;state.trainingSize=words.trainingSize;languageSelect.value=state.language;theme();renderReview();
   }catch(err){query('#backup-status').textContent=err.message;}
  }
 });

@@ -1,4 +1,6 @@
 from build_v2 import enrich
+from build_culture import enrich_culture
+from datetime import date
 import csv
 import json
 import re
@@ -168,13 +170,20 @@ def build():
                 raise ValueError(f'Missing translated example for {item["id"]}: {sentence}')
     grammar = enrich(lexicon, sentences)
     quiz_help = read_help('quiz-help.tsv', ['en', 'ru', 'hintEn', 'hintRu', 'uk', 'hintUk'])
+    culture = enrich_culture(lexicon, sentences, quiz_help, patterns)
+    release = json.loads((TOOLS / 'release.json').read_text())
+    if not re.fullmatch(r'\d+\.\d+\.\d+', release['version']):
+        raise ValueError('Invalid release version')
+    release_date = date.fromisoformat(release['date'])
     result = (
         template.replace('__LEXICON__', embed_json(lexicon))
-        .replace('__LEARNING_HELP__', embed_json(dict(sentences=sentences, quiz=quiz_help, grammar=grammar)))
+        .replace('__LEARNING_HELP__', embed_json(dict(sentences=sentences, quiz=quiz_help, grammar=grammar, culture=culture, release=release)))
+        .replace('__VERSION__', release['version']).replace('__RELEASE_DATE__', release_date.strftime('%d.%m.%Y'))
         .replace('__STYLE__', (TOOLS / 'style.css').read_text())
         .replace('__APP__', (TOOLS / 'app.js').read_text().replace('__EXAM_MODULE__', '\n'.join((TOOLS / name).read_text() for name in ('grammar.js', 'exam-data.js', 'exam.js'))))
     )
     (ROOT / 'index.html').write_text(result)
+    (ROOT / 'sw.js').write_text((TOOLS / 'sw.js').read_text().replace('__VERSION__', release['version']).replace('__CACHE_DATE__', release_date.strftime('%Y%m%d')))
 
 
 if __name__ == '__main__':

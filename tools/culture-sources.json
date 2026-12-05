@@ -1,0 +1,20 @@
+{
+  "topic": "Suomi ja perinteet",
+  "source": "Kirsi Alastalo ja Juttu-tupa-toiminta (2020) · RyhmäRenki: Ota koppi ja kerro / Heitä ja kysy",
+  "url": "https://ryhmarenki.fi/ota-koppi-ja-kerro/",
+  "note": "Oppitunnin viisi kysymyslistaa. Sanaselitykset, käännökset, esimerkit ja lisäharjoitukset on laadittu SuomiOppaaseen. Valokuvia ei julkaista.",
+  "sheets": [
+    {"file": "IMG_2363.jpeg", "questions": [["kirjahylly"],["tosi-tv","katsoa","tykätä"],["viheltää","kansanlaulu","osata"],["sanaleikki"],["kalajuttu","kertoa"],["kansantanssi","tanssia"],["homejuusto","syödä"],["neiti aika","soittaa"],["nappikuulokkeet"],["mölkky","pelata"],["vieras","puhua"],["matkia","kyyhky"]]},
+    {"file": "IMG_2364.jpeg", "questions": [["pitää puhe"],["selfie","kuvata"],["nukahtaa"],["keksiä","kirosana"],["voimassa","passi"],["myrna-kahvikuppi"],["sushi","syödä"],["eksyä","metsä"],["torikahvila","istua"],["meloa","kanootti"],["nokkahuilu","soittaa"],["tavara"]]},
+    {"file": "IMG_2365.jpeg", "questions": [["sauna"],["naurujooga","kokeilla"],["kerätä","sieni"],["aamurutiini"],["kirjoittaa","runo"],["kutoa","kangaspuut"],["kadottaa","sateenvarjo"],["puhua"],["nukkua","heteka"],["ravustaa"],["lapsuudenystävä","muistaa"],["ajaa","traktori"]]},
+    {"file": "IMG_2366.jpeg", "questions": [["sudoku","kokeilla"],["viihtyä","kisakatsomo"],["väkevä","salmiakki"],["suoramarkkinointikielto"],["kertotaulu","osata"],["jutella","robotti"],["ooppera"],["laskea kalaverkot veteen","kalaverkko"],["nukkua","teltta"],["hypätä","laskuvarjo"],["viihtyä","ostoskeskus"],["laulaa","kansanlaulu","kallio","kukkula"]]},
+    {"file": "IMG_2367.jpeg", "questions": [["kalakukko","tehdä"],["tähdenlento","nähdä"],["kansallispuku"],["jaffa"],["tietokone","käyttää"],["villasukka"],["karaoke","laulaa"],["museokortti"],["sukellusvene"],["vesibussi","matkustaa"],["halata"],["maalaisjärki"]]}
+  ],
+  "references": [
+    ["Helsingin kaupunginmuseo · heteka", "https://www.helsinginkaupunginmuseo.fi/2019/08/20/rauhallisia-unia/"],
+    ["Ruokavirasto · kalakukko", "https://www.ruokavirasto.fi/yritykset/oppaat/nimisuojattujen-elintarvikkeiden-valvontaohje/nimisuojattujen-elintarvikkeiden-valvontaohje/"],
+    ["Suomen käsityön museo · kansallispuku", "https://www.craftmuseum.fi/palvelut/suomen-kansallispukukeskus/kansallispukujen-tietopaketti/mika-kansallispuku"],
+    ["Museot.fi · Museokortti", "https://museot.fi/museokortti"],
+    ["Tactic · Mölkky", "https://games.tactic.net/en/tuote/molkky/"]
+  ]
+}

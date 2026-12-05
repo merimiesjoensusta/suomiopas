@@ -42,6 +42,7 @@ function examClock() {
   const left = Math.max(0,Math.ceil((examRun.deadline-Date.now())/1000));
   return `${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`;
 }
+function examPracticeAvailable(topic){return examRecords.filter(q=>q.topic===topic).length+(topic===4?grammarBank.length:0);}
 function examStart(mode,topic) {
  let questions;
  if(mode==='exam') {
@@ -50,9 +51,11 @@ function examStart(mode,topic) {
  } else if(topic==='mixed'){
   questions=examTopics.flatMap((_,i)=>selectGrammar(examRecords.filter(q=>q.topic===i).map(q=>({...q,primaryTags:q.tags.slice(0,1)})),1));
   questions.push(...selectGrammar(grammarData.gaps,3).map(grammarExamItem));
+  const taken=new Set(questions.map(q=>q.id));
+  questions.push(...selectGrammar(examRecords.filter(q=>!taken.has(q.id)),state.trainingSize-questions.length));
  } else {
-  questions=examRecords.filter(item=>item.topic===topic);
-  if(topic===4)questions=[...questions,...selectGrammar(grammarBank,6).map(grammarExamItem)];
+  questions=shuffle(examRecords.filter(item=>item.topic===topic)).slice(0,state.trainingSize);
+  if(topic===4)questions=[...questions,...selectGrammar(grammarBank,state.trainingSize-questions.length).map(grammarExamItem)];
  }
  examRun={mode,topic,questions,index:0,responses:questions.map(()=>''),checked:[],assisted:[],deadline:mode==='exam'?Date.now()+examLength:null,finished:false,recorded:false};
  saveExam();
@@ -77,9 +80,9 @@ function renderExam() {
   expireExam();
   if (!examRun) {
     main.innerHTML = heading('Koetreenit','Suomen kieli 1 · harjoittele kokeen tehtävätyyppejä.') +
-      `<section class="panel stack"><h2>Harjoittele aiheittain</h2><label for="exam-topic">Aihe</label><select id="exam-topic">${examTopics.map((topic,i)=>option(String(i),topic,'0')).join('')}</select>${button('exam-practice','Aloita harjoittelu',true)}</section>
+      `<section class="panel stack"><h2>Harjoittele aiheittain</h2>${trainingSizeHTML('exam')}<p class="muted">Valinta koskee aiheharjoittelua ja sekoitusta. Harjoituskoe sisältää aina 25 tehtävää.</p><label for="exam-topic">Aihe</label><select id="exam-topic">${examTopics.map((topic,i)=>option(String(i),topic,'0')).join('')}</select><p class="muted" role="status" id="exam-availability">${trainingCountText(examPracticeAvailable(0))}</p>${button('exam-practice','Aloita harjoittelu',true)}</section>
       <section class="panel stack space"><h2>Harjoituskoe · 90 min</h2><p>${examItems.length+4} tehtävää. Voit palata aiempiin tehtäviin. Vastaukset ja palaute avautuvat kokeen päätyttyä. Aika kuluu myös, jos suljet sivun.</p>${button('exam-start','Aloita harjoituskoe',true)}</section>
-      <section class="panel stack space"><h2>Sekoitus · 10 tehtävää</h2>${button('exam-short','Aloita lyhyt sekoitus',true)}<a href="#nominit">Nominien taivutus</a></section><p class="space"><a href="#harjoitukset">Takaisin sanasto- ja rektioharjoituksiin</a></p>`;
+      <section class="panel stack space"><h2 id="mixed-title">Sekoitus · ${state.trainingSize} tehtävää</h2>${button('exam-short','Aloita sekoitus',true)}<a href="#nominit">Nominien taivutus</a></section><p class="space"><a href="#harjoitukset">Takaisin sanasto- ja rektioharjoituksiin</a></p>`;
     return;
   }
   const questions = examQuestions(), {index,responses,checked,finished,mode} = examRun;
