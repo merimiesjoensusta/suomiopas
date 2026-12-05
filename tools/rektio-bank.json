@@ -1,0 +1,4170 @@
+{
+  "version": 1,
+  "groups": [
+    {
+      "lexemeId": "osallistua",
+      "text": "Osallistun mielelläni ___.",
+      "translations": {
+        "en": "I am happy to take part in ___.",
+        "ru": "Я охотно участвую в ___.",
+        "uk": "Я охоче беру участь у ___."
+      },
+      "rule": {
+        "fi": "osallistua + mihin? Tässä käytetään illatiivia.",
+        "en": "Think of osallistua + mihin? Use the illative here.",
+        "ru": "Вспомни управление osallistua + mihin? Здесь нужен иллатив.",
+        "uk": "Згадай керування osallistua + mihin? Тут потрібен ілатив."
+      },
+      "variants": [
+        {
+          "id": "rektio-bank-001",
+          "answer": "kokoukseen",
+          "alternatives": [
+            "kokouksesta",
+            "kokouksessa",
+            "kokouksen"
+          ],
+          "completion": {
+            "en": "a meeting",
+            "ru": "собрании",
+            "uk": "зборах"
+          }
+        },
+        {
+          "id": "rektio-bank-002",
+          "answer": "kurssille",
+          "alternatives": [
+            "kurssilta",
+            "kurssilla",
+            "kurssin"
+          ],
+          "completion": {
+            "en": "a course",
+            "ru": "курсе",
+            "uk": "курсі"
+          },
+          "rule": {
+            "fi": "osallistua + mihin? Tässä ilmauksessa käytetään allatiivia (-lle).",
+            "en": "Think of osallistua + mihin? This expression uses the allative ending -lle.",
+            "ru": "Вспомни osallistua + mihin? В этом сочетании используется аллатив: -lle.",
+            "uk": "Згадай osallistua + mihin? У цьому словосполученні вживаємо алатив: -lle."
+          }
+        },
+        {
+          "id": "rektio-bank-003",
+          "answer": "keskusteluun",
+          "alternatives": [
+            "keskustelusta",
+            "keskustelussa",
+            "keskustelun"
+          ],
+          "completion": {
+            "en": "a discussion",
+            "ru": "обсуждении",
+            "uk": "обговоренні"
+          }
+        },
+        {
+          "id": "rektio-bank-004",
+          "answer": "kilpailuun",
+          "alternatives": [
+            "kilpailusta",
+            "kilpailussa",
+            "kilpailun"
+          ],
+          "completion": {
+            "en": "a competition",
+            "ru": "соревновании",
+            "uk": "змаганні"
+          }
+        },
+        {
+          "id": "rektio-bank-005",
+          "answer": "seminaariin",
+          "alternatives": [
+            "seminaarista",
+            "seminaarissa",
+            "seminaarin"
+          ],
+          "completion": {
+            "en": "a seminar",
+            "ru": "семинаре",
+            "uk": "семінарі"
+          }
+        }
+      ]
+    },
+    {
+      "lexemeId": "huolehtia",
+      "text": "Meidän pitää huolehtia ___.",
+      "translations": {
+        "en": "We need to take care of ___.",
+        "ru": "Нам нужно заботиться о ___.",
+        "uk": "Нам потрібно дбати про ___."
+      },
+      "rule": {
+        "fi": "huolehtia + mistä? Tässä käytetään elatiivia (-sta/-stä).",
+        "en": "Think of huolehtia + mistä? Use the elative (-sta/-stä).",
+        "ru": "Вспомни управление huolehtia + mistä? Нужен элатив: -sta/-stä.",
+        "uk": "Згадай керування huolehtia + mistä? Потрібен елатив: -sta/-stä."
+      },
+      "variants": [
+        {
+          "id": "rektio-bank-006",
+          "answer": "turvallisuudesta",
+          "alternatives": [
+            "turvallisuuteen",
+            "turvallisuudessa",
+            "turvallisuudelle"
+          ],
+          "completion": {
+            "en": "safety",
+            "ru": "безопасности",
+            "uk": "безпеку"
+          }
+        },
+        {
+          "id": "rektio-bank-007",
+          "answer": "lapsista",
+          "alternatives": [
+            "lapsiin",
+            "lapsilla",
+            "lapset"
+          ],
+          "completion": {
+            "en": "the children",
+            "ru": "детях",
+            "uk": "дітей"
+          }
+        },
+        {
+          "id": "rektio-bank-008",
+          "answer": "välineistä",
+          "alternatives": [
+            "välineisiin",
+            "välineillä",
+            "välineet"
+          ],
+          "completion": {
+            "en": "the equipment",
+            "ru": "оборудовании",
+            "uk": "обладнання"
+          }
+        },
+        {
+          "id": "rektio-bank-009",
+          "answer": "siisteydestä",
+          "alternatives": [
+            "siisteyteen",
+            "siisteydellä",
+            "siisteys"
+          ],
+          "completion": {
+            "en": "cleanliness",
+            "ru": "чистоте",
+            "uk": "чистоту"
+          }
+        },
+        {
+          "id": "rektio-bank-010",
+          "answer": "hyvinvoinnista",
+          "alternatives": [
+            "hyvinvointiin",
+            "hyvinvoinnilla",
+            "hyvinvointi"
+          ],
+          "completion": {
+            "en": "well-being",
+            "ru": "благополучии",
+            "uk": "добробут"
+          }
+        }
+      ]
+    },
+    {
+      "lexemeId": "ilmoittautua",
+      "text": "Haluan ilmoittautua ___.",
+      "translations": {
+        "en": "I want to sign up for ___.",
+        "ru": "Я хочу записаться на ___.",
+        "uk": "Я хочу записатися на ___."
+      },
+      "rule": {
+        "fi": "ilmoittautua + mihin? Tässä käytetään illatiivia.",
+        "en": "Think of ilmoittautua + mihin? Use the illative here.",
+        "ru": "Вспомни управление ilmoittautua + mihin? Здесь нужен иллатив.",
+        "uk": "Згадай керування ilmoittautua + mihin? Тут потрібен ілатив."
+      },
+      "variants": [
+        {
+          "id": "rektio-bank-011",
+          "answer": "kurssille",
+          "alternatives": [
+            "kurssilta",
+            "kurssilla",
+            "kurssin"
+          ],
+          "completion": {
+            "en": "a course",
+            "ru": "курс",
+            "uk": "курс"
+          },
+          "rule": {
+            "fi": "ilmoittautua + mihin? Tässä ilmauksessa käytetään allatiivia (-lle).",
+            "en": "Think of ilmoittautua + mihin? This expression uses the allative ending -lle.",
+            "ru": "Вспомни ilmoittautua + mihin? В этом сочетании используется аллатив: -lle.",
+            "uk": "Згадай ilmoittautua + mihin? У цьому словосполученні вживаємо алатив: -lle."
+          }
+        },
+        {
+          "id": "rektio-bank-012",
+          "answer": "tenttiin",
+          "alternatives": [
+            "tentistä",
+            "tentissä",
+            "tentin"
+          ],
+          "completion": {
+            "en": "an exam",
+            "ru": "экзамен",
+            "uk": "іспит"
+          }
+        },
+        {
+          "id": "rektio-bank-013",
+          "answer": "kilpailuun",
+          "alternatives": [
+            "kilpailusta",
+            "kilpailussa",
+            "kilpailun"
+          ],
+          "completion": {
+            "en": "a competition",
+            "ru": "соревнование",
+            "uk": "змагання"
+          }
+        },
+        {
+          "id": "rektio-bank-014",
+          "answer": "koulutukseen",
+          "alternatives": [
+            "koulutuksesta",
+            "koulutuksessa",
+            "koulutuksen"
+          ],
+          "completion": {
+            "en": "a training programme",
+            "ru": "учебную программу",
+            "uk": "навчальну програму"
+          }
+        },
+        {
+          "id": "rektio-bank-015",
+          "answer": "seminaariin",
+          "alternatives": [
+            "seminaarista",
+            "seminaarissa",
+            "seminaarin"
+          ],
+          "completion": {
+            "en": "a seminar",
+            "ru": "семинар",
+            "uk": "семінар"
+          }
+        }
+      ]
+    },
+    {
+      "lexemeId": "johtua",
+      "text": "Ongelma voi johtua ___.",
+      "translations": {
+        "en": "The problem may be caused by ___.",
+        "ru": "Проблема может быть вызвана ___.",
+        "uk": "Проблема може бути спричинена ___."
+      },
+      "rule": {
+        "fi": "johtua + mistä? Tässä käytetään elatiivia (-sta/-stä).",
+        "en": "Think of johtua + mistä? Use the elative (-sta/-stä).",
+        "ru": "Вспомни управление johtua + mistä? Нужен элатив: -sta/-stä.",
+        "uk": "Згадай керування johtua + mistä? Потрібен елатив: -sta/-stä."
+      },
+      "variants": [
+        {
+          "id": "rektio-bank-016",
+          "answer": "kiireestä",
+          "alternatives": [
+            "kiireeseen",
+            "kiireellä",
+            "kiireen"
+          ],
+          "completion": {
+            "en": "haste",
+            "ru": "спешкой",
+            "uk": "поспіхом"
+          }
+        },
+        {
+          "id": "rektio-bank-017",
+          "answer": "virheestä",
+          "alternatives": [
+            "virheeseen",
+            "virheellä",
+            "virheen"
+          ],
+          "completion": {
+            "en": "a mistake",
+            "ru": "ошибкой",
+            "uk": "помилкою"
+          }
+        },
+        {
+          "id": "rektio-bank-018",
+          "answer": "väsymyksestä",
+          "alternatives": [
+            "väsymykseen",
+            "väsymyksellä",
+            "väsymyksen"
+          ],
+          "completion": {
+            "en": "tiredness",
+            "ru": "усталостью",
+            "uk": "втомою"
+          }
+        },
+        {
+          "id": "rektio-bank-019",
+          "answer": "melusta",
+          "alternatives": [
+            "meluun",
+            "melulla",
+            "melun"
+          ],
+          "completion": {
+            "en": "noise",
+            "ru": "шумом",
+            "uk": "шумом"
+          }
+        },
+        {
+          "id": "rektio-bank-020",
+          "answer": "viasta",
+          "alternatives": [
+            "vikaan",
+            "vialla",
+            "vian"
+          ],
+          "completion": {
+            "en": "a fault",
+            "ru": "неисправностью",
+            "uk": "несправністю"
+          }
+        }
+      ]
+    },
+    {
+      "lexemeId": "juuttua",
+      "text": "Auto voi juuttua ___.",
+      "translations": {
+        "en": "The car may get stuck in ___.",
+        "ru": "Машина может застрять в ___.",
+        "uk": "Машина може застрягнути в ___."
+      },
+      "rule": {
+        "fi": "juuttua + mihin? Tässä käytetään illatiivia.",
+        "en": "Think of juuttua + mihin? Use the illative here.",
+        "ru": "Вспомни управление juuttua + mihin? Здесь нужен иллатив.",
+        "uk": "Згадай керування juuttua + mihin? Тут потрібен ілатив."
+      },
+      "variants": [
+        {
+          "id": "rektio-bank-021",
+          "answer": "lumeen",
+          "alternatives": [
+            "lumesta",
+            "lumella",
+            "lumen"
+          ],
+          "completion": {
+            "en": "the snow",
+            "ru": "снегу",
+            "uk": "снігу"
+          }
+        },
+        {
+          "id": "rektio-bank-022",
+          "answer": "mutaan",
+          "alternatives": [
+            "mudasta",
+            "mudalla",
+            "mudan"
+          ],
+          "completion": {
+            "en": "the mud",
+            "ru": "грязи",
+            "uk": "багнюці"
+          }
+        },
+        {
+          "id": "rektio-bank-023",
+          "answer": "hiekkaan",
+          "alternatives": [
+            "hiekasta",
+            "hiekalla",
+            "hiekan"
+          ],
+          "completion": {
+            "en": "the sand",
+            "ru": "песке",
+            "uk": "піску"
+          }
+        },
+        {
+          "id": "rektio-bank-024",
+          "answer": "ruuhkaan",
+          "alternatives": [
+            "ruuhkasta",
+            "ruuhkalla",
+            "ruuhkan"
+          ],
+          "completion": {
+            "en": "a traffic jam",
+            "ru": "пробке",
+            "uk": "заторі"
+          }
+        },
+        {
+          "id": "rektio-bank-025",
+          "answer": "kuoppaan",
+          "alternatives": [
+            "kuopasta",
+            "kuopalla",
+            "kuopan"
+          ],
+          "completion": {
+            "en": "a hole",
+            "ru": "яме",
+            "uk": "ямі"
+          }
+        }
+      ]
+    },
+    {
+      "lexemeId": "kehittyä",
+      "text": "Haluan kehittyä ___.",
+      "translations": {
+        "en": "I want to improve my skills in ___.",
+        "ru": "Я хочу совершенствоваться в ___.",
+        "uk": "Я хочу вдосконалюватися в ___."
+      },
+      "rule": {
+        "fi": "kehittyä + missä? Tässä käytetään inessiiviä (-ssa/-ssä).",
+        "en": "Think of kehittyä + missä? Use the inessive (-ssa/-ssä).",
+        "ru": "Вспомни kehittyä + missä? Нужен инессив: -ssa/-ssä.",
+        "uk": "Згадай kehittyä + missä? Потрібен інесив: -ssa/-ssä."
+      },
+      "variants": [
+        {
+          "id": "rektio-bank-026",
+          "answer": "kirjoittamisessa",
+          "alternatives": [
+            "kirjoittamisesta",
+            "kirjoittamiseen",
+            "kirjoittamisen"
+          ],
+          "completion": {
+            "en": "writing",
+            "ru": "письме",
+            "uk": "письмі"
+          }
+        },
+        {
+          "id": "rektio-bank-027",
+          "answer": "lukemisessa",
+          "alternatives": [
+            "lukemisesta",
+            "lukemiseen",
+            "lukemisen"
+          ],
+          "completion": {
+            "en": "reading",
+            "ru": "чтении",
+            "uk": "читанні"
+          }
+        },
+        {
+          "id": "rektio-bank-028",
+          "answer": "esiintymisessä",
+          "alternatives": [
+            "esiintymisestä",
+            "esiintymiseen",
+            "esiintymisen"
+          ],
+          "completion": {
+            "en": "public speaking",
+            "ru": "публичных выступлениях",
+            "uk": "публічних виступах"
+          }
+        },
+        {
+          "id": "rektio-bank-029",
+          "answer": "laskemisessa",
+          "alternatives": [
+            "laskemisesta",
+            "laskemiseen",
+            "laskemisen"
+          ],
+          "completion": {
+            "en": "calculation",
+            "ru": "вычислениях",
+            "uk": "обчисленнях"
+          }
+        },
+        {
+          "id": "rektio-bank-030",
+          "answer": "kuuntelemisessa",
+          "alternatives": [
+            "kuuntelemisesta",
+            "kuuntelemiseen",
+            "kuuntelemisen"
+          ],
+          "completion": {
+            "en": "listening",
+            "ru": "аудировании",
+            "uk": "аудіюванні"
+          }
+        }
+      ]
+    },
+    {
+      "lexemeId": "keskustella",
+      "text": "Keskustelimme ___.",
+      "translations": {
+        "en": "We discussed ___.",
+        "ru": "Мы обсудили ___.",
+        "uk": "Ми обговорили ___."
+      },
+      "rule": {
+        "fi": "keskustella + mistä? Tässä käytetään elatiivia (-sta/-stä).",
+        "en": "Think of keskustella + mistä? Use the elative (-sta/-stä).",
+        "ru": "Вспомни управление keskustella + mistä? Нужен элатив: -sta/-stä.",
+        "uk": "Згадай керування keskustella + mistä? Потрібен елатив: -sta/-stä."
+      },
+      "variants": [
+        {
+          "id": "rektio-bank-031",
+          "answer": "tuloksista",
+          "alternatives": [
+            "tuloksiin",
+            "tuloksille",
+            "tulokset"
+          ],
+          "completion": {
+            "en": "the results",
+            "ru": "результаты",
+            "uk": "результати"
+          }
+        },
+        {
+          "id": "rektio-bank-032",
+          "answer": "suunnitelmista",
+          "alternatives": [
+            "suunnitelmiin",
+            "suunnitelmille",
+            "suunnitelmat"
+          ],
+          "completion": {
+            "en": "the plans",
+            "ru": "планы",
+            "uk": "плани"
+          }
+        },
+        {
+          "id": "rektio-bank-033",
+          "answer": "ongelmasta",
+          "alternatives": [
+            "ongelmaan",
+            "ongelmalle",
+            "ongelman"
+          ],
+          "completion": {
+            "en": "the problem",
+            "ru": "проблему",
+            "uk": "проблему"
+          }
+        },
+        {
+          "id": "rektio-bank-034",
+          "answer": "budjetista",
+          "alternatives": [
+            "budjettiin",
+            "budjetille",
+            "budjetin"
+          ],
+          "completion": {
+            "en": "the budget",
+            "ru": "бюджет",
+            "uk": "бюджет"
+          }
+        },
+        {
+          "id": "rektio-bank-035",
+          "answer": "aikataulusta",
+          "alternatives": [
+            "aikatauluun",
+            "aikataululle",
+            "aikataulun"
+          ],
+          "completion": {
+            "en": "the schedule",
+            "ru": "расписание",
+            "uk": "розклад"
+          }
+        }
+      ]
+    },
+    {
+      "lexemeId": "kuulua",
+      "text": "Tämä tehtävä kuuluu ___.",
+      "translations": {
+        "en": "This assignment is part of ___.",
+        "ru": "Это задание входит в ___.",
+        "uk": "Це завдання входить до ___."
+      },
+      "rule": {
+        "fi": "kuulua + mihin? Tässä käytetään illatiivia.",
+        "en": "Think of kuulua + mihin? Use the illative here.",
+        "ru": "Вспомни управление kuulua + mihin? Здесь нужен иллатив.",
+        "uk": "Згадай керування kuulua + mihin? Тут потрібен ілатив."
+      },
+      "variants": [
+        {
+          "id": "rektio-bank-036",
+          "answer": "kurssiin",
+          "alternatives": [
+            "kurssista",
+            "kurssilla",
+            "kurssin"
+          ],
+          "completion": {
+            "en": "the course",
+            "ru": "курс",
+            "uk": "курсу"
+          }
+        },
+        {
+          "id": "rektio-bank-037",
+          "answer": "tutkintoon",
+          "alternatives": [
+            "tutkinnosta",
+            "tutkinnolla",
+            "tutkinnon"
+          ],
+          "completion": {
+            "en": "the degree programme",
+            "ru": "программу получения степени",
+            "uk": "програми здобуття ступеня"
+          }
+        },
+        {
+          "id": "rektio-bank-038",
+          "answer": "projektiin",
+          "alternatives": [
+            "projektista",
+            "projektilla",
+            "projektin"
+          ],
+          "completion": {
+            "en": "the project",
+            "ru": "проект",
+            "uk": "проєкту"
+          }
+        },
+        {
+          "id": "rektio-bank-039",
+          "answer": "ohjelmaan",
+          "alternatives": [
+            "ohjelmasta",
+            "ohjelmalla",
+            "ohjelman"
+          ],
+          "completion": {
+            "en": "the programme",
+            "ru": "программу",
+            "uk": "програми"
+          }
+        },
+        {
+          "id": "rektio-bank-040",
+          "answer": "kokonaisuuteen",
+          "alternatives": [
+            "kokonaisuudesta",
+            "kokonaisuudella",
+            "kokonaisuuden"
+          ],
+          "completion": {
+            "en": "the overall set of tasks",
+            "ru": "общий комплекс заданий",
+            "uk": "загального комплексу завдань"
+          }
+        }
+      ]
+    },
+    {
+      "lexemeId": "liittää",
+      "text": "Liitä kuva ___.",
+      "translations": {
+        "en": "Attach the picture to ___.",
+        "ru": "Добавь изображение к ___.",
+        "uk": "Додай зображення до ___."
+      },
+      "rule": {
+        "fi": "liittää + mihin? Tässä käytetään illatiivia.",
+        "en": "Think of liittää + mihin? Use the illative here.",
+        "ru": "Вспомни управление liittää + mihin? Здесь нужен иллатив.",
+        "uk": "Згадай керування liittää + mihin? Тут потрібен ілатив."
+      },
+      "variants": [
+        {
+          "id": "rektio-bank-041",
+          "answer": "raporttiin",
+          "alternatives": [
+            "raportista",
+            "raportilla",
+            "raportin"
+          ],
+          "completion": {
+            "en": "the report",
+            "ru": "отчёту",
+            "uk": "звіту"
+          }
+        },
+        {
+          "id": "rektio-bank-042",
+          "answer": "hakemukseen",
+          "alternatives": [
+            "hakemuksesta",
+            "hakemuksella",
+            "hakemuksen"
+          ],
+          "completion": {
+            "en": "the application",
+            "ru": "заявлению",
+            "uk": "заяви"
+          }
+        },
+        {
+          "id": "rektio-bank-043",
+          "answer": "viestiin",
+          "alternatives": [
+            "viestistä",
+            "viestillä",
+            "viestin"
+          ],
+          "completion": {
+            "en": "the message",
+            "ru": "сообщению",
+            "uk": "повідомлення"
+          }
+        },
+        {
+          "id": "rektio-bank-044",
+          "answer": "esitykseen",
+          "alternatives": [
+            "esityksestä",
+            "esityksellä",
+            "esityksen"
+          ],
+          "completion": {
+            "en": "the presentation",
+            "ru": "презентации",
+            "uk": "презентації"
+          }
+        },
+        {
+          "id": "rektio-bank-045",
+          "answer": "tiedostoon",
+          "alternatives": [
+            "tiedostosta",
+            "tiedostolla",
+            "tiedoston"
+          ],
+          "completion": {
+            "en": "the file",
+            "ru": "файлу",
+            "uk": "файлу"
+          }
+        }
+      ]
+    },
+    {
+      "lexemeId": "neuvotella",
+      "text": "Osapuolet neuvottelevat ___.",
+      "translations": {
+        "en": "The parties are negotiating ___.",
+        "ru": "Стороны ведут переговоры о ___.",
+        "uk": "Сторони ведуть переговори щодо ___."
+      },
+      "rule": {
+        "fi": "neuvotella + mistä? Tässä käytetään elatiivia (-sta/-stä).",
+        "en": "Think of neuvotella + mistä? Use the elative (-sta/-stä).",
+        "ru": "Вспомни управление neuvotella + mistä? Нужен элатив: -sta/-stä.",
+        "uk": "Згадай керування neuvotella + mistä? Потрібен елатив: -sta/-stä."
+      },
+      "variants": [
+        {
+          "id": "rektio-bank-046",
+          "answer": "palkasta",
+          "alternatives": [
+            "palkkaan",
+            "palkalle",
+            "palkan"
+          ],
+          "completion": {
+            "en": "the salary",
+            "ru": "зарплате",
+            "uk": "зарплати"
+          }
+        },
+        {
+          "id": "rektio-bank-047",
+          "answer": "hinnasta",
+          "alternatives": [
+            "hintaan",
+            "hinnalle",
+            "hinnan"
+          ],
+          "completion": {
+            "en": "the price",
+            "ru": "цене",
+            "uk": "ціни"
+          }
+        },
+        {
+          "id": "rektio-bank-048",
+          "answer": "sopimuksesta",
+          "alternatives": [
+            "sopimukseen",
+            "sopimukselle",
+            "sopimuksen"
+          ],
+          "completion": {
+            "en": "the contract",
+            "ru": "договоре",
+            "uk": "договору"
+          }
+        },
+        {
+          "id": "rektio-bank-049",
+          "answer": "ehdoista",
+          "alternatives": [
+            "ehtoihin",
+            "ehdoille",
+            "ehdot"
+          ],
+          "completion": {
+            "en": "the terms",
+            "ru": "условиях",
+            "uk": "умов"
+          }
+        },
+        {
+          "id": "rektio-bank-050",
+          "answer": "työnjaosta",
+          "alternatives": [
+            "työnjakoon",
+            "työnjaolle",
+            "työnjaon"
+          ],
+          "completion": {
+            "en": "the division of work",
+            "ru": "распределении работы",
+            "uk": "розподілу роботи"
+          }
+        }
+      ]
+    },
+    {
+      "lexemeId": "olla riippuvainen",
+      "text": "Tulos on riippuvainen ___.",
+      "translations": {
+        "en": "The result depends on ___.",
+        "ru": "Результат зависит от ___.",
+        "uk": "Результат залежить від ___."
+      },
+      "rule": {
+        "fi": "olla riippuvainen + mistä? Tässä käytetään elatiivia (-sta/-stä).",
+        "en": "Think of olla riippuvainen + mistä? Use the elative (-sta/-stä).",
+        "ru": "Вспомни управление olla riippuvainen + mistä? Нужен элатив: -sta/-stä.",
+        "uk": "Згадай керування olla riippuvainen + mistä? Потрібен елатив: -sta/-stä."
+      },
+      "variants": [
+        {
+          "id": "rektio-bank-051",
+          "answer": "säästä",
+          "alternatives": [
+            "säähän",
+            "säällä",
+            "sään"
+          ],
+          "completion": {
+            "en": "the weather",
+            "ru": "погоды",
+            "uk": "погоди"
+          }
+        },
+        {
+          "id": "rektio-bank-052",
+          "answer": "rahoituksesta",
+          "alternatives": [
+            "rahoitukseen",
+            "rahoituksella",
+            "rahoituksen"
+          ],
+          "completion": {
+            "en": "funding",
+            "ru": "финансирования",
+            "uk": "фінансування"
+          }
+        },
+        {
+          "id": "rektio-bank-053",
+          "answer": "ajasta",
+          "alternatives": [
+            "aikaan",
+            "ajalla",
+            "ajan"
+          ],
+          "completion": {
+            "en": "time",
+            "ru": "времени",
+            "uk": "часу"
+          }
+        },
+        {
+          "id": "rektio-bank-054",
+          "answer": "resursseista",
+          "alternatives": [
+            "resursseihin",
+            "resursseille",
+            "resurssit"
+          ],
+          "completion": {
+            "en": "resources",
+            "ru": "ресурсов",
+            "uk": "ресурсів"
+          }
+        },
+        {
+          "id": "rektio-bank-055",
+          "answer": "olosuhteista",
+          "alternatives": [
+            "olosuhteisiin",
+            "olosuhteille",
+            "olosuhteet"
+          ],
+          "completion": {
+            "en": "the circumstances",
+            "ru": "обстоятельств",
+            "uk": "обставин"
+          }
+        }
+      ]
+    },
+    {
+      "lexemeId": "olla vastuussa",
+      "text": "Olen vastuussa ___.",
+      "translations": {
+        "en": "I am responsible for ___.",
+        "ru": "Я отвечаю за ___.",
+        "uk": "Я відповідаю за ___."
+      },
+      "rule": {
+        "fi": "olla vastuussa + mistä? Tässä käytetään elatiivia (-sta/-stä).",
+        "en": "Think of olla vastuussa + mistä? Use the elative (-sta/-stä).",
+        "ru": "Вспомни управление olla vastuussa + mistä? Нужен элатив: -sta/-stä.",
+        "uk": "Згадай керування olla vastuussa + mistä? Потрібен елатив: -sta/-stä."
+      },
+      "variants": [
+        {
+          "id": "rektio-bank-056",
+          "answer": "projektista",
+          "alternatives": [
+            "projektiin",
+            "projektille",
+            "projektin"
+          ],
+          "completion": {
+            "en": "the project",
+            "ru": "проект",
+            "uk": "проєкт"
+          }
+        },
+        {
+          "id": "rektio-bank-057",
+          "answer": "turvallisuudesta",
+          "alternatives": [
+            "turvallisuuteen",
+            "turvallisuudelle",
+            "turvallisuuden"
+          ],
+          "completion": {
+            "en": "safety",
+            "ru": "безопасность",
+            "uk": "безпеку"
+          }
+        },
+        {
+          "id": "rektio-bank-058",
+          "answer": "budjetista",
+          "alternatives": [
+            "budjettiin",
+            "budjetille",
+            "budjetin"
+          ],
+          "completion": {
+            "en": "the budget",
+            "ru": "бюджет",
+            "uk": "бюджет"
+          }
+        },
+        {
+          "id": "rektio-bank-059",
+          "answer": "laadusta",
+          "alternatives": [
+            "laatuun",
+            "laadulle",
+            "laadun"
+          ],
+          "completion": {
+            "en": "quality",
+            "ru": "качество",
+            "uk": "якість"
+          }
+        },
+        {
+          "id": "rektio-bank-060",
+          "answer": "aikataulusta",
+          "alternatives": [
+            "aikatauluun",
+            "aikataululle",
+            "aikataulun"
+          ],
+          "completion": {
+            "en": "the schedule",
+            "ru": "расписание",
+            "uk": "розклад"
+          }
+        }
+      ]
+    },
+    {
+      "lexemeId": "ottaa vastuu",
+      "text": "Hän ottaa vastuun ___.",
+      "translations": {
+        "en": "They take responsibility for ___.",
+        "ru": "Этот человек берёт на себя ответственность за ___.",
+        "uk": "Ця людина бере на себе відповідальність за ___."
+      },
+      "rule": {
+        "fi": "ottaa vastuu + mistä? Tässä käytetään elatiivia (-sta/-stä).",
+        "en": "Think of ottaa vastuu + mistä? Use the elative (-sta/-stä).",
+        "ru": "Вспомни управление ottaa vastuu + mistä? Нужен элатив: -sta/-stä.",
+        "uk": "Згадай керування ottaa vastuu + mistä? Потрібен елатив: -sta/-stä."
+      },
+      "variants": [
+        {
+          "id": "rektio-bank-061",
+          "answer": "työstä",
+          "alternatives": [
+            "työhön",
+            "työlle",
+            "työn"
+          ],
+          "completion": {
+            "en": "the work",
+            "ru": "работу",
+            "uk": "роботу"
+          }
+        },
+        {
+          "id": "rektio-bank-062",
+          "answer": "virheestä",
+          "alternatives": [
+            "virheeseen",
+            "virheelle",
+            "virheen"
+          ],
+          "completion": {
+            "en": "the mistake",
+            "ru": "ошибку",
+            "uk": "помилку"
+          }
+        },
+        {
+          "id": "rektio-bank-063",
+          "answer": "päätöksestä",
+          "alternatives": [
+            "päätökseen",
+            "päätökselle",
+            "päätöksen"
+          ],
+          "completion": {
+            "en": "the decision",
+            "ru": "решение",
+            "uk": "рішення"
+          }
+        },
+        {
+          "id": "rektio-bank-064",
+          "answer": "projektista",
+          "alternatives": [
+            "projektiin",
+            "projektille",
+            "projektin"
+          ],
+          "completion": {
+            "en": "the project",
+            "ru": "проект",
+            "uk": "проєкт"
+          }
+        },
+        {
+          "id": "rektio-bank-065",
+          "answer": "tuloksista",
+          "alternatives": [
+            "tuloksiin",
+            "tuloksille",
+            "tulokset"
+          ],
+          "completion": {
+            "en": "the results",
+            "ru": "результаты",
+            "uk": "результати"
+          }
+        }
+      ]
+    },
+    {
+      "lexemeId": "paneutua",
+      "text": "Meidän täytyy paneutua ___.",
+      "translations": {
+        "en": "We need to look closely at ___.",
+        "ru": "Нам нужно основательно разобраться в ___.",
+        "uk": "Нам потрібно ґрунтовно розібратися в ___."
+      },
+      "rule": {
+        "fi": "paneutua + mihin? Tässä käytetään illatiivia.",
+        "en": "Think of paneutua + mihin? Use the illative here.",
+        "ru": "Вспомни управление paneutua + mihin? Здесь нужен иллатив.",
+        "uk": "Згадай керування paneutua + mihin? Тут потрібен ілатив."
+      },
+      "variants": [
+        {
+          "id": "rektio-bank-066",
+          "answer": "aiheeseen",
+          "alternatives": [
+            "aiheesta",
+            "aiheella",
+            "aiheen"
+          ],
+          "completion": {
+            "en": "the topic",
+            "ru": "теме",
+            "uk": "темі"
+          }
+        },
+        {
+          "id": "rektio-bank-067",
+          "answer": "ongelmaan",
+          "alternatives": [
+            "ongelmasta",
+            "ongelmalla",
+            "ongelman"
+          ],
+          "completion": {
+            "en": "the problem",
+            "ru": "проблеме",
+            "uk": "проблемі"
+          }
+        },
+        {
+          "id": "rektio-bank-068",
+          "answer": "tehtävään",
+          "alternatives": [
+            "tehtävästä",
+            "tehtävällä",
+            "tehtävän"
+          ],
+          "completion": {
+            "en": "the assignment",
+            "ru": "задании",
+            "uk": "завданні"
+          }
+        },
+        {
+          "id": "rektio-bank-069",
+          "answer": "asiaan",
+          "alternatives": [
+            "asiasta",
+            "asialla",
+            "asian"
+          ],
+          "completion": {
+            "en": "the matter",
+            "ru": "вопросе",
+            "uk": "питанні"
+          }
+        },
+        {
+          "id": "rektio-bank-070",
+          "answer": "aineistoon",
+          "alternatives": [
+            "aineistosta",
+            "aineistolla",
+            "aineiston"
+          ],
+          "completion": {
+            "en": "the material",
+            "ru": "материале",
+            "uk": "матеріалі"
+          }
+        }
+      ]
+    },
+    {
+      "lexemeId": "perustua",
+      "text": "Päätös perustuu ___.",
+      "translations": {
+        "en": "The decision is based on ___.",
+        "ru": "Решение основано на ___.",
+        "uk": "Рішення ґрунтується на ___."
+      },
+      "rule": {
+        "fi": "perustua + mihin? Tässä käytetään illatiivia.",
+        "en": "Think of perustua + mihin? Use the illative here.",
+        "ru": "Вспомни управление perustua + mihin? Здесь нужен иллатив.",
+        "uk": "Згадай керування perustua + mihin? Тут потрібен ілатив."
+      },
+      "variants": [
+        {
+          "id": "rektio-bank-071",
+          "answer": "tutkimukseen",
+          "alternatives": [
+            "tutkimuksesta",
+            "tutkimuksella",
+            "tutkimuksen"
+          ],
+          "completion": {
+            "en": "research",
+            "ru": "исследовании",
+            "uk": "дослідженні"
+          }
+        },
+        {
+          "id": "rektio-bank-072",
+          "answer": "tietoon",
+          "alternatives": [
+            "tiedosta",
+            "tiedolla",
+            "tiedon"
+          ],
+          "completion": {
+            "en": "information",
+            "ru": "информации",
+            "uk": "інформації"
+          }
+        },
+        {
+          "id": "rektio-bank-073",
+          "answer": "havaintoihin",
+          "alternatives": [
+            "havainnoista",
+            "havainnoilla",
+            "havainnot"
+          ],
+          "completion": {
+            "en": "observations",
+            "ru": "наблюдениях",
+            "uk": "спостереженнях"
+          }
+        },
+        {
+          "id": "rektio-bank-074",
+          "answer": "lakiin",
+          "alternatives": [
+            "laista",
+            "lailla",
+            "lain"
+          ],
+          "completion": {
+            "en": "the law",
+            "ru": "законе",
+            "uk": "законі"
+          }
+        },
+        {
+          "id": "rektio-bank-075",
+          "answer": "kokemukseen",
+          "alternatives": [
+            "kokemuksesta",
+            "kokemuksella",
+            "kokemuksen"
+          ],
+          "completion": {
+            "en": "experience",
+            "ru": "опыте",
+            "uk": "досвіді"
+          }
+        }
+      ]
+    },
+    {
+      "lexemeId": "puhua",
+      "text": "Puhuimme ___.",
+      "translations": {
+        "en": "We talked about ___.",
+        "ru": "Мы говорили о ___.",
+        "uk": "Ми говорили про ___."
+      },
+      "rule": {
+        "fi": "puhua + mistä? Tässä käytetään elatiivia (-sta/-stä).",
+        "en": "Think of puhua + mistä? Use the elative (-sta/-stä).",
+        "ru": "Вспомни управление puhua + mistä? Нужен элатив: -sta/-stä.",
+        "uk": "Згадай керування puhua + mistä? Потрібен елатив: -sta/-stä."
+      },
+      "variants": [
+        {
+          "id": "rektio-bank-076",
+          "answer": "opinnoista",
+          "alternatives": [
+            "opintoihin",
+            "opinnoille",
+            "opinnot"
+          ],
+          "completion": {
+            "en": "our studies",
+            "ru": "учёбе",
+            "uk": "навчання"
+          }
+        },
+        {
+          "id": "rektio-bank-077",
+          "answer": "työstä",
+          "alternatives": [
+            "työhön",
+            "työlle",
+            "työn"
+          ],
+          "completion": {
+            "en": "work",
+            "ru": "работе",
+            "uk": "роботу"
+          }
+        },
+        {
+          "id": "rektio-bank-078",
+          "answer": "lomasta",
+          "alternatives": [
+            "lomaan",
+            "lomalle",
+            "loman"
+          ],
+          "completion": {
+            "en": "a holiday",
+            "ru": "отпуске",
+            "uk": "відпустку"
+          }
+        },
+        {
+          "id": "rektio-bank-079",
+          "answer": "tulevaisuudesta",
+          "alternatives": [
+            "tulevaisuuteen",
+            "tulevaisuudelle",
+            "tulevaisuuden"
+          ],
+          "completion": {
+            "en": "the future",
+            "ru": "будущем",
+            "uk": "майбутнє"
+          }
+        },
+        {
+          "id": "rektio-bank-080",
+          "answer": "ongelmista",
+          "alternatives": [
+            "ongelmiin",
+            "ongelmille",
+            "ongelmat"
+          ],
+          "completion": {
+            "en": "problems",
+            "ru": "проблемах",
+            "uk": "проблеми"
+          }
+        }
+      ]
+    },
+    {
+      "lexemeId": "pyrkiä",
+      "text": "Pyrin ___ joka päivä.",
+      "translations": {
+        "en": "I try to ___ every day.",
+        "ru": "Я стараюсь ___ каждый день.",
+        "uk": "Я намагаюся ___ щодня."
+      },
+      "rule": {
+        "fi": "pyrkiä + MA-infinitiivin illatiivi (-maan/-mään).",
+        "en": "The second verb after pyrkiä is in the MA-infinitive illative (-maan/-mään).",
+        "ru": "После pyrkiä второй глагол стоит в иллативе MA-инфинитива: -maan/-mään.",
+        "uk": "Після pyrkiä друге дієслово стоїть в ілативі MA-інфінітива: -maan/-mään."
+      },
+      "variants": [
+        {
+          "id": "rektio-bank-081",
+          "answer": "opiskelemaan",
+          "alternatives": [
+            "opiskella",
+            "opiskellut",
+            "opiskelemasta"
+          ],
+          "completion": {
+            "en": "study",
+            "ru": "учиться",
+            "uk": "вчитися"
+          }
+        },
+        {
+          "id": "rektio-bank-082",
+          "answer": "lukemaan",
+          "alternatives": [
+            "lukea",
+            "lukenut",
+            "lukemasta"
+          ],
+          "completion": {
+            "en": "read",
+            "ru": "читать",
+            "uk": "читати"
+          }
+        },
+        {
+          "id": "rektio-bank-083",
+          "answer": "liikkumaan",
+          "alternatives": [
+            "liikkua",
+            "liikkunut",
+            "liikkumasta"
+          ],
+          "completion": {
+            "en": "be physically active",
+            "ru": "двигаться",
+            "uk": "рухатися"
+          }
+        },
+        {
+          "id": "rektio-bank-084",
+          "answer": "harjoittelemaan",
+          "alternatives": [
+            "harjoitella",
+            "harjoitellut",
+            "harjoittelemasta"
+          ],
+          "completion": {
+            "en": "practise",
+            "ru": "тренироваться",
+            "uk": "тренуватися"
+          }
+        },
+        {
+          "id": "rektio-bank-085",
+          "answer": "oppimaan",
+          "alternatives": [
+            "oppia",
+            "oppinut",
+            "oppimasta"
+          ],
+          "completion": {
+            "en": "learn",
+            "ru": "узнавать новое",
+            "uk": "дізнаватися нове"
+          }
+        }
+      ]
+    },
+    {
+      "lexemeId": "pystyä",
+      "text": "Pystyn ___ itsenäisesti.",
+      "translations": {
+        "en": "I can ___ independently.",
+        "ru": "Я могу ___ самостоятельно.",
+        "uk": "Я можу ___ самостійно."
+      },
+      "rule": {
+        "fi": "pystyä + MA-infinitiivin illatiivi (-maan/-mään).",
+        "en": "The second verb after pystyä is in the MA-infinitive illative (-maan/-mään).",
+        "ru": "После pystyä второй глагол стоит в иллативе MA-инфинитива: -maan/-mään.",
+        "uk": "Після pystyä друге дієслово стоїть в ілативі MA-інфінітива: -maan/-mään."
+      },
+      "variants": [
+        {
+          "id": "rektio-bank-086",
+          "answer": "työskentelemään",
+          "alternatives": [
+            "työskennellä",
+            "työskennellyt",
+            "työskentelemasta"
+          ],
+          "completion": {
+            "en": "work",
+            "ru": "работать",
+            "uk": "працювати"
+          }
+        },
+        {
+          "id": "rektio-bank-087",
+          "answer": "opiskelemaan",
+          "alternatives": [
+            "opiskella",
+            "opiskellut",
+            "opiskelemasta"
+          ],
+          "completion": {
+            "en": "study",
+            "ru": "учиться",
+            "uk": "вчитися"
+          }
+        },
+        {
+          "id": "rektio-bank-088",
+          "answer": "kirjoittamaan",
+          "alternatives": [
+            "kirjoittaa",
+            "kirjoittanut",
+            "kirjoittamasta"
+          ],
+          "completion": {
+            "en": "write",
+            "ru": "писать",
+            "uk": "писати"
+          }
+        },
+        {
+          "id": "rektio-bank-089",
+          "answer": "liikkumaan",
+          "alternatives": [
+            "liikkua",
+            "liikkunut",
+            "liikkumasta"
+          ],
+          "completion": {
+            "en": "move around",
+            "ru": "передвигаться",
+            "uk": "пересуватися"
+          }
+        },
+        {
+          "id": "rektio-bank-090",
+          "answer": "harjoittelemaan",
+          "alternatives": [
+            "harjoitella",
+            "harjoitellut",
+            "harjoittelemasta"
+          ],
+          "completion": {
+            "en": "practise",
+            "ru": "тренироваться",
+            "uk": "тренуватися"
+          }
+        }
+      ]
+    },
+    {
+      "lexemeId": "päästä",
+      "text": "Haluan päästä ___.",
+      "translations": {
+        "en": "I want to ___.",
+        "ru": "Я хочу ___.",
+        "uk": "Я хочу ___."
+      },
+      "rule": {
+        "fi": "päästä + mihin? Tässä käytetään illatiivia.",
+        "en": "Think of päästä + mihin? Use the illative here.",
+        "ru": "Вспомни управление päästä + mihin? Здесь нужен иллатив.",
+        "uk": "Згадай керування päästä + mihin? Тут потрібен ілатив."
+      },
+      "variants": [
+        {
+          "id": "rektio-bank-091",
+          "answer": "yliopistoon",
+          "alternatives": [
+            "yliopistosta",
+            "yliopistolla",
+            "yliopiston"
+          ],
+          "completion": {
+            "en": "university",
+            "ru": "университет",
+            "uk": "університету"
+          },
+          "translations": {
+            "en": "I want to get into ___.",
+            "ru": "Я хочу попасть в ___.",
+            "uk": "Я хочу потрапити до ___."
+          }
+        },
+        {
+          "id": "rektio-bank-092",
+          "answer": "kouluun",
+          "alternatives": [
+            "koulusta",
+            "koululla",
+            "koulun"
+          ],
+          "completion": {
+            "en": "a school",
+            "ru": "школу",
+            "uk": "школи"
+          },
+          "translations": {
+            "en": "I want to get into ___.",
+            "ru": "Я хочу попасть в ___.",
+            "uk": "Я хочу потрапити до ___."
+          }
+        },
+        {
+          "id": "rektio-bank-093",
+          "answer": "töihin",
+          "alternatives": [
+            "töistä",
+            "töillä",
+            "työt"
+          ],
+          "completion": {
+            "en": "work",
+            "ru": "работу",
+            "uk": "роботу"
+          },
+          "translations": {
+            "en": "I want to get to ___.",
+            "ru": "Я хочу попасть на ___.",
+            "uk": "Я хочу потрапити на ___."
+          }
+        },
+        {
+          "id": "rektio-bank-094",
+          "answer": "kurssille",
+          "alternatives": [
+            "kurssilta",
+            "kurssilla",
+            "kurssin"
+          ],
+          "completion": {
+            "en": "a course",
+            "ru": "курс",
+            "uk": "курс"
+          },
+          "rule": {
+            "fi": "päästä + mihin? Tässä ilmauksessa käytetään allatiivia (-lle).",
+            "en": "Think of päästä + mihin? This expression uses the allative ending -lle.",
+            "ru": "Вспомни päästä + mihin? В этом сочетании используется аллатив: -lle.",
+            "uk": "Згадай päästä + mihin? У цьому словосполученні вживаємо алатив: -lle."
+          },
+          "translations": {
+            "en": "I want to get onto ___.",
+            "ru": "Я хочу попасть на ___.",
+            "uk": "Я хочу потрапити на ___."
+          }
+        },
+        {
+          "id": "rektio-bank-095",
+          "answer": "haastatteluun",
+          "alternatives": [
+            "haastattelusta",
+            "haastattelulla",
+            "haastattelun"
+          ],
+          "completion": {
+            "en": "an interview",
+            "ru": "собеседование",
+            "uk": "співбесіду"
+          },
+          "translations": {
+            "en": "I want to get ___.",
+            "ru": "Я хочу попасть на ___.",
+            "uk": "Я хочу потрапити на ___."
+          }
+        }
+      ]
+    },
+    {
+      "lexemeId": "päästä käsiksi",
+      "text": "Nyt pääsemme käsiksi ___.",
+      "translations": {
+        "en": "Now we can access ___.",
+        "ru": "Теперь мы можем получить доступ к ___.",
+        "uk": "Тепер ми можемо отримати доступ до ___."
+      },
+      "rule": {
+        "fi": "päästä käsiksi + mihin? Tässä käytetään illatiivia.",
+        "en": "Think of päästä käsiksi + mihin? Use the illative here.",
+        "ru": "Вспомни управление päästä käsiksi + mihin? Здесь нужен иллатив.",
+        "uk": "Згадай керування päästä käsiksi + mihin? Тут потрібен ілатив."
+      },
+      "variants": [
+        {
+          "id": "rektio-bank-096",
+          "answer": "tietoihin",
+          "alternatives": [
+            "tiedoista",
+            "tiedoilla",
+            "tiedot"
+          ],
+          "completion": {
+            "en": "the information",
+            "ru": "информации",
+            "uk": "інформації"
+          }
+        },
+        {
+          "id": "rektio-bank-097",
+          "answer": "aineistoon",
+          "alternatives": [
+            "aineistosta",
+            "aineistolla",
+            "aineiston"
+          ],
+          "completion": {
+            "en": "the data",
+            "ru": "данным",
+            "uk": "даних"
+          }
+        },
+        {
+          "id": "rektio-bank-098",
+          "answer": "tiedostoon",
+          "alternatives": [
+            "tiedostosta",
+            "tiedostolla",
+            "tiedoston"
+          ],
+          "completion": {
+            "en": "the file",
+            "ru": "файлу",
+            "uk": "файлу"
+          }
+        },
+        {
+          "id": "rektio-bank-099",
+          "answer": "asiakirjoihin",
+          "alternatives": [
+            "asiakirjoista",
+            "asiakirjoilla",
+            "asiakirjat"
+          ],
+          "completion": {
+            "en": "the documents",
+            "ru": "документам",
+            "uk": "документів"
+          }
+        },
+        {
+          "id": "rektio-bank-100",
+          "answer": "materiaaliin",
+          "alternatives": [
+            "materiaalista",
+            "materiaalilla",
+            "materiaalin"
+          ],
+          "completion": {
+            "en": "the material",
+            "ru": "материалу",
+            "uk": "матеріалу"
+          }
+        }
+      ]
+    },
+    {
+      "lexemeId": "päästä läpi",
+      "text": "Toivon pääseväni läpi ___.",
+      "translations": {
+        "en": "I hope to pass ___.",
+        "ru": "Надеюсь сдать ___.",
+        "uk": "Сподіваюся скласти ___."
+      },
+      "rule": {
+        "fi": "päästä läpi + mistä? Tässä käytetään elatiivia (-sta/-stä).",
+        "en": "Think of päästä läpi + mistä? Use the elative (-sta/-stä).",
+        "ru": "Вспомни управление päästä läpi + mistä? Нужен элатив: -sta/-stä.",
+        "uk": "Згадай керування päästä läpi + mistä? Потрібен елатив: -sta/-stä."
+      },
+      "variants": [
+        {
+          "id": "rektio-bank-101",
+          "answer": "kokeesta",
+          "alternatives": [
+            "kokeeseen",
+            "kokeella",
+            "kokeen"
+          ],
+          "completion": {
+            "en": "the exam",
+            "ru": "экзамен",
+            "uk": "іспит"
+          }
+        },
+        {
+          "id": "rektio-bank-102",
+          "answer": "tentistä",
+          "alternatives": [
+            "tenttiin",
+            "tentillä",
+            "tentin"
+          ],
+          "completion": {
+            "en": "the university exam",
+            "ru": "экзамен в вузе",
+            "uk": "іспит у виші"
+          }
+        },
+        {
+          "id": "rektio-bank-103",
+          "answer": "testistä",
+          "alternatives": [
+            "testiin",
+            "testillä",
+            "testin"
+          ],
+          "completion": {
+            "en": "the test",
+            "ru": "тест",
+            "uk": "тест"
+          }
+        },
+        {
+          "id": "rektio-bank-104",
+          "answer": "valintakokeesta",
+          "alternatives": [
+            "valintakokeeseen",
+            "valintakokeella",
+            "valintakokeen"
+          ],
+          "completion": {
+            "en": "the entrance exam",
+            "ru": "вступительный экзамен",
+            "uk": "вступний іспит"
+          }
+        },
+        {
+          "id": "rektio-bank-105",
+          "answer": "kuulustelusta",
+          "alternatives": [
+            "kuulusteluun",
+            "kuulustelulla",
+            "kuulustelun"
+          ],
+          "completion": {
+            "en": "the assessment",
+            "ru": "проверку знаний",
+            "uk": "перевірку знань"
+          },
+          "translations": {
+            "en": "I hope to pass ___.",
+            "ru": "Надеюсь успешно пройти ___.",
+            "uk": "Сподіваюся успішно пройти ___."
+          }
+        }
+      ]
+    },
+    {
+      "lexemeId": "selvitä",
+      "text": "Uskon selviäväni ___.",
+      "translations": {
+        "en": "I believe I can cope with ___.",
+        "ru": "Думаю, я справлюсь с ___.",
+        "uk": "Думаю, я впораюся з ___."
+      },
+      "rule": {
+        "fi": "selvitä + mistä? Tässä käytetään elatiivia (-sta/-stä).",
+        "en": "Think of selvitä + mistä? Use the elative (-sta/-stä).",
+        "ru": "Вспомни управление selvitä + mistä? Нужен элатив: -sta/-stä.",
+        "uk": "Згадай керування selvitä + mistä? Потрібен елатив: -sta/-stä."
+      },
+      "variants": [
+        {
+          "id": "rektio-bank-106",
+          "answer": "tehtävästä",
+          "alternatives": [
+            "tehtävään",
+            "tehtävälle",
+            "tehtävän"
+          ],
+          "completion": {
+            "en": "the assignment",
+            "ru": "заданием",
+            "uk": "завданням"
+          }
+        },
+        {
+          "id": "rektio-bank-107",
+          "answer": "ongelmasta",
+          "alternatives": [
+            "ongelmaan",
+            "ongelmalle",
+            "ongelman"
+          ],
+          "completion": {
+            "en": "the problem",
+            "ru": "проблемой",
+            "uk": "проблемою"
+          }
+        },
+        {
+          "id": "rektio-bank-108",
+          "answer": "kokeesta",
+          "alternatives": [
+            "kokeeseen",
+            "kokeelle",
+            "kokeen"
+          ],
+          "completion": {
+            "en": "the exam",
+            "ru": "экзаменом",
+            "uk": "іспитом"
+          }
+        },
+        {
+          "id": "rektio-bank-109",
+          "answer": "kriisistä",
+          "alternatives": [
+            "kriisiin",
+            "kriisille",
+            "kriisin"
+          ],
+          "completion": {
+            "en": "the crisis",
+            "ru": "кризисом",
+            "uk": "кризою"
+          }
+        },
+        {
+          "id": "rektio-bank-110",
+          "answer": "haasteesta",
+          "alternatives": [
+            "haasteeseen",
+            "haasteelle",
+            "haasteen"
+          ],
+          "completion": {
+            "en": "the challenge",
+            "ru": "трудной задачей",
+            "uk": "складним завданням"
+          }
+        }
+      ]
+    },
+    {
+      "lexemeId": "sitoutua",
+      "text": "Olemme sitoutuneet ___.",
+      "translations": {
+        "en": "We are committed to ___.",
+        "ru": "Мы обязались ___.",
+        "uk": "Ми зобов’язалися ___."
+      },
+      "rule": {
+        "fi": "sitoutua + mihin? Tässä käytetään illatiivia.",
+        "en": "Think of sitoutua + mihin? Use the illative here.",
+        "ru": "Вспомни управление sitoutua + mihin? Здесь нужен иллатив.",
+        "uk": "Згадай керування sitoutua + mihin? Тут потрібен ілатив."
+      },
+      "variants": [
+        {
+          "id": "rektio-bank-111",
+          "answer": "tavoitteeseen",
+          "alternatives": [
+            "tavoitteesta",
+            "tavoitteella",
+            "tavoitteen"
+          ],
+          "completion": {
+            "en": "the goal",
+            "ru": "цели",
+            "uk": "мети"
+          },
+          "translations": {
+            "ru": "Мы обязались достичь ___.",
+            "uk": "Ми зобов’язалися досягти ___."
+          }
+        },
+        {
+          "id": "rektio-bank-112",
+          "answer": "sopimukseen",
+          "alternatives": [
+            "sopimuksesta",
+            "sopimuksella",
+            "sopimuksen"
+          ],
+          "completion": {
+            "en": "the agreement",
+            "ru": "договор",
+            "uk": "договору"
+          },
+          "translations": {
+            "ru": "Мы обязались соблюдать ___.",
+            "uk": "Ми зобов’язалися дотримуватися ___."
+          }
+        },
+        {
+          "id": "rektio-bank-113",
+          "answer": "sääntöihin",
+          "alternatives": [
+            "säännöistä",
+            "säännöillä",
+            "säännöt"
+          ],
+          "completion": {
+            "en": "the rules",
+            "ru": "правила",
+            "uk": "правил"
+          },
+          "translations": {
+            "ru": "Мы обязались соблюдать ___.",
+            "uk": "Ми зобов’язалися дотримуватися ___."
+          }
+        },
+        {
+          "id": "rektio-bank-114",
+          "answer": "projektiin",
+          "alternatives": [
+            "projektista",
+            "projektilla",
+            "projektin"
+          ],
+          "completion": {
+            "en": "the project",
+            "ru": "проектом",
+            "uk": "проєктом"
+          },
+          "translations": {
+            "ru": "Мы обязались работать над ___.",
+            "uk": "Ми зобов’язалися працювати над ___."
+          }
+        },
+        {
+          "id": "rektio-bank-115",
+          "answer": "suunnitelmaan",
+          "alternatives": [
+            "suunnitelmasta",
+            "suunnitelmalla",
+            "suunnitelman"
+          ],
+          "completion": {
+            "en": "the plan",
+            "ru": "плана",
+            "uk": "плану"
+          },
+          "translations": {
+            "ru": "Мы обязались придерживаться ___.",
+            "uk": "Ми зобов’язалися дотримуватися ___."
+          }
+        }
+      ]
+    },
+    {
+      "lexemeId": "suostua",
+      "text": "Hän suostui ___.",
+      "translations": {
+        "en": "They agreed to ___.",
+        "ru": "Этот человек согласился ___.",
+        "uk": "Ця людина погодилася ___."
+      },
+      "rule": {
+        "fi": "suostua + MA-infinitiivin illatiivi (-maan/-mään).",
+        "en": "The second verb after suostua is in the MA-infinitive illative (-maan/-mään).",
+        "ru": "После suostua второй глагол стоит в иллативе MA-инфинитива: -maan/-mään.",
+        "uk": "Після suostua друге дієслово стоїть в ілативі MA-інфінітива: -maan/-mään."
+      },
+      "variants": [
+        {
+          "id": "rektio-bank-116",
+          "answer": "auttamaan",
+          "alternatives": [
+            "auttaa",
+            "auttanut",
+            "auttamasta"
+          ],
+          "completion": {
+            "en": "help",
+            "ru": "помочь",
+            "uk": "допомогти"
+          }
+        },
+        {
+          "id": "rektio-bank-117",
+          "answer": "odottamaan",
+          "alternatives": [
+            "odottaa",
+            "odottanut",
+            "odottamasta"
+          ],
+          "completion": {
+            "en": "wait",
+            "ru": "подождать",
+            "uk": "почекати"
+          }
+        },
+        {
+          "id": "rektio-bank-118",
+          "answer": "neuvottelemaan",
+          "alternatives": [
+            "neuvotella",
+            "neuvotellut",
+            "neuvottelemasta"
+          ],
+          "completion": {
+            "en": "negotiate",
+            "ru": "вести переговоры",
+            "uk": "вести переговори"
+          }
+        },
+        {
+          "id": "rektio-bank-119",
+          "answer": "maksamaan",
+          "alternatives": [
+            "maksaa",
+            "maksanut",
+            "maksamasta"
+          ],
+          "completion": {
+            "en": "pay",
+            "ru": "заплатить",
+            "uk": "заплатити"
+          }
+        },
+        {
+          "id": "rektio-bank-120",
+          "answer": "osallistumaan",
+          "alternatives": [
+            "osallistua",
+            "osallistunut",
+            "osallistumasta"
+          ],
+          "completion": {
+            "en": "participate",
+            "ru": "участвовать",
+            "uk": "взяти участь"
+          }
+        }
+      ]
+    },
+    {
+      "lexemeId": "suunnata",
+      "text": "Suuntaamme seuraavaksi ___.",
+      "translations": {
+        "en": "Next, we will head to ___.",
+        "ru": "Затем мы направимся в ___.",
+        "uk": "Потім ми вирушимо до ___."
+      },
+      "rule": {
+        "fi": "suunnata + mihin? Tässä käytetään illatiivia.",
+        "en": "Think of suunnata + mihin? Use the illative here.",
+        "ru": "Вспомни управление suunnata + mihin? Здесь нужен иллатив.",
+        "uk": "Згадай керування suunnata + mihin? Тут потрібен ілатив."
+      },
+      "variants": [
+        {
+          "id": "rektio-bank-121",
+          "answer": "kirjastoon",
+          "alternatives": [
+            "kirjastosta",
+            "kirjastolla",
+            "kirjaston"
+          ],
+          "completion": {
+            "en": "the library",
+            "ru": "библиотеку",
+            "uk": "бібліотеки"
+          }
+        },
+        {
+          "id": "rektio-bank-122",
+          "answer": "kampukselle",
+          "alternatives": [
+            "kampukselta",
+            "kampuksella",
+            "kampuksen"
+          ],
+          "completion": {
+            "en": "the campus",
+            "ru": "кампус",
+            "uk": "кампусу"
+          },
+          "rule": {
+            "fi": "suunnata + mihin? Tässä ilmauksessa käytetään allatiivia (-lle).",
+            "en": "Think of suunnata + mihin? This expression uses the allative ending -lle.",
+            "ru": "Вспомни suunnata + mihin? В этом сочетании используется аллатив: -lle.",
+            "uk": "Згадай suunnata + mihin? У цьому словосполученні вживаємо алатив: -lle."
+          }
+        },
+        {
+          "id": "rektio-bank-123",
+          "answer": "asemalle",
+          "alternatives": [
+            "asemalta",
+            "asemalla",
+            "aseman"
+          ],
+          "completion": {
+            "en": "the station",
+            "ru": "вокзал",
+            "uk": "вокзалу"
+          },
+          "rule": {
+            "fi": "suunnata + mihin? Tässä ilmauksessa käytetään allatiivia (-lle).",
+            "en": "Think of suunnata + mihin? This expression uses the allative ending -lle.",
+            "ru": "Вспомни suunnata + mihin? В этом сочетании используется аллатив: -lle.",
+            "uk": "Згадай suunnata + mihin? У цьому словосполученні вживаємо алатив: -lle."
+          },
+          "translations": {
+            "ru": "Затем мы направимся на ___."
+          }
+        },
+        {
+          "id": "rektio-bank-124",
+          "answer": "keskustaan",
+          "alternatives": [
+            "keskustasta",
+            "keskustalla",
+            "keskustan"
+          ],
+          "completion": {
+            "en": "the city centre",
+            "ru": "центр города",
+            "uk": "центру міста"
+          }
+        },
+        {
+          "id": "rektio-bank-125",
+          "answer": "kouluun",
+          "alternatives": [
+            "koulusta",
+            "koululla",
+            "koulun"
+          ],
+          "completion": {
+            "en": "the school",
+            "ru": "школу",
+            "uk": "школи"
+          }
+        }
+      ]
+    },
+    {
+      "lexemeId": "tinkiä",
+      "text": "Emme halua tinkiä ___.",
+      "translations": {
+        "en": "We do not want to compromise on ___.",
+        "ru": "Мы не хотим поступаться ___.",
+        "uk": "Ми не хочемо поступатися ___."
+      },
+      "rule": {
+        "fi": "tinkiä + mistä? Tässä käytetään elatiivia (-sta/-stä).",
+        "en": "Think of tinkiä + mistä? Use the elative (-sta/-stä).",
+        "ru": "Вспомни управление tinkiä + mistä? Нужен элатив: -sta/-stä.",
+        "uk": "Згадай керування tinkiä + mistä? Потрібен елатив: -sta/-stä."
+      },
+      "variants": [
+        {
+          "id": "rektio-bank-126",
+          "answer": "laadusta",
+          "alternatives": [
+            "laatuun",
+            "laadulle",
+            "laadun"
+          ],
+          "completion": {
+            "en": "quality",
+            "ru": "качеством",
+            "uk": "якістю"
+          }
+        },
+        {
+          "id": "rektio-bank-127",
+          "answer": "turvallisuudesta",
+          "alternatives": [
+            "turvallisuuteen",
+            "turvallisuudelle",
+            "turvallisuuden"
+          ],
+          "completion": {
+            "en": "safety",
+            "ru": "безопасностью",
+            "uk": "безпекою"
+          }
+        },
+        {
+          "id": "rektio-bank-128",
+          "answer": "mukavuudesta",
+          "alternatives": [
+            "mukavuuteen",
+            "mukavuudelle",
+            "mukavuuden"
+          ],
+          "completion": {
+            "en": "comfort",
+            "ru": "комфортом",
+            "uk": "комфортом"
+          }
+        },
+        {
+          "id": "rektio-bank-129",
+          "answer": "periaatteista",
+          "alternatives": [
+            "periaatteisiin",
+            "periaatteille",
+            "periaatteet"
+          ],
+          "completion": {
+            "en": "our principles",
+            "ru": "своими принципами",
+            "uk": "своїми принципами"
+          }
+        },
+        {
+          "id": "rektio-bank-130",
+          "answer": "tavoitteista",
+          "alternatives": [
+            "tavoitteisiin",
+            "tavoitteille",
+            "tavoitteet"
+          ],
+          "completion": {
+            "en": "our goals",
+            "ru": "своими целями",
+            "uk": "своїми цілями"
+          }
+        }
+      ]
+    },
+    {
+      "lexemeId": "tutustua",
+      "text": "Haluan tutustua ___.",
+      "translations": {
+        "en": "I want to get to know ___.",
+        "ru": "Я хочу познакомиться с ___.",
+        "uk": "Я хочу познайомитися з ___."
+      },
+      "rule": {
+        "fi": "tutustua + mihin? Tässä käytetään illatiivia.",
+        "en": "Think of tutustua + mihin? Use the illative here.",
+        "ru": "Вспомни управление tutustua + mihin? Здесь нужен иллатив.",
+        "uk": "Згадай керування tutustua + mihin? Тут потрібен ілатив."
+      },
+      "variants": [
+        {
+          "id": "rektio-bank-131",
+          "answer": "kaupunkiin",
+          "alternatives": [
+            "kaupungista",
+            "kaupungilla",
+            "kaupungin"
+          ],
+          "completion": {
+            "en": "the city",
+            "ru": "городом",
+            "uk": "містом"
+          }
+        },
+        {
+          "id": "rektio-bank-132",
+          "answer": "aineistoon",
+          "alternatives": [
+            "aineistosta",
+            "aineistolla",
+            "aineiston"
+          ],
+          "completion": {
+            "en": "the material",
+            "ru": "материалом",
+            "uk": "матеріалом"
+          }
+        },
+        {
+          "id": "rektio-bank-133",
+          "answer": "ohjelmaan",
+          "alternatives": [
+            "ohjelmasta",
+            "ohjelmalla",
+            "ohjelman"
+          ],
+          "completion": {
+            "en": "the programme",
+            "ru": "программой",
+            "uk": "програмою"
+          }
+        },
+        {
+          "id": "rektio-bank-134",
+          "answer": "ihmisiin",
+          "alternatives": [
+            "ihmisistä",
+            "ihmisillä",
+            "ihmiset"
+          ],
+          "completion": {
+            "en": "the people",
+            "ru": "людьми",
+            "uk": "людьми"
+          }
+        },
+        {
+          "id": "rektio-bank-135",
+          "answer": "kulttuuriin",
+          "alternatives": [
+            "kulttuurista",
+            "kulttuurilla",
+            "kulttuurin"
+          ],
+          "completion": {
+            "en": "the culture",
+            "ru": "культурой",
+            "uk": "культурою"
+          }
+        }
+      ]
+    },
+    {
+      "lexemeId": "tähdätä",
+      "text": "Työllämme tähdätään ___.",
+      "translations": {
+        "en": "Our work is aimed at ___.",
+        "ru": "Наша работа направлена на ___.",
+        "uk": "Наша робота спрямована на ___."
+      },
+      "rule": {
+        "fi": "tähdätä + mihin? Tässä käytetään illatiivia.",
+        "en": "Think of tähdätä + mihin? Use the illative here.",
+        "ru": "Вспомни управление tähdätä + mihin? Здесь нужен иллатив.",
+        "uk": "Згадай керування tähdätä + mihin? Тут потрібен ілатив."
+      },
+      "variants": [
+        {
+          "id": "rektio-bank-136",
+          "answer": "parannukseen",
+          "alternatives": [
+            "parannuksesta",
+            "parannuksella",
+            "parannuksen"
+          ],
+          "completion": {
+            "en": "improvement",
+            "ru": "улучшение",
+            "uk": "поліпшення"
+          }
+        },
+        {
+          "id": "rektio-bank-137",
+          "answer": "muutokseen",
+          "alternatives": [
+            "muutoksesta",
+            "muutoksella",
+            "muutoksen"
+          ],
+          "completion": {
+            "en": "change",
+            "ru": "изменения",
+            "uk": "зміни"
+          }
+        },
+        {
+          "id": "rektio-bank-138",
+          "answer": "kasvuun",
+          "alternatives": [
+            "kasvusta",
+            "kasvulla",
+            "kasvun"
+          ],
+          "completion": {
+            "en": "growth",
+            "ru": "рост",
+            "uk": "зростання"
+          }
+        },
+        {
+          "id": "rektio-bank-139",
+          "answer": "säästöihin",
+          "alternatives": [
+            "säästöistä",
+            "säästöillä",
+            "säästöt"
+          ],
+          "completion": {
+            "en": "savings",
+            "ru": "экономию",
+            "uk": "економію"
+          }
+        },
+        {
+          "id": "rektio-bank-140",
+          "answer": "menestykseen",
+          "alternatives": [
+            "menestyksestä",
+            "menestyksellä",
+            "menestyksen"
+          ],
+          "completion": {
+            "en": "success",
+            "ru": "успех",
+            "uk": "успіх"
+          }
+        }
+      ]
+    },
+    {
+      "lexemeId": "vaikuttaa",
+      "text": "Tämä voi vaikuttaa ___.",
+      "translations": {
+        "en": "This may affect ___.",
+        "ru": "Это может повлиять на ___.",
+        "uk": "Це може вплинути на ___."
+      },
+      "rule": {
+        "fi": "vaikuttaa + mihin? Tässä käytetään illatiivia.",
+        "en": "Think of vaikuttaa + mihin? Use the illative here.",
+        "ru": "Вспомни управление vaikuttaa + mihin? Здесь нужен иллатив.",
+        "uk": "Згадай керування vaikuttaa + mihin? Тут потрібен ілатив."
+      },
+      "variants": [
+        {
+          "id": "rektio-bank-141",
+          "answer": "tulokseen",
+          "alternatives": [
+            "tuloksesta",
+            "tuloksella",
+            "tuloksen"
+          ],
+          "completion": {
+            "en": "the result",
+            "ru": "результат",
+            "uk": "результат"
+          }
+        },
+        {
+          "id": "rektio-bank-142",
+          "answer": "hintaan",
+          "alternatives": [
+            "hinnasta",
+            "hinnalla",
+            "hinnan"
+          ],
+          "completion": {
+            "en": "the price",
+            "ru": "цену",
+            "uk": "ціну"
+          }
+        },
+        {
+          "id": "rektio-bank-143",
+          "answer": "päätökseen",
+          "alternatives": [
+            "päätöksestä",
+            "päätöksellä",
+            "päätöksen"
+          ],
+          "completion": {
+            "en": "the decision",
+            "ru": "решение",
+            "uk": "рішення"
+          }
+        },
+        {
+          "id": "rektio-bank-144",
+          "answer": "terveyteen",
+          "alternatives": [
+            "terveydestä",
+            "terveydellä",
+            "terveyden"
+          ],
+          "completion": {
+            "en": "health",
+            "ru": "здоровье",
+            "uk": "здоров’я"
+          }
+        },
+        {
+          "id": "rektio-bank-145",
+          "answer": "aikatauluun",
+          "alternatives": [
+            "aikataulusta",
+            "aikataululla",
+            "aikataulun"
+          ],
+          "completion": {
+            "en": "the schedule",
+            "ru": "расписание",
+            "uk": "розклад"
+          }
+        }
+      ]
+    },
+    {
+      "lexemeId": "valmistautua",
+      "text": "Valmistaudun huolellisesti ___.",
+      "translations": {
+        "en": "I am preparing carefully for ___.",
+        "ru": "Я тщательно готовлюсь к ___.",
+        "uk": "Я ретельно готуюся до ___."
+      },
+      "rule": {
+        "fi": "valmistautua + mihin? Tässä käytetään illatiivia.",
+        "en": "Think of valmistautua + mihin? Use the illative here.",
+        "ru": "Вспомни управление valmistautua + mihin? Здесь нужен иллатив.",
+        "uk": "Згадай керування valmistautua + mihin? Тут потрібен ілатив."
+      },
+      "variants": [
+        {
+          "id": "rektio-bank-146",
+          "answer": "kokeeseen",
+          "alternatives": [
+            "kokeesta",
+            "kokeella",
+            "kokeen"
+          ],
+          "completion": {
+            "en": "the exam",
+            "ru": "экзамену",
+            "uk": "іспиту"
+          }
+        },
+        {
+          "id": "rektio-bank-147",
+          "answer": "haastatteluun",
+          "alternatives": [
+            "haastattelusta",
+            "haastattelulla",
+            "haastattelun"
+          ],
+          "completion": {
+            "en": "the interview",
+            "ru": "собеседованию",
+            "uk": "співбесіди"
+          }
+        },
+        {
+          "id": "rektio-bank-148",
+          "answer": "esitykseen",
+          "alternatives": [
+            "esityksestä",
+            "esityksellä",
+            "esityksen"
+          ],
+          "completion": {
+            "en": "the presentation",
+            "ru": "презентации",
+            "uk": "презентації"
+          }
+        },
+        {
+          "id": "rektio-bank-149",
+          "answer": "kokoukseen",
+          "alternatives": [
+            "kokouksesta",
+            "kokouksella",
+            "kokouksen"
+          ],
+          "completion": {
+            "en": "the meeting",
+            "ru": "собранию",
+            "uk": "зборів"
+          }
+        },
+        {
+          "id": "rektio-bank-150",
+          "answer": "tenttiin",
+          "alternatives": [
+            "tentistä",
+            "tentillä",
+            "tentin"
+          ],
+          "completion": {
+            "en": "the university exam",
+            "ru": "экзамену в вузе",
+            "uk": "іспиту у виші"
+          }
+        }
+      ]
+    },
+    {
+      "lexemeId": "valmistua",
+      "text": "Hän valmistui ___.",
+      "translations": {
+        "en": "They graduated from ___.",
+        "ru": "Этот человек окончил ___.",
+        "uk": "Ця людина закінчила ___."
+      },
+      "rule": {
+        "fi": "valmistua + mistä? Tässä käytetään elatiivia (-sta/-stä).",
+        "en": "Think of valmistua + mistä? Use the elative (-sta/-stä).",
+        "ru": "Вспомни управление valmistua + mistä? Нужен элатив: -sta/-stä.",
+        "uk": "Згадай керування valmistua + mistä? Потрібен елатив: -sta/-stä."
+      },
+      "variants": [
+        {
+          "id": "rektio-bank-151",
+          "answer": "yliopistosta",
+          "alternatives": [
+            "yliopistoon",
+            "yliopistolla",
+            "yliopiston"
+          ],
+          "completion": {
+            "en": "a university",
+            "ru": "университет",
+            "uk": "університет"
+          }
+        },
+        {
+          "id": "rektio-bank-152",
+          "answer": "ammattikorkeakoulusta",
+          "alternatives": [
+            "ammattikorkeakouluun",
+            "ammattikorkeakoululla",
+            "ammattikorkeakoulun"
+          ],
+          "completion": {
+            "en": "a university of applied sciences",
+            "ru": "университет прикладных наук",
+            "uk": "університет прикладних наук"
+          }
+        },
+        {
+          "id": "rektio-bank-153",
+          "answer": "lukiosta",
+          "alternatives": [
+            "lukioon",
+            "lukiolla",
+            "lukion"
+          ],
+          "completion": {
+            "en": "an upper secondary school",
+            "ru": "старшую школу",
+            "uk": "старшу школу"
+          }
+        },
+        {
+          "id": "rektio-bank-154",
+          "answer": "ammattikoulusta",
+          "alternatives": [
+            "ammattikouluun",
+            "ammattikoululla",
+            "ammattikoulun"
+          ],
+          "completion": {
+            "en": "a vocational school",
+            "ru": "профессиональное училище",
+            "uk": "професійне училище"
+          }
+        },
+        {
+          "id": "rektio-bank-155",
+          "answer": "oppilaitoksesta",
+          "alternatives": [
+            "oppilaitokseen",
+            "oppilaitoksella",
+            "oppilaitoksen"
+          ],
+          "completion": {
+            "en": "an educational institution",
+            "ru": "учебное заведение",
+            "uk": "навчальний заклад"
+          }
+        }
+      ]
+    },
+    {
+      "lexemeId": "aikoa",
+      "text": "Aion huomenna ___.",
+      "translations": {
+        "en": "Tomorrow I intend to ___.",
+        "ru": "Завтра я собираюсь ___.",
+        "uk": "Завтра я збираюся ___."
+      },
+      "rule": {
+        "fi": "Aikoa + A-infinitiivi. Toinen verbi on perusmuodossa.",
+        "en": "After aikoa, use the A-infinitive: the dictionary form of the second verb.",
+        "ru": "После aikoa нужен A-инфинитив — начальная форма второго глагола.",
+        "uk": "Після aikoa потрібен A-інфінітив — початкова форма другого дієслова."
+      },
+      "variants": [
+        {
+          "id": "rektio-bank-156",
+          "answer": "opiskella",
+          "alternatives": [
+            "opiskelemaan",
+            "opiskellut",
+            "opiskelemasta"
+          ],
+          "completion": {
+            "en": "study",
+            "ru": "учиться",
+            "uk": "вчитися"
+          }
+        },
+        {
+          "id": "rektio-bank-157",
+          "answer": "levätä",
+          "alternatives": [
+            "lepäämään",
+            "levännyt",
+            "lepäämästä"
+          ],
+          "completion": {
+            "en": "rest",
+            "ru": "отдыхать",
+            "uk": "відпочивати"
+          }
+        },
+        {
+          "id": "rektio-bank-158",
+          "answer": "harjoitella",
+          "alternatives": [
+            "harjoittelemaan",
+            "harjoitellut",
+            "harjoittelemasta"
+          ],
+          "completion": {
+            "en": "practise",
+            "ru": "тренироваться",
+            "uk": "тренуватися"
+          }
+        },
+        {
+          "id": "rektio-bank-159",
+          "answer": "matkustaa",
+          "alternatives": [
+            "matkustamaan",
+            "matkustanut",
+            "matkustamasta"
+          ],
+          "completion": {
+            "en": "travel",
+            "ru": "путешествовать",
+            "uk": "подорожувати"
+          }
+        },
+        {
+          "id": "rektio-bank-160",
+          "answer": "siivota",
+          "alternatives": [
+            "siivoamaan",
+            "siivonnut",
+            "siivoamasta"
+          ],
+          "completion": {
+            "en": "clean",
+            "ru": "убираться",
+            "uk": "прибирати"
+          }
+        }
+      ]
+    },
+    {
+      "lexemeId": "arvioida",
+      "text": "En arvioi ___.",
+      "translations": {
+        "en": "I am not evaluating ___.",
+        "ru": "Я не оцениваю ___.",
+        "uk": "Я не оцінюю ___."
+      },
+      "rule": {
+        "fi": "Kielteisessä lauseessa objekti on partitiivissa.",
+        "en": "The sentence is negative. Its object is in the partitive.",
+        "ru": "Предложение отрицательное, поэтому объект стоит в партитиве.",
+        "uk": "Речення заперечне, тому додаток стоїть у партитиві."
+      },
+      "variants": [
+        {
+          "id": "rektio-bank-161",
+          "answer": "tulosta",
+          "alternatives": [
+            "tuloksen",
+            "tulos",
+            "tulokseen"
+          ],
+          "completion": {
+            "en": "the result",
+            "ru": "результат",
+            "uk": "результат"
+          }
+        },
+        {
+          "id": "rektio-bank-162",
+          "answer": "vastausta",
+          "alternatives": [
+            "vastauksen",
+            "vastaus",
+            "vastaukseen"
+          ],
+          "completion": {
+            "en": "the answer",
+            "ru": "ответ",
+            "uk": "відповідь"
+          }
+        },
+        {
+          "id": "rektio-bank-163",
+          "answer": "työtä",
+          "alternatives": [
+            "työn",
+            "työ",
+            "työhön"
+          ],
+          "completion": {
+            "en": "the work",
+            "ru": "работу",
+            "uk": "роботу"
+          }
+        },
+        {
+          "id": "rektio-bank-164",
+          "answer": "esitystä",
+          "alternatives": [
+            "esityksen",
+            "esitys",
+            "esitykseen"
+          ],
+          "completion": {
+            "en": "the presentation",
+            "ru": "презентацию",
+            "uk": "презентацію"
+          }
+        },
+        {
+          "id": "rektio-bank-165",
+          "answer": "suoritusta",
+          "alternatives": [
+            "suorituksen",
+            "suoritus",
+            "suoritukseen"
+          ],
+          "completion": {
+            "en": "the performance",
+            "ru": "выполнение задания",
+            "uk": "виконання завдання"
+          }
+        }
+      ]
+    },
+    {
+      "lexemeId": "hakea",
+      "text": "En hae ___.",
+      "translations": {
+        "en": "I am not ___.",
+        "ru": "Я не ___.",
+        "uk": "Я не ___."
+      },
+      "rule": {
+        "fi": "Kielteisessä lauseessa objekti on partitiivissa.",
+        "en": "The sentence is negative. Its object is in the partitive.",
+        "ru": "Предложение отрицательное, поэтому объект стоит в партитиве.",
+        "uk": "Речення заперечне, тому додаток стоїть у партитиві."
+      },
+      "variants": [
+        {
+          "id": "rektio-bank-166",
+          "answer": "työpaikkaa",
+          "alternatives": [
+            "työpaikan",
+            "työpaikka",
+            "työpaikkaan"
+          ],
+          "completion": {
+            "en": "a job",
+            "ru": "работу",
+            "uk": "роботу"
+          },
+          "translations": {
+            "en": "I am not applying for ___.",
+            "ru": "Я не ищу ___.",
+            "uk": "Я не шукаю ___."
+          }
+        },
+        {
+          "id": "rektio-bank-167",
+          "answer": "apurahaa",
+          "alternatives": [
+            "apurahan",
+            "apuraha",
+            "apurahaan"
+          ],
+          "completion": {
+            "en": "a grant",
+            "ru": "грант",
+            "uk": "грант"
+          },
+          "translations": {
+            "en": "I am not applying for ___.",
+            "ru": "Я не подаю заявку на ___.",
+            "uk": "Я не подаю заявку на ___."
+          }
+        },
+        {
+          "id": "rektio-bank-168",
+          "answer": "tukea",
+          "alternatives": [
+            "tuen",
+            "tuki",
+            "tukeen"
+          ],
+          "completion": {
+            "en": "support",
+            "ru": "поддержкой",
+            "uk": "підтримку"
+          },
+          "translations": {
+            "en": "I am not applying for ___.",
+            "ru": "Я не обращаюсь за ___.",
+            "uk": "Я не звертаюся по ___."
+          }
+        },
+        {
+          "id": "rektio-bank-169",
+          "answer": "lupaa",
+          "alternatives": [
+            "luvan",
+            "lupa",
+            "lupaan"
+          ],
+          "completion": {
+            "en": "a permit",
+            "ru": "разрешение",
+            "uk": "дозвіл"
+          },
+          "translations": {
+            "en": "I am not applying for ___.",
+            "ru": "Я не подаю заявление на ___.",
+            "uk": "Я не подаю заяву на ___."
+          }
+        },
+        {
+          "id": "rektio-bank-170",
+          "answer": "asuntoa",
+          "alternatives": [
+            "asunnon",
+            "asunto",
+            "asuntoon"
+          ],
+          "completion": {
+            "en": "an apartment",
+            "ru": "квартиру",
+            "uk": "квартиру"
+          },
+          "translations": {
+            "en": "I am not looking for ___.",
+            "ru": "Я не ищу ___.",
+            "uk": "Я не шукаю ___."
+          }
+        }
+      ]
+    },
+    {
+      "lexemeId": "hyödyntää",
+      "text": "En hyödynnä ___.",
+      "translations": {
+        "en": "I am not making use of ___.",
+        "ru": "Я не использую ___.",
+        "uk": "Я не використовую ___."
+      },
+      "rule": {
+        "fi": "Kielteisessä lauseessa objekti on partitiivissa.",
+        "en": "The sentence is negative. Its object is in the partitive.",
+        "ru": "Предложение отрицательное, поэтому объект стоит в партитиве.",
+        "uk": "Речення заперечне, тому додаток стоїть у партитиві."
+      },
+      "variants": [
+        {
+          "id": "rektio-bank-171",
+          "answer": "tekoälyä",
+          "alternatives": [
+            "tekoälyn",
+            "tekoäly",
+            "tekoälyyn"
+          ],
+          "completion": {
+            "en": "AI",
+            "ru": "ИИ",
+            "uk": "ШІ"
+          }
+        },
+        {
+          "id": "rektio-bank-172",
+          "answer": "aineistoa",
+          "alternatives": [
+            "aineiston",
+            "aineisto",
+            "aineistoon"
+          ],
+          "completion": {
+            "en": "the material",
+            "ru": "материал",
+            "uk": "матеріал"
+          }
+        },
+        {
+          "id": "rektio-bank-173",
+          "answer": "tietoa",
+          "alternatives": [
+            "tiedon",
+            "tieto",
+            "tietoon"
+          ],
+          "completion": {
+            "en": "the information",
+            "ru": "информацию",
+            "uk": "інформацію"
+          }
+        },
+        {
+          "id": "rektio-bank-174",
+          "answer": "palvelua",
+          "alternatives": [
+            "palvelun",
+            "palvelu",
+            "palveluun"
+          ],
+          "completion": {
+            "en": "the service",
+            "ru": "услугу",
+            "uk": "послугу"
+          }
+        },
+        {
+          "id": "rektio-bank-175",
+          "answer": "ohjelmaa",
+          "alternatives": [
+            "ohjelman",
+            "ohjelma",
+            "ohjelmaan"
+          ],
+          "completion": {
+            "en": "the software",
+            "ru": "программу",
+            "uk": "програму"
+          }
+        }
+      ]
+    },
+    {
+      "lexemeId": "kehittää",
+      "text": "En kehitä ___.",
+      "translations": {
+        "en": "I am not developing ___.",
+        "ru": "Я не разрабатываю ___.",
+        "uk": "Я не розробляю ___."
+      },
+      "rule": {
+        "fi": "Kielteisessä lauseessa objekti on partitiivissa.",
+        "en": "The sentence is negative. Its object is in the partitive.",
+        "ru": "Предложение отрицательное, поэтому объект стоит в партитиве.",
+        "uk": "Речення заперечне, тому додаток стоїть у партитиві."
+      },
+      "variants": [
+        {
+          "id": "rektio-bank-176",
+          "answer": "tuotetta",
+          "alternatives": [
+            "tuotteen",
+            "tuote",
+            "tuotteeseen"
+          ],
+          "completion": {
+            "en": "a product",
+            "ru": "продукт",
+            "uk": "продукт"
+          }
+        },
+        {
+          "id": "rektio-bank-177",
+          "answer": "palvelua",
+          "alternatives": [
+            "palvelun",
+            "palvelu",
+            "palveluun"
+          ],
+          "completion": {
+            "en": "a service",
+            "ru": "услугу",
+            "uk": "послугу"
+          }
+        },
+        {
+          "id": "rektio-bank-178",
+          "answer": "sovellusta",
+          "alternatives": [
+            "sovelluksen",
+            "sovellus",
+            "sovellukseen"
+          ],
+          "completion": {
+            "en": "an app",
+            "ru": "приложение",
+            "uk": "застосунок"
+          }
+        },
+        {
+          "id": "rektio-bank-179",
+          "answer": "menetelmää",
+          "alternatives": [
+            "menetelmän",
+            "menetelmä",
+            "menetelmään"
+          ],
+          "completion": {
+            "en": "a method",
+            "ru": "метод",
+            "uk": "метод"
+          }
+        },
+        {
+          "id": "rektio-bank-180",
+          "answer": "järjestelmää",
+          "alternatives": [
+            "järjestelmän",
+            "järjestelmä",
+            "järjestelmään"
+          ],
+          "completion": {
+            "en": "a system",
+            "ru": "систему",
+            "uk": "систему"
+          }
+        }
+      ]
+    },
+    {
+      "lexemeId": "läpäistä",
+      "text": "En läpäissyt ___.",
+      "translations": {
+        "en": "I did not pass ___.",
+        "ru": "Мне не удалось успешно пройти ___.",
+        "uk": "Мені не вдалося успішно пройти ___."
+      },
+      "rule": {
+        "fi": "Kielteisessä lauseessa objekti on partitiivissa.",
+        "en": "The sentence is negative. Its object is in the partitive.",
+        "ru": "Предложение отрицательное, поэтому объект стоит в партитиве.",
+        "uk": "Речення заперечне, тому додаток стоїть у партитиві."
+      },
+      "variants": [
+        {
+          "id": "rektio-bank-181",
+          "answer": "koetta",
+          "alternatives": [
+            "kokeen",
+            "koe",
+            "kokeeseen"
+          ],
+          "completion": {
+            "en": "the exam",
+            "ru": "экзамен",
+            "uk": "іспит"
+          }
+        },
+        {
+          "id": "rektio-bank-182",
+          "answer": "tenttiä",
+          "alternatives": [
+            "tentin",
+            "tentti",
+            "tenttiin"
+          ],
+          "completion": {
+            "en": "the university exam",
+            "ru": "экзамен в вузе",
+            "uk": "іспит у виші"
+          }
+        },
+        {
+          "id": "rektio-bank-183",
+          "answer": "testiä",
+          "alternatives": [
+            "testin",
+            "testi",
+            "testiin"
+          ],
+          "completion": {
+            "en": "the test",
+            "ru": "тест",
+            "uk": "тест"
+          }
+        },
+        {
+          "id": "rektio-bank-184",
+          "answer": "valintakoetta",
+          "alternatives": [
+            "valintakokeen",
+            "valintakoe",
+            "valintakokeeseen"
+          ],
+          "completion": {
+            "en": "the entrance exam",
+            "ru": "вступительный экзамен",
+            "uk": "вступний іспит"
+          }
+        },
+        {
+          "id": "rektio-bank-185",
+          "answer": "kurssia",
+          "alternatives": [
+            "kurssin",
+            "kurssi",
+            "kurssiin"
+          ],
+          "completion": {
+            "en": "the course",
+            "ru": "курс",
+            "uk": "курс"
+          }
+        }
+      ]
+    },
+    {
+      "lexemeId": "miettiä",
+      "text": "Mietin parhaillaan ___.",
+      "translations": {
+        "en": "I am currently thinking about ___.",
+        "ru": "Сейчас я размышляю о ___.",
+        "uk": "Зараз я розмірковую про ___."
+      },
+      "rule": {
+        "fi": "Tässä kuvataan parhaillaan tapahtuvaa toimintaa. Objekti on partitiivissa.",
+        "en": "The sentence describes an ongoing activity. Use the partitive for its object.",
+        "ru": "Здесь описывается происходящий процесс. Объект стоит в партитиве.",
+        "uk": "Тут описано процес, що триває зараз. Додаток стоїть у партитиві."
+      },
+      "variants": [
+        {
+          "id": "rektio-bank-186",
+          "answer": "asiaa",
+          "alternatives": [
+            "asian",
+            "asia",
+            "asiaan"
+          ],
+          "completion": {
+            "en": "the matter",
+            "ru": "вопросе",
+            "uk": "питання"
+          }
+        },
+        {
+          "id": "rektio-bank-187",
+          "answer": "ratkaisua",
+          "alternatives": [
+            "ratkaisun",
+            "ratkaisu",
+            "ratkaisuun"
+          ],
+          "completion": {
+            "en": "a solution",
+            "ru": "решении",
+            "uk": "розв’язання"
+          }
+        },
+        {
+          "id": "rektio-bank-188",
+          "answer": "tulevaisuutta",
+          "alternatives": [
+            "tulevaisuuden",
+            "tulevaisuus",
+            "tulevaisuuteen"
+          ],
+          "completion": {
+            "en": "the future",
+            "ru": "будущем",
+            "uk": "майбутнє"
+          }
+        },
+        {
+          "id": "rektio-bank-189",
+          "answer": "ongelmaa",
+          "alternatives": [
+            "ongelman",
+            "ongelma",
+            "ongelmaan"
+          ],
+          "completion": {
+            "en": "the problem",
+            "ru": "проблеме",
+            "uk": "проблему"
+          }
+        },
+        {
+          "id": "rektio-bank-190",
+          "answer": "vastausta",
+          "alternatives": [
+            "vastauksen",
+            "vastaus",
+            "vastaukseen"
+          ],
+          "completion": {
+            "en": "the answer",
+            "ru": "ответе",
+            "uk": "відповідь"
+          }
+        }
+      ]
+    },
+    {
+      "lexemeId": "opiskella",
+      "text": "Opiskelen parhaillaan ___.",
+      "translations": {
+        "en": "I am currently studying ___.",
+        "ru": "Сейчас я изучаю ___.",
+        "uk": "Зараз я вивчаю ___."
+      },
+      "rule": {
+        "fi": "Tässä kuvataan parhaillaan tapahtuvaa toimintaa. Objekti on partitiivissa.",
+        "en": "The sentence describes an ongoing activity. Use the partitive for its object.",
+        "ru": "Здесь описывается происходящий процесс. Объект стоит в партитиве.",
+        "uk": "Тут описано процес, що триває зараз. Додаток стоїть у партитиві."
+      },
+      "variants": [
+        {
+          "id": "rektio-bank-191",
+          "answer": "suomea",
+          "alternatives": [
+            "suomen",
+            "suomi",
+            "suomeen"
+          ],
+          "completion": {
+            "en": "Finnish",
+            "ru": "финский язык",
+            "uk": "фінську мову"
+          }
+        },
+        {
+          "id": "rektio-bank-192",
+          "answer": "matematiikkaa",
+          "alternatives": [
+            "matematiikan",
+            "matematiikka",
+            "matematiikkaan"
+          ],
+          "completion": {
+            "en": "mathematics",
+            "ru": "математику",
+            "uk": "математику"
+          }
+        },
+        {
+          "id": "rektio-bank-193",
+          "answer": "fysiikkaa",
+          "alternatives": [
+            "fysiikan",
+            "fysiikka",
+            "fysiikkaan"
+          ],
+          "completion": {
+            "en": "physics",
+            "ru": "физику",
+            "uk": "фізику"
+          }
+        },
+        {
+          "id": "rektio-bank-194",
+          "answer": "historiaa",
+          "alternatives": [
+            "historian",
+            "historia",
+            "historiaan"
+          ],
+          "completion": {
+            "en": "history",
+            "ru": "историю",
+            "uk": "історію"
+          }
+        },
+        {
+          "id": "rektio-bank-195",
+          "answer": "tekniikkaa",
+          "alternatives": [
+            "tekniikan",
+            "tekniikka",
+            "tekniikkaan"
+          ],
+          "completion": {
+            "en": "engineering",
+            "ru": "технические дисциплины",
+            "uk": "технічні дисципліни"
+          }
+        }
+      ]
+    },
+    {
+      "lexemeId": "parantaa",
+      "text": "En paranna ___.",
+      "translations": {
+        "en": "I am not improving ___.",
+        "ru": "Я не улучшаю ___.",
+        "uk": "Я не поліпшую ___."
+      },
+      "rule": {
+        "fi": "Kielteisessä lauseessa objekti on partitiivissa.",
+        "en": "The sentence is negative. Its object is in the partitive.",
+        "ru": "Предложение отрицательное, поэтому объект стоит в партитиве.",
+        "uk": "Речення заперечне, тому додаток стоїть у партитиві."
+      },
+      "variants": [
+        {
+          "id": "rektio-bank-196",
+          "answer": "tulosta",
+          "alternatives": [
+            "tuloksen",
+            "tulos",
+            "tulokseen"
+          ],
+          "completion": {
+            "en": "the result",
+            "ru": "результат",
+            "uk": "результат"
+          }
+        },
+        {
+          "id": "rektio-bank-197",
+          "answer": "laatua",
+          "alternatives": [
+            "laadun",
+            "laatu",
+            "laatuun"
+          ],
+          "completion": {
+            "en": "the quality",
+            "ru": "качество",
+            "uk": "якість"
+          }
+        },
+        {
+          "id": "rektio-bank-198",
+          "answer": "palvelua",
+          "alternatives": [
+            "palvelun",
+            "palvelu",
+            "palveluun"
+          ],
+          "completion": {
+            "en": "the service",
+            "ru": "сервис",
+            "uk": "сервіс"
+          }
+        },
+        {
+          "id": "rektio-bank-199",
+          "answer": "tekniikkaa",
+          "alternatives": [
+            "tekniikan",
+            "tekniikka",
+            "tekniikkaan"
+          ],
+          "completion": {
+            "en": "the technique",
+            "ru": "технику",
+            "uk": "техніку"
+          }
+        },
+        {
+          "id": "rektio-bank-200",
+          "answer": "suoritusta",
+          "alternatives": [
+            "suorituksen",
+            "suoritus",
+            "suoritukseen"
+          ],
+          "completion": {
+            "en": "the performance",
+            "ru": "выполнение задания",
+            "uk": "виконання завдання"
+          }
+        }
+      ]
+    },
+    {
+      "lexemeId": "pohtia",
+      "text": "Pohdin parhaillaan ___.",
+      "translations": {
+        "en": "I am currently considering ___.",
+        "ru": "Сейчас я обдумываю ___.",
+        "uk": "Зараз я обмірковую ___."
+      },
+      "rule": {
+        "fi": "Tässä kuvataan parhaillaan tapahtuvaa toimintaa. Objekti on partitiivissa.",
+        "en": "The sentence describes an ongoing activity. Use the partitive for its object.",
+        "ru": "Здесь описывается происходящий процесс. Объект стоит в партитиве.",
+        "uk": "Тут описано процес, що триває зараз. Додаток стоїть у партитиві."
+      },
+      "variants": [
+        {
+          "id": "rektio-bank-201",
+          "answer": "asiaa",
+          "alternatives": [
+            "asian",
+            "asia",
+            "asiaan"
+          ],
+          "completion": {
+            "en": "the matter",
+            "ru": "этот вопрос",
+            "uk": "цю справу"
+          }
+        },
+        {
+          "id": "rektio-bank-202",
+          "answer": "kysymystä",
+          "alternatives": [
+            "kysymyksen",
+            "kysymys",
+            "kysymykseen"
+          ],
+          "completion": {
+            "en": "the question",
+            "ru": "вопрос",
+            "uk": "питання"
+          }
+        },
+        {
+          "id": "rektio-bank-203",
+          "answer": "ongelmaa",
+          "alternatives": [
+            "ongelman",
+            "ongelma",
+            "ongelmaan"
+          ],
+          "completion": {
+            "en": "the problem",
+            "ru": "проблему",
+            "uk": "проблему"
+          }
+        },
+        {
+          "id": "rektio-bank-204",
+          "answer": "ratkaisua",
+          "alternatives": [
+            "ratkaisun",
+            "ratkaisu",
+            "ratkaisuun"
+          ],
+          "completion": {
+            "en": "a solution",
+            "ru": "решение",
+            "uk": "розв’язання"
+          }
+        },
+        {
+          "id": "rektio-bank-205",
+          "answer": "vaihtoehtoa",
+          "alternatives": [
+            "vaihtoehdon",
+            "vaihtoehto",
+            "vaihtoehtoon"
+          ],
+          "completion": {
+            "en": "an alternative",
+            "ru": "альтернативный вариант",
+            "uk": "альтернативний варіант"
+          }
+        }
+      ]
+    },
+    {
+      "lexemeId": "suorittaa",
+      "text": "En suorita ___.",
+      "translations": {
+        "en": "I am not ___.",
+        "ru": "Я не ___.",
+        "uk": "Я не ___."
+      },
+      "rule": {
+        "fi": "Kielteisessä lauseessa objekti on partitiivissa.",
+        "en": "The sentence is negative. Its object is in the partitive.",
+        "ru": "Предложение отрицательное, поэтому объект стоит в партитиве.",
+        "uk": "Речення заперечне, тому додаток стоїть у партитиві."
+      },
+      "variants": [
+        {
+          "id": "rektio-bank-206",
+          "answer": "kurssia",
+          "alternatives": [
+            "kurssin",
+            "kurssi",
+            "kurssiin"
+          ],
+          "completion": {
+            "en": "the course",
+            "ru": "курс",
+            "uk": "курс"
+          },
+          "translations": {
+            "en": "I am not taking ___.",
+            "ru": "Я не прохожу ___.",
+            "uk": "Я не проходжу ___."
+          }
+        },
+        {
+          "id": "rektio-bank-207",
+          "answer": "tehtävää",
+          "alternatives": [
+            "tehtävän",
+            "tehtävä",
+            "tehtävään"
+          ],
+          "completion": {
+            "en": "the assignment",
+            "ru": "задание",
+            "uk": "завдання"
+          },
+          "translations": {
+            "en": "I am not doing ___.",
+            "ru": "Я не выполняю ___.",
+            "uk": "Я не виконую ___."
+          }
+        },
+        {
+          "id": "rektio-bank-208",
+          "answer": "tenttiä",
+          "alternatives": [
+            "tentin",
+            "tentti",
+            "tenttiin"
+          ],
+          "completion": {
+            "en": "the exam",
+            "ru": "экзамен",
+            "uk": "іспит"
+          },
+          "translations": {
+            "en": "I am not taking ___.",
+            "ru": "Я не сдаю ___.",
+            "uk": "Я не складаю ___."
+          }
+        },
+        {
+          "id": "rektio-bank-209",
+          "answer": "tutkintoa",
+          "alternatives": [
+            "tutkinnon",
+            "tutkinto",
+            "tutkintoon"
+          ],
+          "completion": {
+            "en": "a degree",
+            "ru": "степени",
+            "uk": "ступеня"
+          },
+          "translations": {
+            "en": "I am not studying for ___.",
+            "ru": "Я не учусь на получение ___.",
+            "uk": "Я не навчаюся для здобуття ___."
+          }
+        },
+        {
+          "id": "rektio-bank-210",
+          "answer": "testiä",
+          "alternatives": [
+            "testin",
+            "testi",
+            "testiin"
+          ],
+          "completion": {
+            "en": "the test",
+            "ru": "тест",
+            "uk": "тест"
+          },
+          "translations": {
+            "en": "I am not taking ___.",
+            "ru": "Я не прохожу ___.",
+            "uk": "Я не проходжу ___."
+          }
+        }
+      ]
+    },
+    {
+      "lexemeId": "tarkastella",
+      "text": "Tarkastelen parhaillaan ___.",
+      "translations": {
+        "en": "I am currently examining ___.",
+        "ru": "Сейчас я рассматриваю ___.",
+        "uk": "Зараз я розглядаю ___."
+      },
+      "rule": {
+        "fi": "Tässä kuvataan parhaillaan tapahtuvaa toimintaa. Objekti on partitiivissa.",
+        "en": "The sentence describes an ongoing activity. Use the partitive for its object.",
+        "ru": "Здесь описывается происходящий процесс. Объект стоит в партитиве.",
+        "uk": "Тут описано процес, що триває зараз. Додаток стоїть у партитиві."
+      },
+      "variants": [
+        {
+          "id": "rektio-bank-211",
+          "answer": "kuvaa",
+          "alternatives": [
+            "kuvan",
+            "kuva",
+            "kuvaan"
+          ],
+          "completion": {
+            "en": "the picture",
+            "ru": "изображение",
+            "uk": "зображення"
+          }
+        },
+        {
+          "id": "rektio-bank-212",
+          "answer": "tilannetta",
+          "alternatives": [
+            "tilanteen",
+            "tilanne",
+            "tilanteeseen"
+          ],
+          "completion": {
+            "en": "the situation",
+            "ru": "ситуацию",
+            "uk": "ситуацію"
+          }
+        },
+        {
+          "id": "rektio-bank-213",
+          "answer": "aineistoa",
+          "alternatives": [
+            "aineiston",
+            "aineisto",
+            "aineistoon"
+          ],
+          "completion": {
+            "en": "the material",
+            "ru": "материал",
+            "uk": "матеріал"
+          }
+        },
+        {
+          "id": "rektio-bank-214",
+          "answer": "raporttia",
+          "alternatives": [
+            "raportin",
+            "raportti",
+            "raporttiin"
+          ],
+          "completion": {
+            "en": "the report",
+            "ru": "отчёт",
+            "uk": "звіт"
+          }
+        },
+        {
+          "id": "rektio-bank-215",
+          "answer": "ongelmaa",
+          "alternatives": [
+            "ongelman",
+            "ongelma",
+            "ongelmaan"
+          ],
+          "completion": {
+            "en": "the problem",
+            "ru": "проблему",
+            "uk": "проблему"
+          }
+        }
+      ]
+    },
+    {
+      "lexemeId": "testata",
+      "text": "En testaa ___.",
+      "translations": {
+        "en": "I am not testing ___.",
+        "ru": "Я не тестирую ___.",
+        "uk": "Я не тестую ___."
+      },
+      "rule": {
+        "fi": "Kielteisessä lauseessa objekti on partitiivissa.",
+        "en": "The sentence is negative. Its object is in the partitive.",
+        "ru": "Предложение отрицательное, поэтому объект стоит в партитиве.",
+        "uk": "Речення заперечне, тому додаток стоїть у партитиві."
+      },
+      "variants": [
+        {
+          "id": "rektio-bank-216",
+          "answer": "laitetta",
+          "alternatives": [
+            "laitteen",
+            "laite",
+            "laitteeseen"
+          ],
+          "completion": {
+            "en": "the device",
+            "ru": "устройство",
+            "uk": "пристрій"
+          }
+        },
+        {
+          "id": "rektio-bank-217",
+          "answer": "ohjelmaa",
+          "alternatives": [
+            "ohjelman",
+            "ohjelma",
+            "ohjelmaan"
+          ],
+          "completion": {
+            "en": "the software",
+            "ru": "программу",
+            "uk": "програму"
+          }
+        },
+        {
+          "id": "rektio-bank-218",
+          "answer": "sovellusta",
+          "alternatives": [
+            "sovelluksen",
+            "sovellus",
+            "sovellukseen"
+          ],
+          "completion": {
+            "en": "the app",
+            "ru": "приложение",
+            "uk": "застосунок"
+          }
+        },
+        {
+          "id": "rektio-bank-219",
+          "answer": "moottoria",
+          "alternatives": [
+            "moottorin",
+            "moottori",
+            "moottoriin"
+          ],
+          "completion": {
+            "en": "the engine",
+            "ru": "двигатель",
+            "uk": "двигун"
+          }
+        },
+        {
+          "id": "rektio-bank-220",
+          "answer": "järjestelmää",
+          "alternatives": [
+            "järjestelmän",
+            "järjestelmä",
+            "järjestelmään"
+          ],
+          "completion": {
+            "en": "the system",
+            "ru": "систему",
+            "uk": "систему"
+          }
+        }
+      ]
+    },
+    {
+      "lexemeId": "jakaa",
+      "text": "Jaamme työn ___.",
+      "translations": {
+        "en": "We divide the work into ___.",
+        "ru": "Мы делим работу на ___.",
+        "uk": "Ми ділимо роботу на ___."
+      },
+      "rule": {
+        "fi": "jakaa + mihin? Tässä käytetään illatiivia.",
+        "en": "Think of jakaa + mihin? Use the illative here.",
+        "ru": "Вспомни управление jakaa + mihin? Здесь нужен иллатив.",
+        "uk": "Згадай керування jakaa + mihin? Тут потрібен ілатив."
+      },
+      "variants": [
+        {
+          "id": "rektio-bank-221",
+          "answer": "osiin",
+          "alternatives": [
+            "osista",
+            "osilla",
+            "osat"
+          ],
+          "completion": {
+            "en": "parts",
+            "ru": "части",
+            "uk": "частини"
+          }
+        },
+        {
+          "id": "rektio-bank-222",
+          "answer": "vaiheisiin",
+          "alternatives": [
+            "vaiheista",
+            "vaiheilla",
+            "vaiheet"
+          ],
+          "completion": {
+            "en": "stages",
+            "ru": "этапы",
+            "uk": "етапи"
+          }
+        },
+        {
+          "id": "rektio-bank-223",
+          "answer": "tehtäviin",
+          "alternatives": [
+            "tehtävistä",
+            "tehtävillä",
+            "tehtävät"
+          ],
+          "completion": {
+            "en": "tasks",
+            "ru": "задания",
+            "uk": "завдання"
+          }
+        },
+        {
+          "id": "rektio-bank-224",
+          "answer": "jaksoihin",
+          "alternatives": [
+            "jaksoista",
+            "jaksoilla",
+            "jaksot"
+          ],
+          "completion": {
+            "en": "periods",
+            "ru": "периоды",
+            "uk": "періоди"
+          }
+        },
+        {
+          "id": "rektio-bank-225",
+          "answer": "kokonaisuuksiin",
+          "alternatives": [
+            "kokonaisuuksista",
+            "kokonaisuuksilla",
+            "kokonaisuudet"
+          ],
+          "completion": {
+            "en": "larger units",
+            "ru": "крупные блоки",
+            "uk": "великі блоки"
+          }
+        }
+      ]
+    },
+    {
+      "lexemeId": "näkyä",
+      "text": "Muutos näkyy ___. Käytä inessiiviä (missä?).",
+      "translations": {
+        "en": "The change is visible in ___. Use the inessive (missä?).",
+        "ru": "Изменение видно в ___. Используй инессив (missä?).",
+        "uk": "Зміну видно в ___. Використай інесив (missä?)."
+      },
+      "rule": {
+        "fi": "näkyä + missä? Tässä käytetään inessiiviä (-ssa/-ssä).",
+        "en": "Think of näkyä + missä? Use the inessive (-ssa/-ssä).",
+        "ru": "Вспомни näkyä + missä? Нужен инессив: -ssa/-ssä.",
+        "uk": "Згадай näkyä + missä? Потрібен інесив: -ssa/-ssä."
+      },
+      "variants": [
+        {
+          "id": "rektio-bank-226",
+          "answer": "tuloksissa",
+          "alternatives": [
+            "tuloksiin",
+            "tuloksista",
+            "tulokset"
+          ],
+          "completion": {
+            "en": "the results",
+            "ru": "результатах",
+            "uk": "результатах"
+          },
+          "sentenceTranslations": {
+            "en": "The change is visible in ___.",
+            "ru": "Изменение видно в ___.",
+            "uk": "Зміну видно в ___."
+          }
+        },
+        {
+          "id": "rektio-bank-227",
+          "answer": "tilastoissa",
+          "alternatives": [
+            "tilastoihin",
+            "tilastoista",
+            "tilastot"
+          ],
+          "completion": {
+            "en": "the statistics",
+            "ru": "статистике",
+            "uk": "статистиці"
+          },
+          "sentenceTranslations": {
+            "en": "The change is visible in ___.",
+            "ru": "Изменение видно в ___.",
+            "uk": "Зміну видно в ___."
+          }
+        },
+        {
+          "id": "rektio-bank-228",
+          "answer": "raportissa",
+          "alternatives": [
+            "raporttiin",
+            "raportista",
+            "raportin"
+          ],
+          "completion": {
+            "en": "the report",
+            "ru": "отчёте",
+            "uk": "звіті"
+          },
+          "sentenceTranslations": {
+            "en": "The change is visible in ___.",
+            "ru": "Изменение видно в ___.",
+            "uk": "Зміну видно в ___."
+          }
+        },
+        {
+          "id": "rektio-bank-229",
+          "answer": "kuvassa",
+          "alternatives": [
+            "kuvaan",
+            "kuvasta",
+            "kuvan"
+          ],
+          "completion": {
+            "en": "the picture",
+            "ru": "изображении",
+            "uk": "зображенні"
+          },
+          "translations": {
+            "ru": "Изменение видно на ___. Используй инессив (missä?).",
+            "uk": "Зміну видно на ___. Використай інесив (missä?)."
+          },
+          "sentenceTranslations": {
+            "en": "The change is visible in ___.",
+            "ru": "Изменение видно на ___.",
+            "uk": "Зміну видно на ___."
+          }
+        },
+        {
+          "id": "rektio-bank-230",
+          "answer": "taulukossa",
+          "alternatives": [
+            "taulukkoon",
+            "taulukosta",
+            "taulukon"
+          ],
+          "completion": {
+            "en": "the table",
+            "ru": "таблице",
+            "uk": "таблиці"
+          },
+          "sentenceTranslations": {
+            "en": "The change is visible in ___.",
+            "ru": "Изменение видно в ___.",
+            "uk": "Зміну видно в ___."
+          }
+        }
+      ],
+      "sentence": "Muutos näkyy ___."
+    }
+  ]
+}

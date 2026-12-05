@@ -70,11 +70,9 @@ for (const kind of Object.keys(kinds)) {
   assert.ok(q.options.includes(q.answer));
  }
 }
-assert.ok(examples.filter(example => !/\\[\\d+\\]$/.test(example[2])).every(example => learningHelp.quiz[example[2]]));
+assert.ok(examples.every(example => learningHelp.quiz[example[6] || example[2]]));
 assert.equal(quizAvailable('rektio',''),246);
 buildQuiz('rektio','');
-quiz.questions.sort((a,b)=>Number(Boolean(learningHelp.quiz[b.text]))-Number(Boolean(learningHelp.quiz[a.text])));
-if (!learningHelp.quiz[quiz.questions[0].text]) { const e=examples.find(e=>e[1]==='rektio'&&learningHelp.quiz[e[2]]); quiz.questions[0]={id:e[0],kind:e[1],text:e[2],answer:e[3],options:[e[3],...e[4].split('|')],explanation:e[5]}; }
 renderQuiz();
 assert.match(main.innerHTML,/Käännä lause/);
 assert.match(main.innerHTML,/Vinkki/);
@@ -250,7 +248,7 @@ assert.equal(new Set(records.map(w=>w.id.normalize('NFC').toLocaleLowerCase('fi'
 assert.ok(learning.culture.added.every(id=>allSourceIds.has(id)));
 const release=JSON.parse(fs.readFileSync(path.join(__dirname,'release.json'),'utf8'));
 assert.deepEqual(learning.release,release);
-assert.match(page,/class="app-version"[^>]*>v2\.1\.1 · 05\.12\.2026<\/small>/);
+assert.match(page,/class="app-version"[^>]*>v2\.1\.2 · 05\.12\.2026<\/small>/);
 assert.ok(fs.readFileSync(path.join(root,'sw.js'),'utf8').includes(':v'+release.version+'-'+release.date.replaceAll('-','')));
 assert.doesNotMatch(page,/__VERSION__|__RELEASE_DATE__|__LEXICON__|__APP__/);
 
@@ -274,7 +272,7 @@ for(const size of [10,20,30]){
   for(const topic of ['',learningHelp.culture.topic])for(const kind of Object.keys(kinds)){
    buildQuiz(kind,topic);
    assert.equal(quiz.questions.length,Math.min(size,quizAvailable(kind,topic)),language+' '+topic+' '+kind);
-   assert.equal(new Set(quiz.questions.map(q=>q.kind+':'+q.text)).size,quiz.questions.length);
+   assert.equal(new Set(quiz.questions.map(q=>q.questionId||q.kind+':'+q.text)).size,quiz.questions.length);
    if(kind==='sekoitus')assert.equal(new Set(quiz.questions.map(q=>q.id)).size,quiz.questions.length);
    for(const q of quiz.questions){assert.equal(new Set(q.options).size,4);assert.ok(q.options.includes(q.answer));}
   }
@@ -326,3 +324,59 @@ const reloaded=vm.createContext({document:context.document,navigator:{},location
 vm.runInContext(page.match(/<script>([\s\S]*?)<\/script>/)[1],reloaded);
 vm.runInContext(`assert.equal(state.trainingSize,30);assert.ok(state.progress.size>0);`,reloaded);
 console.log('V2.1 tests passed: 5 sheets / 60 source questions, 87 new + 8 reused entries, 16 context tasks, all 10/20/30 modes, no duplicates, fixed 24/8/25 sets, stored preference, backup migration and embedded release version.');
+
+// Every new question must expose the same translation/hint controls as the original bank.
+vm.runInContext(`
+assert.equal(learningHelp.rektio.questions.length,230);
+assert.equal(new Set(learningHelp.rektio.questions.map(q=>q[6])).size,230);
+assert.equal(new Set(learningHelp.rektio.questions.map(q=>q[0])).size,46);
+assert.equal(quizAvailable('rektio',''),246);
+screen='harjoitukset';
+const hints={en:'hintEn',ru:'hintRu',uk:'hintUk'};
+for(const language of ['en','ru','uk']){
+ state.language=language;
+ for(const [id,kind,text,answer,alternatives,explanation,questionId] of learningHelp.rektio.questions){
+  const q={id,kind,text,answer,options:[answer,...alternatives.split('|')],explanation,questionId};
+  const help=learningHelp.quiz[questionId];
+  assert.ok(byId.has(id));
+  assert.equal(new Set(q.options).size,4);
+  assert.ok(help[language].includes('___'));
+  assert.ok(help[hints[language]].trim());
+  assert.ok(help.completed[language].trim());
+  assert.ok(!help.completed[language].includes('___'));
+  assert.doesNotMatch(text,/\\[\\d+\\]/);
+  quiz={questions:[q],index:0,correct:0,selected:null,language,hasTranslation:false};
+  renderQuiz();
+  assert.match(main.innerHTML,/Käännä lause/);
+  assert.match(main.innerHTML,/Vinkki/);
+  assert.ok(main.innerHTML.includes(esc(help[language])));
+  assert.ok(main.innerHTML.includes(esc(help[hints[language]])));
+  assert.ok(!main.innerHTML.includes(esc(help.completed[language])));
+  for(const response of [q.answer,q.options[1]]){
+   quiz.selected=response;renderQuiz();
+   assert.match(main.innerHTML,/Käännä lause/);
+   assert.doesNotMatch(main.innerHTML,/Vinkki/);
+   assert.ok(main.innerHTML.includes(esc(help.completed[language])));
+   assert.ok(main.innerHTML.includes(esc(q.explanation)));
+  }
+ }
+}
+// Same prompt, different noun: completion must not collide after removing visible numbers.
+assert.equal(learningHelp.quiz['rektio-bank-136'].completed.ru,'Наша работа направлена на улучшение.');
+assert.equal(learningHelp.quiz['rektio-bank-140'].completed.ru,'Наша работа направлена на успех.');
+assert.equal(learningHelp.quiz['rektio-bank-140'].completed.en,'Our work is aimed at success.');
+assert.equal(learningHelp.quiz['rektio-bank-140'].completed.uk,'Наша робота спрямована на успіх.');
+assert.equal(learningHelp.quiz['rektio-bank-094'].en,'I want to get onto ___.');
+assert.equal(learningHelp.quiz['rektio-bank-168'].completed.ru,'Я не обращаюсь за поддержкой.');
+const lastQuiz=quiz, lastQuestion=quiz.questions[0], savedAnswer=quiz.selected;
+for(const lang of ['ru','uk','en']){
+ setLanguage(lang);
+ assert.equal(quiz,lastQuiz);
+ assert.equal(quiz.questions[0],lastQuestion);
+ assert.equal(quiz.selected,savedAnswer);
+ assert.equal(quiz.language,lang);
+ assert.ok(main.innerHTML.includes(esc(learningHelp.quiz[lastQuestion.questionId].completed[lang])));
+}
+buildQuiz('kaannos','');setLanguage('ru');assert.equal(quiz,null);
+`,context);
+console.log('V2.1.2 passed: all 230 new questions × 3 languages before/correct/incorrect answer, existing 246-question pool, stable IDs, no number leaks, full sentence translations and in-session language switching.');

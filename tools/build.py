@@ -1,5 +1,6 @@
 from build_v2 import enrich
 from build_culture import enrich_culture
+from build_rektio import build_rektio
 from datetime import date
 import csv
 import json
@@ -171,13 +172,14 @@ def build():
     grammar = enrich(lexicon, sentences)
     quiz_help = read_help('quiz-help.tsv', ['en', 'ru', 'hintEn', 'hintRu', 'uk', 'hintUk'])
     culture = enrich_culture(lexicon, sentences, quiz_help, patterns)
+    rektio = build_rektio(lexicon, quiz_help, sentences)
     release = json.loads((TOOLS / 'release.json').read_text())
     if not re.fullmatch(r'\d+\.\d+\.\d+', release['version']):
         raise ValueError('Invalid release version')
     release_date = date.fromisoformat(release['date'])
     result = (
         template.replace('__LEXICON__', embed_json(lexicon))
-        .replace('__LEARNING_HELP__', embed_json(dict(sentences=sentences, quiz=quiz_help, grammar=grammar, culture=culture, release=release)))
+        .replace('__LEARNING_HELP__', embed_json(dict(sentences=sentences, quiz=quiz_help, grammar=grammar, culture=culture, rektio=rektio, release=release)))
         .replace('__VERSION__', release['version']).replace('__RELEASE_DATE__', release_date.strftime('%d.%m.%Y'))
         .replace('__STYLE__', (TOOLS / 'style.css').read_text())
         .replace('__APP__', (TOOLS / 'app.js').read_text().replace('__EXAM_MODULE__', '\n'.join((TOOLS / name).read_text() for name in ('grammar.js', 'exam-data.js', 'exam.js'))))
