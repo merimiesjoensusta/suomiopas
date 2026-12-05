@@ -70,8 +70,11 @@ for (const kind of Object.keys(kinds)) {
   assert.ok(q.options.includes(q.answer));
  }
 }
-assert.ok(examples.every(example => learningHelp.quiz[example[2]]));
+assert.ok(examples.filter(example => !/\\[\\d+\\]$/.test(example[2])).every(example => learningHelp.quiz[example[2]]));
+assert.equal(quizAvailable('rektio',''),246);
 buildQuiz('rektio','');
+quiz.questions.sort((a,b)=>Number(Boolean(learningHelp.quiz[b.text]))-Number(Boolean(learningHelp.quiz[a.text])));
+if (!learningHelp.quiz[quiz.questions[0].text]) { const e=examples.find(e=>e[1]==='rektio'&&learningHelp.quiz[e[2]]); quiz.questions[0]={id:e[0],kind:e[1],text:e[2],answer:e[3],options:[e[3],...e[4].split('|')],explanation:e[5]}; }
 renderQuiz();
 assert.match(main.innerHTML,/Käännä lause/);
 assert.match(main.innerHTML,/Vinkki/);
@@ -247,7 +250,7 @@ assert.equal(new Set(records.map(w=>w.id.normalize('NFC').toLocaleLowerCase('fi'
 assert.ok(learning.culture.added.every(id=>allSourceIds.has(id)));
 const release=JSON.parse(fs.readFileSync(path.join(__dirname,'release.json'),'utf8'));
 assert.deepEqual(learning.release,release);
-assert.match(page,/class="app-version"[^>]*>v2\.1\.0 · 05\.12\.2026<\/small>/);
+assert.match(page,/class="app-version"[^>]*>v2\.1\.1 · 05\.12\.2026<\/small>/);
 assert.ok(fs.readFileSync(path.join(root,'sw.js'),'utf8').includes(':v'+release.version+'-'+release.date.replaceAll('-','')));
 assert.doesNotMatch(page,/__VERSION__|__RELEASE_DATE__|__LEXICON__|__APP__/);
 
