@@ -19,9 +19,9 @@ element('#lexicon').textContent=data;
 const supportData = page.match(/id="learning-help" type="application\/json">(.*?)<\/script>/s)[1];
 const learning = JSON.parse(supportData);
 element('#learning-help').textContent = supportData;
-const used = records.flatMap(item => [item.examples[0], ...item.rections.map(r => r.fi)]).filter(Boolean);
+const used = records.flatMap(item => [...item.examples, ...item.rections.map(r => r.fi)]).filter(Boolean);
 assert.deepEqual([...new Set(used.filter(sentence => !learning.sentences[sentence]))], []);
-assert.ok(Object.values(learning.quiz).every(h => h.en.includes('___') && h.ru.includes('___') && h.hintEn && h.hintRu));
+assert.ok(Object.values(learning.quiz).every(h => ['en','ru','uk'].every(lang=>h[lang] && (h.fullTranslation || h[lang].includes('___')) && h['hint'+lang[0].toUpperCase()+lang.slice(1)])));
 
 const context=vm.createContext({
  document:{querySelector:element,querySelectorAll:()=>[],documentElement:{dataset:{}}},
@@ -248,7 +248,7 @@ assert.equal(new Set(records.map(w=>w.id.normalize('NFC').toLocaleLowerCase('fi'
 assert.ok(learning.culture.added.every(id=>allSourceIds.has(id)));
 const release=JSON.parse(fs.readFileSync(path.join(__dirname,'release.json'),'utf8'));
 assert.deepEqual(learning.release,release);
-assert.match(page,/class="app-version"[^>]*>v2\.1\.2 · 05\.12\.2026<\/small>/);
+assert.match(page,/class="app-version"[^>]*>v2\.1\.3 · 05\.12\.2026<\/small>/);
 assert.ok(fs.readFileSync(path.join(root,'sw.js'),'utf8').includes(':v'+release.version+'-'+release.date.replaceAll('-','')));
 assert.doesNotMatch(page,/__VERSION__|__RELEASE_DATE__|__LEXICON__|__APP__/);
 
@@ -305,8 +305,10 @@ screen='harjoitukset';quiz=null;query('#quiz-kind').value='aukot';query('#quiz-t
 const sizeTarget={id:'',dataset:{trainingSize:''},value:'30'};
 for(const fn of query('#main').events.change)fn({target:sizeTarget});
 assert.equal(state.trainingSize,30);
-assert.match(query('#quiz-availability').textContent,/Harjoitus: 8 tehtävää/);
-assert.match(query('#quiz-availability').textContent,/ei toisteta/);
+assert.match(query('#quiz-availability').textContent,/Harjoitus: 30 tehtävää/);
+assert.ok(quizAvailable('aukot',learningHelp.culture.topic)>95);
+assert.ok(query('#quiz-availability').textContent.includes('Valinnassa on '+quizAvailable('aukot',learningHelp.culture.topic)+' tehtävää.'));
+assert.match(trainingCountText(8),/Harjoitus: 8 tehtävää.*ei toisteta/);
 screen='koetreenit';examRun=null;query('#exam-topic').value='4';updateTrainingAvailability();
 assert.match(query('#exam-availability').textContent,/Harjoitus: 30/);
 assert.match(query('#mixed-title').textContent,/30/);
@@ -380,3 +382,91 @@ for(const lang of ['ru','uk','en']){
 buildQuiz('kaannos','');setLanguage('ru');assert.equal(quiz,null);
 `,context);
 console.log('V2.1.2 passed: all 230 new questions × 3 languages before/correct/incorrect answer, existing 246-question pool, stable IDs, no number leaks, full sentence translations and in-session language switching.');
+
+// Full dictionary coverage, including secondary examples and all 230 supplementary
+// rection sentences. The controls are exercised for every new task in every language.
+const crypto = require('node:crypto');
+const sourceKey = s => crypto.createHash('sha256').update(s).digest('hex').slice(0,16);
+const sourceSentences = new Set(used);
+assert.equal(sourceSentences.size,468);
+const practice=learning.practice;
+assert.equal(practice.dictionaryEntries,439);
+assert.equal(practice.verbEntries,156);
+assert.equal(practice.dictionarySentences,468);
+assert.deepEqual(practice.counts,{aukot:695,verbi:412});
+assert.equal(practice.questions.length,1107);
+assert.equal(new Set(practice.questions.map(q=>q[6])).size,1107);
+const covered = new Set(practice.coverage.map(c=>c.kind+':'+c.source));
+assert.deepEqual(new Set(practice.coverage.filter(c=>c.kind==='aukot').map(c=>c.lexemeId)),new Set(records.map(w=>w.id)));
+assert.deepEqual(new Set(practice.coverage.filter(c=>c.kind==='verbi').map(c=>c.lexemeId)),new Set(records.filter(w=>w.cardPattern).map(w=>w.id)));
+for(const w of records)for(const sentence of [...w.examples,...w.rections.map(r=>r.fi)]){
+ assert.ok(covered.has('aukot:'+sourceKey(sentence)),w.id+' gap coverage');
+ if(w.cardPattern)assert.ok(covered.has('verbi:'+sourceKey(sentence)),w.id+' verb coverage');
+ for(const lang of ['en','ru','uk'])assert.ok(learning.sentences[sentence][lang],w.id+' '+lang);
+}
+for(const q of learning.rektio.questions){
+ const source=sourceKey(learning.quiz[q[6]].sentence);
+ for(const kind of ['aukot','verbi'])assert.ok(covered.has(kind+':'+source),q[6]+' '+kind);
+}
+const bank=JSON.parse(fs.readFileSync(path.join(__dirname,'practice-bank.json'),'utf8'));
+assert.deepEqual(new Set(Object.keys(bank.lexemes)),new Set(records.map(w=>w.id)));
+// Golden forms catch the most common mechanical-generation failures.
+assert.equal(bank.lexemes.osata.forms.pr6,'osaavat');
+assert.equal(bank.lexemes.pelata.forms.ma,'pelaamaan');
+assert.equal(bank.lexemes.tähdätä.forms.pr6,'tähtäävät');
+assert.equal(bank.lexemes['olla hyvä'].forms.pr4,'olemme hyviä');
+assert.equal(bank.lexemes['olla kiinnostunut'].forms.pr6,'ovat kiinnostuneita');
+assert.equal(bank.lexemes['ottaa vastuu'].forms.neg,'ota vastuuta');
+assert.ok(bank.lexemes.opinnäytetyö.forms.includes('opinnäytetyössä'));
+assert.ok(bank.lexemes.sanaleikki.forms.includes('sanaleikissä'));
+assert.ok(bank.lexemes.kangaspuut.forms.includes('kangaspuissa'));
+
+vm.runInContext(`
+assert.equal(quizAvailable('aukot',''),713);
+assert.equal(quizAvailable('verbi',''),426);
+assert.equal(quizAvailable('rektio',''),246);
+assert.equal(quizAvailable('kaannos',''),439);
+screen='harjoitukset';
+for(const language of ['en','ru','uk']){
+ state.language=language;
+ for(const [id,kind,text,answer,alternatives,explanation,questionId] of learningHelp.practice.questions){
+  const q={id,kind,text,answer,options:[answer,...alternatives.split('|')],explanation,questionId};
+  const help=learningHelp.quiz[questionId];
+  assert.ok(byId.has(id));
+  assert.equal(new Set(q.options.map(normalize)).size,4,questionId);
+  assert.ok(help.cue && help.fullTranslation && help.sentence,questionId);
+  assert.doesNotMatch(text,/\\[\\d+\\]/);
+  assert.doesNotMatch(help.completed[language],/___|undefined/);
+  assert.equal(help[language],learningHelp.sentences[help.sentence][language]);
+  quiz={questions:[q],index:0,correct:0,selected:null,kind,topic:'',review:false,language,hasTranslation:false};
+  renderQuiz();
+  assert.match(main.innerHTML,/Käännä lause/);
+  assert.match(main.innerHTML,/Vinkki/);
+  assert.ok(main.innerHTML.includes(esc(help.cue)),questionId);
+  assert.ok(main.innerHTML.includes(esc(help[language])),questionId);
+  assert.ok(main.innerHTML.includes(esc(help[hints[language]])),questionId);
+  for(const selection of [q.answer,q.options[1]]){
+   quiz.selected=selection;renderQuiz();
+   assert.match(main.innerHTML,/Seuraava kysymys|Näytä tulos/);
+   assert.match(main.innerHTML,/Näytä vastausvaihtoehdot/);
+   assert.ok(main.innerHTML.includes(esc(help.completed[language])));
+   assert.ok(main.innerHTML.includes(esc(explanation)));
+  }
+ }
+}
+// Confirm an error in a new task enters the existing shared-word review queue.
+const practiceRow=learningHelp.practice.questions.find(r=>r[0]==='tulostin');
+const [id,kind,text,answerText,alts,explanation,questionId]=practiceRow;
+const practiceQuestion={id,kind,text,answer:answerText,options:[answerText,...alts.split('|')],explanation,questionId};
+updateStats(id,{errors:0,streak:0,due:false});
+quiz={questions:[practiceQuestion],index:0,correct:0,selected:null,kind,topic:'',review:false,language:'ru',hasTranslation:false};
+state.language='ru';answer(1);
+assert.equal(statsFor(id).errors,1);assert.equal(statsFor(id).due,true);
+setLanguage('uk');assert.equal(quiz.selected,practiceQuestion.options[1]);
+assert.equal(quiz.questions[0].questionId,questionId);
+assert.ok(main.innerHTML.includes(esc(learningHelp.quiz[questionId].completed.uk)));
+for(let i=0;i<2;i++){quiz.selected=null;answer(0);}
+assert.equal(statsFor(id).due,false);assert.equal(statsFor(id).streak,2);
+assert.equal(JSON.parse(localStorage.getItem(key)).progress[id].errors,1);
+`,context);
+console.log('V2.1.3 passed: all 439 dictionary entries, 468 card/rection sources, 156 verb entries, 695 new gap + 412 new verb tasks, 3 languages before/after answers, hints, shared review state, and preserved 246 rection tasks.');

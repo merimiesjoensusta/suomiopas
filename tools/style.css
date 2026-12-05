@@ -12,6 +12,7 @@
 
 .quiz-answered{margin-top:.65rem}
 .quiz-answered summary{cursor:pointer;min-height:44px;display:list-item;padding:.55rem .1rem;color:var(--accent)}
+.quiz-cue{font-size:.9rem;line-height:1.35;color:var(--muted);margin:.35rem 0;overflow-wrap:anywhere}
 @media(max-width:739px){
   main:has(.quiz-running){padding-block:.65rem}
   .quiz-heading h1{font-size:1.25rem;margin-bottom:.55rem}
@@ -61,3 +62,11 @@ input[type=text],textarea{font:inherit;background:var(--panel);color:var(--ink);
 @media(max-width:739px){.grammar-running .feedback{max-height:min(42dvh,max(140px,calc(100dvh - 420px)))}.grammar-running .actions:not(.gram-footer) button{font-size:.9rem;padding-inline:.6rem}}
 /* Reserve space for the card controls even on a short phone viewport. */
 @media(max-width:739px){.flip{min-height:180px;max-height:max(180px,calc(100dvh - 440px));align-content:start}.flip[aria-pressed=false]{align-content:center}}
+
+/* Keep the question, optional help and feedback inside the phone viewport.
+   Long content remains readable through scrolling inside the card. */
+@media(max-width:739px){
+  .quiz-panel{max-height:max(260px,calc(100dvh - 260px - env(safe-area-inset-bottom)));overflow-y:auto;scrollbar-gutter:stable;overscroll-behavior:contain}
+  .quiz-panel .quiz-next{position:sticky;bottom:-.75rem;background:var(--panel);padding:.5rem 0 .75rem;margin-bottom:-.75rem}
+}
+@media(max-width:400px){.quiz-panel .choices-long{grid-template-columns:1fr}}

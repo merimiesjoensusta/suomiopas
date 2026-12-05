@@ -58,7 +58,7 @@ const button = (id, text, primary = false) => `<button type="button" data-action
 function trainingSizeHTML(prefix) {
   return `<fieldset class="training-size"><legend>Tehtäviä harjoituksessa</legend><div>${[10,20,30].map(n=>`<label><input type="radio" name="${prefix}-size" data-training-size value="${n}"${state.trainingSize===n?' checked':''}><span>${n}</span></label>`).join('')}</div></fieldset>`;
 }
-const trainingCountText = available => `Harjoitus: ${Math.min(state.trainingSize,available)} tehtävää.${available < state.trainingSize ? ` Valinnassa on ${available} erilaista tehtävää; niitä ei toisteta kierroksella.` : ''}`;
+const trainingCountText = available => `Harjoitus: ${Math.min(state.trainingSize,available)} tehtävää. Valinnassa on ${available} tehtävää.${available < state.trainingSize ? ' Tehtäviä ei toisteta kierroksella.' : ''}`;
 function setTrainingSize(value) { state.trainingSize=validTrainingSize(value); persist(); }
 function updateTrainingAvailability() {
   if(screen==='harjoitukset'&&(!quiz||!quiz.questions.length)) query('#quiz-availability').textContent=trainingCountText(quizAvailable(query('#quiz-kind').value,query('#quiz-topic').value));
@@ -244,6 +244,7 @@ const examples = [
 const kinds = {sekoitus:'Sekoitus', kaannos:'Valitse käännös', aukot:'Täydennä lause', rektio:'Valitse oikea rektio', verbi:'Valitse sopiva verbi'};
 examples.push(...learningHelp.culture.questions);
 examples.push(...learningHelp.rektio.questions);
+examples.push(...learningHelp.practice.questions);
 function quizAvailable(kind,topic) {
   const pool=entries.filter(item=>!topic||item.topics.includes(topic));
   if(kind==='sekoitus'||kind==='kaannos')return pool.length;
@@ -301,8 +302,9 @@ function renderQuiz() {
     ? support('Käännä lause', translated(done && help.completed ? help.completed[quiz.language] : help[quiz.language], quiz.language)) + (!done ? support('Vinkki', hint) : '')
     : done ? sentenceExample(q.explanation) : support('Vinkki', hint);
   const choices = q.options.map((value,i) => `<button type="button" data-answer="${i}"${q.kind === 'kaannos' ? ` lang="${quiz.language}"` : ''}${done ? ` disabled class="${value === q.answer ? 'correct' : value === quiz.selected ? 'bad' : ''}"` : ''}>${esc(value)}</button>`).join('');
+  const choiceClass = q.options.some(value=>value.split(/\s+/).some(word=>word.length>16)) ? 'choices choices-long' : 'choices';
   const detail = q.kind === 'kaannos' ? `<p>Oikea käännös <strong lang="${quiz.language}">${esc(q.answer)}</strong></p>` : `<p>Oikea vastaus <strong>${esc(q.answer)}</strong></p><p>${esc(q.explanation)}</p>`;
-  main.innerHTML = `<div class="quiz-running"><div class="quiz-heading">${title}</div><section class="panel quiz-panel"><div class="muted">${quiz.index+1} / ${quiz.questions.length}</div><progress class="quiz-progress" max="${quiz.questions.length}" value="${quiz.index + Number(done)}" aria-label="Eteneminen"></progress><p class="muted">${kinds[q.kind]}</p><h2 class="question" tabindex="-1">${esc(q.text)}</h2>${done ? `<details class="quiz-answered"><summary>Näytä vastausvaihtoehdot</summary><div class="choices">${choices}</div></details>` : `<div class="choices">${choices}</div>`}<div class="learning-help">${quizSupport}</div>${done ? `<div class="feedback${correct ? '' : ' bad'}" tabindex="-1" role="status"><strong>${correct ? 'Oikein' : 'Väärin'}</strong>${detail}</div><div class="actions space quiz-next">${button('next-question',quiz.index+1===quiz.questions.length ? 'Näytä tulos' : 'Seuraava kysymys', true)}</div>` : ''}</section><div class="space quiz-exit">${button('new-quiz','Valitse toinen harjoitus')}</div></div>`;
+  main.innerHTML = `<div class="quiz-running"><div class="quiz-heading">${title}</div><section class="panel quiz-panel"><div class="muted">${quiz.index+1} / ${quiz.questions.length}</div><progress class="quiz-progress" max="${quiz.questions.length}" value="${quiz.index + Number(done)}" aria-label="Eteneminen"></progress><p class="muted">${kinds[q.kind]}</p>${help?.cue ? `<p class="quiz-cue">${esc(help.cue)}</p>` : ''}<h2 class="question" tabindex="-1">${esc(q.text)}</h2>${done ? `<details class="quiz-answered"><summary>Näytä vastausvaihtoehdot</summary><div class="${choiceClass}">${choices}</div></details>` : `<div class="${choiceClass}">${choices}</div>`}<div class="learning-help">${quizSupport}</div>${done ? `<div class="feedback${correct ? '' : ' bad'}" tabindex="-1" role="status"><strong>${correct ? 'Oikein' : 'Väärin'}</strong>${detail}</div><div class="actions space quiz-next">${button('next-question',quiz.index+1===quiz.questions.length ? 'Näytä tulos' : 'Seuraava kysymys', true)}</div>` : ''}</section><div class="space quiz-exit">${button('new-quiz','Valitse toinen harjoitus')}</div></div>`;
 }
 function answer(index) {
   if (!quiz || quiz.selected !== null) return;
