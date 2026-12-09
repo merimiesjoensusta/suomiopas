@@ -10,8 +10,8 @@ const helpData=page.match(/id="learning-help" type="application\/json">(.*?)<\/s
 const records=JSON.parse(lexData), learning=JSON.parse(helpData);
 const source=JSON.parse(fs.readFileSync(path.join(__dirname,'verbirektiot-2026-12-09.json'),'utf8'));
 assert.equal(records.length,443); assert.equal(learning.twoStage.length,444); assert.equal(learning.decemberPractice.length,64);
-assert.equal(learning.release.version,'2.1.4');
-assert.ok(fs.readFileSync(path.join(root,'sw.js'),'utf8').includes('v2.1.4-20261209'));
+assert.equal(learning.release.version,'2.1.5');
+assert.ok(fs.readFileSync(path.join(root,'sw.js'),'utf8').includes('v2.1.5-20261209'));
 const groups=new Map(source.source_groups.map(g=>[g.group,g.lemmas]));
 const sourceRows=learning.twoStage.filter(q=>q.questionId.startsWith('oppimateriaali-2026-12-09-'));
 assert.equal(sourceRows.length,32);
@@ -51,14 +51,25 @@ for(const lang of ['en','ru','uk']){
    const h=learningHelp.quiz[q.questionId];
    assert.ok(h[lang]&&h['hint'+lang[0].toUpperCase()+lang.slice(1)]);
    assert.equal(new Set(q.options.map(normalize)).size,4);
+   assert.ok(q.formCue.startsWith('Käytä muotoa: '));
+   assert.ok(!q.formCue.includes(' / '));
    for(const [verbCorrect,formCorrect] of [[true,true],[true,false],[false,true],[false,false]]){
      const bothCorrect=verbCorrect&&formCorrect;
      q.verbChoice=null;q.errorRecorded=false;updateStats(q.id,{errors:0,streak:0,due:false});
      quiz={questions:[q],index:0,correct:0,selected:null,kind:TWO_STAGE,topic:'',review:false,language:lang,hasTranslation:false};
      renderQuiz();assert.match(main.innerHTML,/1. Valitse sopiva verbi/);assert.doesNotMatch(main.innerHTML,/data-form-choice=/);
+     assert.ok(main.innerHTML.includes(esc(q.formCue)));assert.match(main.innerHTML,/class="required-form"/);
      twoStageChooseVerb(q.verbs.findIndex(v=>verbCorrect?v===q.lemma:v!==q.lemma));
-     assert.match(main.innerHTML,/2. Valitse oikea muoto/);assert.ok(main.innerHTML.includes(esc(q.lemma)));
-     twoStageChooseForm(q.options.findIndex(v=>formCorrect?v===q.answer:v!==q.answer));
+     if(verbCorrect){
+       assert.match(main.innerHTML,/2. Valitse oikea muoto/);assert.ok(main.innerHTML.includes(esc(q.lemma)));
+       assert.ok(main.innerHTML.includes(esc(q.formCue)));
+       twoStageChooseForm(q.options.findIndex(v=>formCorrect?v===q.answer:v!==q.answer));
+     }else{
+       assert.doesNotMatch(main.innerHTML,/data-form-choice=|2. Valitse oikea muoto/);
+       assert.match(main.innerHTML,/feedback bad/);assert.match(main.innerHTML,/Väärin/);
+       assert.match(main.innerHTML,/Oikea verbi/);
+       twoStageChooseForm(q.options.indexOf(q.answer));assert.equal(quiz.selected,null);
+     }
      assert.equal(quiz.correct,bothCorrect?1:0);assert.equal(statsFor(q.id).errors,bothCorrect?0:1);assert.equal(statsFor(q.id).due,!bothCorrect);
      assert.match(main.innerHTML,/Näytä tulos/);assert.ok(main.innerHTML.includes(esc(h.completed?.[lang]||h[lang])));
      twoStageChooseForm(0);assert.equal(statsFor(q.id).errors,bothCorrect?0:1);
@@ -73,4 +84,4 @@ const deck=cards.deck;cards.index=deck.length-1;const last=deck[cards.index].ite
 const listeners=main.events.click;for(const listener of listeners)listener({target:{closest:()=>({dataset:{action:'next-card'}})}});
 assert.notEqual(cards.deck,deck);assert.equal(cards.index,0);assert.notEqual(cards.deck[0].item.id,last);
 `,context);
-console.log('PASS v2.1.4: counts, 32 original groups, all 444 two-stage questions in 3 languages, error recorded once, 10/20/30, card reshuffle, cache version.');
+console.log('PASS v2.1.5: counts, 32 original groups, all 444 two-stage questions in 3 languages, error recorded once, 10/20/30, card reshuffle, cache version.');

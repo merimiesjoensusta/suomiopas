@@ -1,6 +1,6 @@
 'use strict';
 const prefix = 'suomiopas:' + self.registration.scope;
-const version = prefix + ':v2.1.4-20261209';
+const version = prefix + ':v2.1.5-20261209';
 const bundle = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(version).then(cache => cache.addAll(bundle)));

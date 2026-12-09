@@ -4,3 +4,15 @@
 .two-stage-choices {grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px;}
 .two-stage-choices button {min-width:0;overflow-wrap:anywhere;white-space:normal;padding:7px;min-height:44px;font-size:.95rem;}
 @media (max-width:380px) {.two-stage-choices button {font-size:.87rem;padding:5px;} }
+
+/* Required form is an instruction, not a hint. It stays visible in both steps. */
+.required-form {font-size:.95rem;font-weight:700;line-height:1.35;color:var(--ink);background:var(--fill);border-left:3px solid var(--accent);border-radius:8px;padding:.45rem .6rem;margin:.25rem 0;}
+.two-stage-error {border:1px solid var(--danger);background:var(--wrong);}
+.two-stage-error .quiz-next {background:var(--wrong);}
+.two-stage-error .required-form {border-left-color:var(--danger);background:var(--panel);}
+.two-stage-error .muted:first-child {color:var(--danger);font-weight:700;}
+.two-stage-error .feedback.bad {border:1px solid var(--danger);}
+
+.quiz-panel .completed-sentence {font-weight:650;line-height:1.35;}
+.quiz-panel .result-form {font-size:.9rem;}
+.two-stage-error .feedback.bad {margin-top:0;}

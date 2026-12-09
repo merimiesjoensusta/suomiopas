@@ -1,4 +1,4 @@
-"""Deterministic post-build integration for SuomiOpas 2.1.3 -> 2.1.4.
+"""Deterministic post-build integration for SuomiOpas 2.1.3 -> 2.1.5.
 Keeps original data, source IDs, review and all legacy quiz modes intact.
 No network calls, no git writes. Run from build.py after base build.
 """
@@ -7,7 +7,7 @@ import json, re, hashlib
 from build_practice import FORM_LABELS
 TOOLS=Path(__file__).parent
 LANGS=('en','ru','uk')
-RELEASE={'version':'2.1.4','date':'2026-12-09'}
+RELEASE={'version':'2.1.5','date':'2026-12-09'}
 # Four choices of the same verb, including the reviewed answer. For the new
 # exercise, tense is made explicit even where the paper permits another tense.
 NEW_FORMS=[
@@ -51,12 +51,23 @@ def sample(xs,seed,n): return sorted(unique(xs),key=lambda x:hashlib.sha256((see
 def replace_once(text,old,new):
     if text.count(old)!=1: raise ValueError(f'Expected exactly one patch anchor: {old[:100]!r}; got {text.count(old)}')
     return text.replace(old,new,1)
-def form_cue(spec,answer,question):
+def form_cue(spec,answer,question,annotation=None):
+    # Use the reviewed source annotation rather than guessing from the spelling.
     matches=[k for k,v in spec['forms'].items() if v.lower()==answer.lower()]
     if not matches: raise ValueError(f'Unreviewed verb form {answer}: {question}')
-    # Identical written forms can represent more than one tense/person. Show
-    # all compatible labels rather than claiming a single morphological parse.
-    return 'Muoto: '+' / '.join(LABELS.get(k,k) for k in matches)
+    if annotation is not None:
+        if annotation not in matches: raise ValueError((question,annotation,matches))
+        chosen=annotation
+    elif len(matches)==1:
+        chosen=matches[0]
+    # Supplementary rection sentences use reviewed finite/infinitive templates.
+    elif question.startswith(('En ','Emme ')) and 'neg' in matches: chosen='neg'
+    elif question.startswith('___ kuva ') and 'imp' in matches: chosen='imp'
+    elif question.startswith('Hän ') and 'pr3' in matches: chosen='pr3'
+    elif question.startswith('Tämä voi ') and 'inf' in matches: chosen='inf'
+    elif 'pr1' in matches and 'im1' in matches: chosen='pr1'
+    else: raise ValueError(f'Ambiguous supplementary template: {question}: {matches}')
+    return 'Käytä muotoa: '+LABELS.get(chosen, 'puhekielinen ilmaus' if chosen=='expression' else chosen)
 def extend_data(entries,help_data,bank,source):
     assert len(entries)==439, 'Expected original 439 entries'
     assert help_data['practice']['counts']=={'aukot':695,'verbi':412}
@@ -65,6 +76,8 @@ def extend_data(entries,help_data,bank,source):
     # First derive 412 additional form questions from the verified v2.1.3 bank.
     # Convert original distractors to lemmas when uniquely recognizable; for
     # collisions choose unrelated families from the same existing bank.
+    annotations={a['source']:a['form'] for a in bank['sources']}
+    coverage={c['questionId']:c for c in help_data['practice']['coverage']}
     specs=bank['lexemes']; verb_specs={k:v for k,v in specs.items() if isinstance(v.get('forms'),dict)}
     for ident,kind,text,answer,alts,explanation,qid in help_data['practice']['questions']:
         if kind!='verbi': continue
@@ -76,7 +89,11 @@ def extend_data(entries,help_data,bank,source):
         pool=[s['lemma'] for k,s in verb_specs.items() if k!=ident and s.get('family')!=spec.get('family') and s['lemma']!=lemma and s['lemma'].split()[0]!=lemma.split()[0]]
         verbs=unique([lemma,*related,*sample(pool,qid,12)])[:4]
         forms=[answer,*sample([v for v in spec['forms'].values() if v.lower()!=answer.lower()],qid,3)]
-        two.append(dict(id=ident,questionId=qid,lemma=lemma,text=text,answer=answer,verbs=verbs,forms=forms,meaningCue=qh.get('cue',''),formCue=form_cue(spec,answer,text),explanation=explanation))
+        c=coverage[qid]
+        label=form_cue(spec,answer,text,annotations[c['source']] if c['origin']=='dictionary' else None)
+        meaning=qh.get('cue','')
+        qh['requiredForm']=label
+        two.append(dict(id=ident,questionId=qid,lemma=lemma,text=text,answer=answer,verbs=verbs,forms=forms,meaningCue=meaning,formCue=label,explanation=explanation))
     assert len(two)==412
     for n,item in enumerate(source['items']):
         ident=item['lemma']; answer=item['answer']; sentence=item['sentence']; text=item['prompt']; pattern=item['rection']; translations=item['translations']; hint=item['vinkki']; qid=item['id']; forms=list(NEW_FORMS[n]); label=LABELS[NEW_LABELS[n]]
@@ -98,7 +115,7 @@ def extend_data(entries,help_data,bank,source):
         if sentence in sentences and sentences[sentence]!=translations: raise ValueError(f'Translation conflict: {sentence}')
         sentences[sentence]=dict(translations)
         # Explicit tense/person labels make the answer unique in a multiple-choice exercise.
-        formcue='Muoto: '+label
+        formcue='Käytä muotoa: '+label
         explain=f'{ident} → {answer}. {formcue}. Rektio: {pattern}.'
         semantic=hint['fi'].split('. ')[0].rstrip('.')+'.'
         # A few hints contain the exact target. The paper's sentence and original group
@@ -115,7 +132,7 @@ def extend_data(entries,help_data,bank,source):
                 # different grammatical form of the target as a distractor.
                 alternatives=list(SINGLE_DISTRACTORS[n]);cue=semantic+' '+formcue
             assert len(set(alternatives))==3 and answer not in alternatives
-            qhelp[key]={**base_help,'cue':cue}
+            qhelp[key]={**base_help,'cue':semantic if kind=='verbi' else f'Vihjesana: {ident}', 'requiredForm':formcue}
             new_questions.append([ident,kind,text,answer,'|'.join(alternatives),explain,key])
         two.append(dict(id=ident,questionId=qid+'-verbi',lemma=ident,text=text,answer=answer,verbs=list(groups[item['group']]),forms=forms,meaningCue=semantic,formCue=formcue,explanation=explain))
     assert len(entries)==443 and len(two)==444 and len(new_questions)==64
@@ -136,6 +153,7 @@ def patch_runtime(js):
     js=replace_once(js,'function quizAvailable(kind,topic) {','function quizAvailable(kind,topic) {\n  if(isTwoStageKind(kind))return twoStagePool(topic,kind).length;')
     js=replace_once(js,'function buildQuiz(kind, topic, review = false) {','function buildQuiz(kind, topic, review = false) {\n  if(isTwoStageKind(kind))return twoStageBuild(kind,topic,review);')
     js=replace_once(js,'  const done = quiz.selected !== null, correct = quiz.selected === q.answer;','  if(isTwoStageKind(quiz.kind)&&twoStageRender())return;\n  const done = quiz.selected !== null, correct = quiz.selected === q.answer;')
+    js=replace_once(js,'${help?.cue ? `<p class="quiz-cue">${esc(help.cue)}</p>` : \'\'}<h2 class="question"','${help?.cue ? `<p class="quiz-cue">${esc(help.cue)}</p>` : \'\'}${help?.requiredForm ? `<p class="required-form">${esc(help.requiredForm)}</p>` : \'\'}<h2 class="question"')
     js=replace_once(js,"  if (target.dataset.answer !== undefined) return answer(Number(target.dataset.answer));","  if (target.dataset.verbChoice !== undefined) return twoStageChooseVerb(Number(target.dataset.verbChoice));\n  if (target.dataset.formChoice !== undefined) return twoStageChooseForm(Number(target.dataset.formChoice));\n  if (target.dataset.answer !== undefined) return answer(Number(target.dataset.answer));")
     js=replace_once(js,"      cards.index = (cards.index + (action === 'previous' ? n-1 : 1)) % n;","""      if (!n) return;
       if (action === 'next-card' && cards.index === n-1) {
@@ -156,13 +174,13 @@ def upgrade_page(page,bank,source):
         page,n=re.subn(pattern,lambda m:m[1]+embed(obj)+m[3],page,count=1,flags=re.S);assert n==1
     page,n=re.subn(r'<script>(.*?)</script>',lambda m:'<script>'+patch_runtime(m[1])+'</script>',page,count=1,flags=re.S);assert n==1
     page=replace_once(page,'</style>',(TOOLS/'v214_styles.css').read_text()+'</style>')
-    page=page.replace('v2.1.3 · 05.12.2026','v2.1.4 · 09.12.2026').replace('Versio 2.1.3, julkaistu 05.12.2026','Versio 2.1.4, julkaistu 09.12.2026')
+    page=page.replace('v2.1.3 · 05.12.2026','v2.1.5 · 09.12.2026').replace('Versio 2.1.3, julkaistu 05.12.2026','Versio 2.1.5, julkaistu 09.12.2026')
     return page
 
 def upgrade(root):
     root=Path(root);page=root/'index.html'
     bank=json.loads((root/'tools/practice-bank.json').read_text());source=json.loads((TOOLS/'verbirektiot-2026-12-09.json').read_text())
     old=page.read_text();new=upgrade_page(old,bank,source);page.write_text(new)
-    sw=root/'sw.js';cache=sw.read_text().replace('v2.1.3-20261205','v2.1.4-20261209');assert 'v2.1.4-20261209' in cache;sw.write_text(cache)
+    sw=root/'sw.js';cache=sw.read_text().replace('v2.1.3-20261205','v2.1.5-20261209');assert 'v2.1.5-20261209' in cache;sw.write_text(cache)
 if __name__=='__main__':
     upgrade(TOOLS.parent)
