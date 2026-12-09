@@ -257,11 +257,25 @@ function buildQuiz(kind, topic, review = false) {
   const ids = new Set(pool.map(item=>item.id));
   const fixed = shuffle(examples.filter(([id,k]) => ids.has(id) && (kind === 'sekoitus' || k === kind))).map(([id,k,text,answer,alternatives,explanation,questionId]) =>
     ({id, questionId, kind:k, text, answer, options:shuffle([answer, ...alternatives.split('|')]), explanation}));
-  const words = shuffle(pool).flatMap(item => {
-    const gloss = item[lang][0].split(';')[0].trim();
-    const alternatives = [...new Set(shuffle(entries.filter(other => other.id !== item.id && !other[lang].some(text => normalize(text).includes(normalize(gloss))) && !item[lang].some(text => normalize(text).includes(normalize(other[lang][0].split(';')[0]))))).map(other=>other[lang][0].split(';')[0].trim()))].slice(0,3);
-    return alternatives.length === 3 ? [{id:item.id, kind:'kaannos', text:item.fi, answer:gloss, options:shuffle([gloss,...alternatives]), explanation:item.examples[0]}] : [];
-  });
+  // Prepare normalized translations only when this mode needs them.
+  const words = [];
+  if (kind === 'sekoitus' || kind === 'kaannos') {
+    const glosses = entries.map(item => {
+      const gloss=item[lang][0].split(';')[0].trim();
+      return {id:item.id,gloss,normalized:normalize(gloss),texts:item[lang].map(normalize)};
+    });
+    const glossById=new Map(glosses.map(item=>[item.id,item]));
+    for (const item of shuffle(pool)) {
+      const own=glossById.get(item.id);
+      const alternatives=new Set();
+      for (const other of shuffle(glosses)) {
+        if(other.id===own.id||other.texts.some(t=>t.includes(own.normalized))||own.texts.some(t=>t.includes(other.normalized)))continue;
+        alternatives.add(other.gloss);
+        if(alternatives.size===3)break;
+      }
+      if(alternatives.size===3)words.push({id:item.id,kind:'kaannos',text:item.fi,answer:own.gloss,options:shuffle([own.gloss,...alternatives]),explanation:item.examples[0]});
+    }
+  }
   let questions;
   if (kind === 'sekoitus') {
     const types = ['kaannos','aukot','rektio','verbi'];

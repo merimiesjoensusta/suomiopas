@@ -1,0 +1,934 @@
+{
+  "title": "Tärkeät verbit ja verbirektiot",
+  "source": "Учебное упражнение на трёх фотографиях, 9.12.2026",
+  "count": 32,
+  "language": "fi",
+  "translation_languages": [
+    "ru",
+    "en",
+    "uk"
+  ],
+  "hint_languages": [
+    "fi",
+    "ru",
+    "en",
+    "uk"
+  ],
+  "integration_notes": {
+    "ru": "Нейтральный формат для импорта в Suomiopas. Сопоставить поля с актуальной единой базой, добавить примеры к существующим леммам без дублей. Для Täydennä lause проверять answer без учёта регистра и лишних пробелов. Альтернативные формы принимать только когда контекст не фиксирует лицо/время; при показе перевода или грамматической подсказки, фиксирующих форму, использовать соответствующий основной ответ. Other_contextual_verb_answers содержит смысловые альтернативы, не считать их ошибкой в свободном задании, но не подменять ими целевую лемму в задании на выбор конкретного глагола. Переводы относятся к sentence, а не к альтернативным формам. В режиме Valitse sopiva verbi предлагать леммы из исходной группы и не показывать неоднозначные варианты одновременно без уточнения контекста. Не показывать rection и answer до ответа, если они раскрывают проверяемый материал. Не публиковать автоматически."
+  },
+  "source_groups": [
+    {
+      "group": 1,
+      "lemmas": [
+        "keskustella",
+        "lisätä",
+        "päästä",
+        "ilmoittaa",
+        "luottaa",
+        "huolehtia",
+        "selvitä"
+      ]
+    },
+    {
+      "group": 2,
+      "lemmas": [
+        "vaikuttaa",
+        "neuvotella",
+        "valmistua",
+        "kuulua",
+        "johtua",
+        "liittyä",
+        "valmistautua"
+      ]
+    },
+    {
+      "group": 3,
+      "lemmas": [
+        "jakaa",
+        "osallistua",
+        "perustua",
+        "pystyä",
+        "sitoutua",
+        "tarkastella"
+      ]
+    },
+    {
+      "group": 4,
+      "lemmas": [
+        "huolehtia",
+        "keskustella",
+        "olla riippuvainen",
+        "paneutua",
+        "pyrkiä",
+        "testata",
+        "tinkiä"
+      ]
+    },
+    {
+      "group": 5,
+      "lemmas": [
+        "kuulua",
+        "näkyä",
+        "ottaa vastuu",
+        "pystyä",
+        "päästä käsiksi"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "oppimateriaali-2026-12-09-verbi-01",
+      "group": 1,
+      "lemma": "luottaa",
+      "rection": "mihin? / keneen?",
+      "prompt": "Potilaat voivat ___ lääkäriin.",
+      "answer": "luottaa",
+      "sentence": "Potilaat voivat luottaa lääkäriin.",
+      "alternative_forms_without_tense_or_person_constraint": [],
+      "other_contextual_verb_answers": [],
+      "translations": {
+        "ru": "Пациенты могут доверять врачу.",
+        "en": "Patients can trust the doctor.",
+        "uk": "Пацієнти можуть довіряти лікарю."
+      },
+      "vinkki": {
+        "fi": "Lääkäriin voi uskoa ja hänen apuunsa voi turvautua. Voivat + perusmuoto.",
+        "ru": "Речь о доверии врачу. После voivat нужен инфинитив.",
+        "en": "Think of having confidence in the doctor. Use the infinitive after voivat.",
+        "uk": "Йдеться про довіру до лікаря. Після voivat потрібен інфінітив."
+      },
+      "exercise_types": [
+        "täydennä lause",
+        "valitse sopiva verbi"
+      ]
+    },
+    {
+      "id": "oppimateriaali-2026-12-09-verbi-02",
+      "group": 1,
+      "lemma": "lisätä",
+      "rection": "mitä/kenet? + mihin?",
+      "prompt": "Voitko ___ minut Moodleen?",
+      "answer": "lisätä",
+      "sentence": "Voitko lisätä minut Moodleen?",
+      "alternative_forms_without_tense_or_person_constraint": [],
+      "other_contextual_verb_answers": [],
+      "translations": {
+        "ru": "Можешь добавить меня в Moodle?",
+        "en": "Can you add me to Moodle?",
+        "uk": "Можеш додати мене до Moodle?"
+      },
+      "vinkki": {
+        "fi": "Joku otetaan mukaan järjestelmään. Voitko + perusmuoto.",
+        "ru": "Кого-то включают в систему. После voitko нужен инфинитив.",
+        "en": "Someone is being included in a system. Use the infinitive after voitko.",
+        "uk": "Когось включають до системи. Після voitko потрібен інфінітив."
+      },
+      "exercise_types": [
+        "täydennä lause",
+        "valitse sopiva verbi"
+      ]
+    },
+    {
+      "id": "oppimateriaali-2026-12-09-verbi-03",
+      "group": 1,
+      "lemma": "ilmoittaa",
+      "rection": "mistä?",
+      "prompt": "Opettaja ___ kurssin aikataulusta sähköpostilla.",
+      "answer": "ilmoittaa",
+      "sentence": "Opettaja ilmoittaa kurssin aikataulusta sähköpostilla.",
+      "alternative_forms_without_tense_or_person_constraint": [
+        "ilmoitti"
+      ],
+      "other_contextual_verb_answers": [],
+      "translations": {
+        "ru": "Преподаватель сообщает о расписании курса по электронной почте.",
+        "en": "The teacher provides information about the course schedule by email.",
+        "uk": "Викладач повідомляє про розклад курсу електронною поштою."
+      },
+      "vinkki": {
+        "fi": "Opettaja antaa tiedon opiskelijoille. Muoto: hän.",
+        "ru": "Преподаватель доводит информацию до студентов. Форма hän.",
+        "en": "The teacher communicates information to the students. Use the hän form.",
+        "uk": "Викладач доводить інформацію до студентів. Форма hän."
+      },
+      "exercise_types": [
+        "täydennä lause",
+        "valitse sopiva verbi"
+      ]
+    },
+    {
+      "id": "oppimateriaali-2026-12-09-verbi-04",
+      "group": 1,
+      "lemma": "keskustella",
+      "rection": "mistä?",
+      "prompt": "Tunnilla ___ opiskelutavoista.",
+      "answer": "keskustellaan",
+      "sentence": "Tunnilla keskustellaan opiskelutavoista.",
+      "alternative_forms_without_tense_or_person_constraint": [
+        "keskusteltiin"
+      ],
+      "other_contextual_verb_answers": [],
+      "translations": {
+        "ru": "На занятии обсуждают способы учёбы.",
+        "en": "Learning methods are discussed in class.",
+        "uk": "На занятті обговорюють способи навчання."
+      },
+      "vinkki": {
+        "fi": "Opiskelijat vaihtavat ajatuksia. Tekijää ei mainita: käytä passiivia.",
+        "ru": "Студенты обмениваются мнениями. Действующее лицо не названо: используй пассив.",
+        "en": "Students exchange ideas. No subject is named: use the passive.",
+        "uk": "Студенти обмінюються думками. Виконавця не названо: використай пасив."
+      },
+      "exercise_types": [
+        "täydennä lause",
+        "valitse sopiva verbi"
+      ]
+    },
+    {
+      "id": "oppimateriaali-2026-12-09-verbi-05",
+      "group": 1,
+      "lemma": "päästä",
+      "rection": "tekemään / mihin?",
+      "prompt": "Minä ___ opiskelemaan sairaanhoitajakoulutukseen.",
+      "answer": "pääsen",
+      "sentence": "Minä pääsen opiskelemaan sairaanhoitajakoulutukseen.",
+      "alternative_forms_without_tense_or_person_constraint": [
+        "pääsin"
+      ],
+      "other_contextual_verb_answers": [],
+      "translations": {
+        "ru": "Я получаю возможность учиться на медсестру / медбрата.",
+        "en": "I get to study nursing.",
+        "uk": "Я отримую можливість навчатися на медсестру / медбрата."
+      },
+      "vinkki": {
+        "fi": "Saan mahdollisuuden aloittaa opinnot. Muoto: minä.",
+        "ru": "Я получаю возможность начать учёбу. Форма minä.",
+        "en": "I get the opportunity to start studying. Use the minä form.",
+        "uk": "Я отримую можливість розпочати навчання. Форма minä."
+      },
+      "exercise_types": [
+        "täydennä lause",
+        "valitse sopiva verbi"
+      ]
+    },
+    {
+      "id": "oppimateriaali-2026-12-09-verbi-06",
+      "group": 1,
+      "lemma": "selvitä",
+      "rection": "mistä?",
+      "prompt": "Miten sinä ___ ensimmäisistä opiskeluviikoista?",
+      "answer": "selvisit",
+      "sentence": "Miten sinä selvisit ensimmäisistä opiskeluviikoista?",
+      "alternative_forms_without_tense_or_person_constraint": [
+        "selviät"
+      ],
+      "other_contextual_verb_answers": [],
+      "translations": {
+        "ru": "Как ты справился с первыми неделями учёбы?",
+        "en": "How did you get through the first weeks of studying?",
+        "uk": "Як ти впорався з першими тижнями навчання?"
+      },
+      "vinkki": {
+        "fi": "Miten pärjäsit alkuvaiheen haasteissa? Muoto: sinä; mennyt aika on luonteva.",
+        "ru": "Как ты преодолел трудности в начале учёбы? Форма sinä; прошедшее время здесь естественно.",
+        "en": "How did you cope with the initial challenges? Use the sinä form; past tense is natural.",
+        "uk": "Як ти подолав початкові труднощі? Форма sinä; минулий час тут природний."
+      },
+      "exercise_types": [
+        "täydennä lause",
+        "valitse sopiva verbi"
+      ]
+    },
+    {
+      "id": "oppimateriaali-2026-12-09-verbi-07",
+      "group": 1,
+      "lemma": "huolehtia",
+      "rection": "mistä?",
+      "prompt": "Opiskelijan täytyy ___ omasta jaksamisestaan.",
+      "answer": "huolehtia",
+      "sentence": "Opiskelijan täytyy huolehtia omasta jaksamisestaan.",
+      "alternative_forms_without_tense_or_person_constraint": [],
+      "other_contextual_verb_answers": [],
+      "translations": {
+        "ru": "Студент должен заботиться о своём самочувствии и запасе сил.",
+        "en": "A student must take care of their well-being and energy levels.",
+        "uk": "Студент має дбати про своє самопочуття та запас сил."
+      },
+      "vinkki": {
+        "fi": "Opiskelijan pitää pitää itsestään hyvää huolta. Täytyy + perusmuoto.",
+        "ru": "Студент должен следить за своим состоянием. После täytyy — инфинитив.",
+        "en": "The student needs to look after themselves. Use the infinitive after täytyy.",
+        "uk": "Студент має піклуватися про себе. Після täytyy — інфінітив."
+      },
+      "exercise_types": [
+        "täydennä lause",
+        "valitse sopiva verbi"
+      ]
+    },
+    {
+      "id": "oppimateriaali-2026-12-09-verbi-08",
+      "group": 2,
+      "lemma": "valmistautua",
+      "rection": "mihin?",
+      "prompt": "Oppitunnilla ___ suulliseen esitykseen.",
+      "answer": "valmistaudutaan",
+      "sentence": "Oppitunnilla valmistaudutaan suulliseen esitykseen.",
+      "alternative_forms_without_tense_or_person_constraint": [
+        "valmistauduttiin",
+        "valmistaudun"
+      ],
+      "other_contextual_verb_answers": [],
+      "translations": {
+        "ru": "На занятии готовятся к устному выступлению.",
+        "en": "Preparations for an oral presentation are made in class.",
+        "uk": "На занятті готуються до усного виступу."
+      },
+      "vinkki": {
+        "fi": "Esitystä varten harjoitellaan etukäteen. Tekijää ei mainita: passiivi sopii.",
+        "ru": "К выступлению готовятся заранее. Действующее лицо не названо: подходит пассив.",
+        "en": "People practise in advance for a presentation. No subject is named: the passive fits.",
+        "uk": "До виступу готуються заздалегідь. Виконавця не названо: підходить пасив."
+      },
+      "exercise_types": [
+        "täydennä lause",
+        "valitse sopiva verbi"
+      ]
+    },
+    {
+      "id": "oppimateriaali-2026-12-09-verbi-09",
+      "group": 2,
+      "lemma": "neuvotella",
+      "rection": "kenen kanssa? + mistä?",
+      "prompt": "Sinun täytyy ___ työnantajan kanssa työajoista.",
+      "answer": "neuvotella",
+      "sentence": "Sinun täytyy neuvotella työnantajan kanssa työajoista.",
+      "alternative_forms_without_tense_or_person_constraint": [],
+      "other_contextual_verb_answers": [],
+      "translations": {
+        "ru": "Тебе нужно договориться с работодателем о рабочем времени.",
+        "en": "You need to negotiate working hours with your employer.",
+        "uk": "Тобі потрібно домовитися з роботодавцем про робочий час."
+      },
+      "vinkki": {
+        "fi": "Tavoitteena on löytää yhteinen sopimus. Täytyy + perusmuoto.",
+        "ru": "Цель — прийти к соглашению. После täytyy нужен инфинитив.",
+        "en": "The aim is to reach an agreement. Use the infinitive after täytyy.",
+        "uk": "Мета — досягти спільної згоди. Після täytyy потрібен інфінітив."
+      },
+      "exercise_types": [
+        "täydennä lause",
+        "valitse sopiva verbi"
+      ]
+    },
+    {
+      "id": "oppimateriaali-2026-12-09-verbi-10",
+      "group": 2,
+      "lemma": "liittyä",
+      "rection": "mihin?",
+      "prompt": "Seminaarin aihe ___ ilmastonmuutokseen.",
+      "answer": "liittyy",
+      "sentence": "Seminaarin aihe liittyy ilmastonmuutokseen.",
+      "alternative_forms_without_tense_or_person_constraint": [],
+      "other_contextual_verb_answers": [],
+      "translations": {
+        "ru": "Тема семинара связана с изменением климата.",
+        "en": "The seminar topic is related to climate change.",
+        "uk": "Тема семінару пов’язана зі зміною клімату."
+      },
+      "vinkki": {
+        "fi": "Aiheella on yhteys ilmastonmuutokseen. Subjekti on yksikössä.",
+        "ru": "Тема имеет связь с изменением климата. Подлежащее в единственном числе.",
+        "en": "The topic has a connection to climate change. The subject is singular.",
+        "uk": "Тема має зв’язок зі зміною клімату. Підмет в однині."
+      },
+      "exercise_types": [
+        "täydennä lause",
+        "valitse sopiva verbi"
+      ]
+    },
+    {
+      "id": "oppimateriaali-2026-12-09-verbi-11",
+      "group": 2,
+      "lemma": "johtua",
+      "rection": "mistä?",
+      "prompt": "Ilmastonmuutos ___ kasvihuonepäästöistä.",
+      "answer": "johtuu",
+      "sentence": "Ilmastonmuutos johtuu kasvihuonepäästöistä.",
+      "alternative_forms_without_tense_or_person_constraint": [],
+      "other_contextual_verb_answers": [],
+      "translations": {
+        "ru": "Изменение климата обусловлено выбросами парниковых газов.",
+        "en": "Climate change is caused by greenhouse gas emissions.",
+        "uk": "Зміна клімату зумовлена викидами парникових газів."
+      },
+      "vinkki": {
+        "fi": "Päästöt ovat syy, ilmastonmuutos on seuraus. Muoto: se.",
+        "ru": "Выбросы — причина, изменение климата — следствие. Форма se.",
+        "en": "Emissions are the cause; climate change is the effect. Use the se form.",
+        "uk": "Викиди — причина, зміна клімату — наслідок. Форма se."
+      },
+      "exercise_types": [
+        "täydennä lause",
+        "valitse sopiva verbi"
+      ]
+    },
+    {
+      "id": "oppimateriaali-2026-12-09-verbi-12",
+      "group": 2,
+      "lemma": "kuulua",
+      "rection": "mihin?",
+      "prompt": "Opintojaksoon ___ tentti.",
+      "answer": "kuuluu",
+      "sentence": "Opintojaksoon kuuluu tentti.",
+      "alternative_forms_without_tense_or_person_constraint": [],
+      "other_contextual_verb_answers": [],
+      "translations": {
+        "ru": "В учебный курс входит экзамен.",
+        "en": "The course includes an exam.",
+        "uk": "До навчального курсу входить іспит."
+      },
+      "vinkki": {
+        "fi": "Tentti on osa opintojaksoa. Verbin muoto määräytyy sanan tentti mukaan.",
+        "ru": "Экзамен является частью курса. Форма глагола согласуется со словом tentti.",
+        "en": "The exam is part of the course. The verb agrees with tentti.",
+        "uk": "Іспит є частиною курсу. Форма дієслова узгоджується зі словом tentti."
+      },
+      "exercise_types": [
+        "täydennä lause",
+        "valitse sopiva verbi"
+      ]
+    },
+    {
+      "id": "oppimateriaali-2026-12-09-verbi-13",
+      "group": 2,
+      "lemma": "vaikuttaa",
+      "rection": "mihin?",
+      "prompt": "Ryhmän ilmapiiri ___ oppimiseen.",
+      "answer": "vaikuttaa",
+      "sentence": "Ryhmän ilmapiiri vaikuttaa oppimiseen.",
+      "alternative_forms_without_tense_or_person_constraint": [],
+      "other_contextual_verb_answers": [],
+      "translations": {
+        "ru": "Атмосфера в группе влияет на обучение.",
+        "en": "The group atmosphere affects learning.",
+        "uk": "Атмосфера в групі впливає на навчання."
+      },
+      "vinkki": {
+        "fi": "Ilmapiiri voi helpottaa tai vaikeuttaa oppimista. Muoto: se.",
+        "ru": "Атмосфера может облегчать или затруднять учёбу. Форма se.",
+        "en": "The atmosphere can make learning easier or harder. Use the se form.",
+        "uk": "Атмосфера може полегшувати або ускладнювати навчання. Форма se."
+      },
+      "exercise_types": [
+        "täydennä lause",
+        "valitse sopiva verbi"
+      ]
+    },
+    {
+      "id": "oppimateriaali-2026-12-09-verbi-14",
+      "group": 2,
+      "lemma": "valmistua",
+      "rection": "miksi? + mistä?",
+      "prompt": "Minä ___ filosofian maisteriksi Itä-Suomen yliopistosta.",
+      "answer": "valmistun",
+      "sentence": "Minä valmistun filosofian maisteriksi Itä-Suomen yliopistosta.",
+      "alternative_forms_without_tense_or_person_constraint": [
+        "valmistuin"
+      ],
+      "other_contextual_verb_answers": [],
+      "translations": {
+        "ru": "Я окончу Университет Восточной Финляндии со степенью магистра (filosofian maisteri, FM).",
+        "en": "I will graduate from the University of Eastern Finland with a Master’s degree (filosofian maisteri).",
+        "uk": "Я закінчу Університет Східної Фінляндії зі ступенем магістра (filosofian maisteri, FM)."
+      },
+      "vinkki": {
+        "fi": "Opinnot päättyvät ja saan tutkinnon. Muoto: minä.",
+        "ru": "Учёба заканчивается, и я получаю степень. Форма minä.",
+        "en": "My studies end and I receive a degree. Use the minä form.",
+        "uk": "Навчання завершується, і я отримую ступінь. Форма minä."
+      },
+      "exercise_types": [
+        "täydennä lause",
+        "valitse sopiva verbi"
+      ]
+    },
+    {
+      "id": "oppimateriaali-2026-12-09-verbi-15",
+      "group": 3,
+      "lemma": "osallistua",
+      "rection": "mihin?",
+      "prompt": "___ sinä eilen tapahtumaan?",
+      "answer": "Osallistuitko",
+      "sentence": "Osallistuitko sinä eilen tapahtumaan?",
+      "alternative_forms_without_tense_or_person_constraint": [],
+      "other_contextual_verb_answers": [],
+      "translations": {
+        "ru": "Ты вчера участвовал в мероприятии?",
+        "en": "Did you take part in the event yesterday?",
+        "uk": "Ти вчора брав участь у заході?"
+      },
+      "vinkki": {
+        "fi": "Olitko mukana tapahtumassa? Eilen → imperfekti; kysymys → -ko/-kö.",
+        "ru": "Ты был участником мероприятия? Eilen указывает на прошедшее время; нужен вопросительный суффикс -ko/-kö.",
+        "en": "Were you involved in the event? Eilen signals past tense; add the question suffix -ko/-kö.",
+        "uk": "Ти був учасником заходу? Eilen вказує на минулий час; потрібен питальний суфікс -ko/-kö."
+      },
+      "exercise_types": [
+        "täydennä lause",
+        "valitse sopiva verbi"
+      ]
+    },
+    {
+      "id": "oppimateriaali-2026-12-09-verbi-16",
+      "group": 3,
+      "lemma": "pystyä",
+      "rection": "tekemään",
+      "prompt": "Oppimisessa on tärkeää ___ keskittymään opiskeltavaan asiaan.",
+      "answer": "pystyä",
+      "sentence": "Oppimisessa on tärkeää pystyä keskittymään opiskeltavaan asiaan.",
+      "alternative_forms_without_tense_or_person_constraint": [],
+      "other_contextual_verb_answers": [],
+      "translations": {
+        "ru": "В процессе обучения важно уметь сосредоточиться на изучаемом материале.",
+        "en": "In learning, it is important to be able to focus on what you are studying.",
+        "uk": "У процесі навчання важливо вміти зосередитися на матеріалі, який вивчаєш."
+      },
+      "vinkki": {
+        "fi": "Kyse on kyvystä tehdä jotakin. On tärkeää + perusmuoto.",
+        "ru": "Речь о способности что-то делать. После on tärkeää — инфинитив.",
+        "en": "Think of being able to do something. Use the infinitive after on tärkeää.",
+        "uk": "Йдеться про здатність щось робити. Після on tärkeää — інфінітив."
+      },
+      "exercise_types": [
+        "täydennä lause",
+        "valitse sopiva verbi"
+      ]
+    },
+    {
+      "id": "oppimateriaali-2026-12-09-verbi-17",
+      "group": 3,
+      "lemma": "perustua",
+      "rection": "mihin?",
+      "prompt": "Yleinen ja tunnettu tapa kuvata ryhmän eri vaiheita ___ Bruce Tuckmanin jo vuonna 1965 esittelemään malliin.",
+      "answer": "perustuu",
+      "sentence": "Yleinen ja tunnettu tapa kuvata ryhmän eri vaiheita perustuu Bruce Tuckmanin jo vuonna 1965 esittelemään malliin.",
+      "alternative_forms_without_tense_or_person_constraint": [],
+      "other_contextual_verb_answers": [],
+      "translations": {
+        "ru": "Распространённый и известный способ описания этапов развития группы основывается на модели, представленной Брюсом Такменом ещё в 1965 году.",
+        "en": "A common and well-known way to describe the stages of a group is based on the model Bruce Tuckman presented in 1965.",
+        "uk": "Поширений і відомий спосіб опису етапів розвитку групи ґрунтується на моделі, яку Брюс Такмен представив ще 1965 року."
+      },
+      "vinkki": {
+        "fi": "Malli toimii kuvauksen pohjana. Subjekti on tapa, yksikössä.",
+        "ru": "Модель служит основой описания. Подлежащее tapa стоит в единственном числе.",
+        "en": "The model is the foundation of the description. The subject tapa is singular.",
+        "uk": "Модель є основою опису. Підмет tapa стоїть в однині."
+      },
+      "exercise_types": [
+        "täydennä lause",
+        "valitse sopiva verbi"
+      ]
+    },
+    {
+      "id": "oppimateriaali-2026-12-09-verbi-18",
+      "group": 3,
+      "lemma": "tarkastella",
+      "rection": "mitä?",
+      "prompt": "Artikkelissa ___ ryhmän kehitystä.",
+      "answer": "tarkastellaan",
+      "sentence": "Artikkelissa tarkastellaan ryhmän kehitystä.",
+      "alternative_forms_without_tense_or_person_constraint": [
+        "tarkasteltiin"
+      ],
+      "other_contextual_verb_answers": [],
+      "translations": {
+        "ru": "В статье рассматривается развитие группы.",
+        "en": "The article examines the development of a group.",
+        "uk": "У статті розглядається розвиток групи."
+      },
+      "vinkki": {
+        "fi": "Artikkelissa tutkitaan ja analysoidaan aihetta. Tekijää ei mainita: passiivi.",
+        "ru": "В статье анализируют тему. Действующее лицо не названо: пассив.",
+        "en": "The topic is examined and analysed in the article. No subject is named: use the passive.",
+        "uk": "У статті аналізують тему. Виконавця не названо: пасив."
+      },
+      "exercise_types": [
+        "täydennä lause",
+        "valitse sopiva verbi"
+      ]
+    },
+    {
+      "id": "oppimateriaali-2026-12-09-verbi-19",
+      "group": 3,
+      "lemma": "jakaa",
+      "rection": "mitä/mikä? + mihin?",
+      "prompt": "Ryhmän kehitys ___ viiteen toisiaan seuraaviin vaiheisiin.",
+      "answer": "jaetaan",
+      "sentence": "Ryhmän kehitys jaetaan viiteen toisiaan seuraaviin vaiheisiin.",
+      "alternative_forms_without_tense_or_person_constraint": [
+        "jaettiin"
+      ],
+      "other_contextual_verb_answers": [],
+      "translations": {
+        "ru": "Развитие группы делится на пять последовательных этапов.",
+        "en": "Group development is divided into five consecutive stages.",
+        "uk": "Розвиток групи поділяється на п’ять послідовних етапів."
+      },
+      "vinkki": {
+        "fi": "Kokonaisuudesta muodostetaan viisi osaa. Tekijää ei mainita: passiivi.",
+        "ru": "Целое разбивают на пять частей. Действующее лицо не названо: пассив.",
+        "en": "A whole is separated into five parts. No subject is named: use the passive.",
+        "uk": "Ціле поділяють на п’ять частин. Виконавця не названо: пасив."
+      },
+      "exercise_types": [
+        "täydennä lause",
+        "valitse sopiva verbi"
+      ]
+    },
+    {
+      "id": "oppimateriaali-2026-12-09-verbi-20",
+      "group": 3,
+      "lemma": "sitoutua",
+      "rection": "mihin?",
+      "prompt": "Kaikkien pitää ___ ryhmän toimintaan.",
+      "answer": "sitoutua",
+      "sentence": "Kaikkien pitää sitoutua ryhmän toimintaan.",
+      "alternative_forms_without_tense_or_person_constraint": [],
+      "other_contextual_verb_answers": [
+        "osallistua"
+      ],
+      "translations": {
+        "ru": "Все должны взять на себя обязательство участвовать в работе группы.",
+        "en": "Everyone must commit to the group’s activities.",
+        "uk": "Усі мають взяти на себе зобов’язання брати участь у роботі групи."
+      },
+      "vinkki": {
+        "fi": "Kyse ei ole vain mukana olemisesta, vaan myös vastuusta ja pitkäjänteisyydestä. Pitää + perusmuoto.",
+        "ru": "Речь не просто об участии, а об ответственности и готовности соблюдать обязательства. После pitää — инфинитив.",
+        "en": "It is more than taking part: think of commitment and responsibility. Use the infinitive after pitää.",
+        "uk": "Йдеться не лише про участь, а й про відповідальність та готовність виконувати зобов’язання. Після pitää — інфінітив."
+      },
+      "exercise_types": [
+        "täydennä lause",
+        "valitse sopiva verbi"
+      ]
+    },
+    {
+      "id": "oppimateriaali-2026-12-09-verbi-21",
+      "group": 4,
+      "lemma": "testata",
+      "rection": "mitä?",
+      "prompt": "Tutkimusryhmä ___ parhaillaan uutta tekoälysovellusta ennen sen käyttöönottoa.",
+      "answer": "testaa",
+      "sentence": "Tutkimusryhmä testaa parhaillaan uutta tekoälysovellusta ennen sen käyttöönottoa.",
+      "alternative_forms_without_tense_or_person_constraint": [],
+      "other_contextual_verb_answers": [],
+      "translations": {
+        "ru": "Исследовательская группа сейчас тестирует новое ИИ-приложение перед его внедрением.",
+        "en": "The research team is currently testing a new AI application before putting it into use.",
+        "uk": "Дослідницька група зараз тестує новий застосунок ШІ перед його впровадженням."
+      },
+      "vinkki": {
+        "fi": "Ryhmän pitää selvittää, toimiiko sovellus. Parhaillaan → preesens, muoto: se.",
+        "ru": "Группа проверяет, работает ли приложение. Parhaillaan означает «сейчас»; форма se.",
+        "en": "The team checks whether the application works. Parhaillaan signals present tense; use the se form.",
+        "uk": "Група перевіряє, чи працює застосунок. Parhaillaan означає «зараз»; форма se."
+      },
+      "exercise_types": [
+        "täydennä lause",
+        "valitse sopiva verbi"
+      ]
+    },
+    {
+      "id": "oppimateriaali-2026-12-09-verbi-22",
+      "group": 4,
+      "lemma": "paneutua",
+      "rection": "mihin?",
+      "prompt": "Hyvä opiskelija ___ syvällisesti kurssin sisältöihin eikä opiskele vain tenttiä varten.",
+      "answer": "paneutuu",
+      "sentence": "Hyvä opiskelija paneutuu syvällisesti kurssin sisältöihin eikä opiskele vain tenttiä varten.",
+      "alternative_forms_without_tense_or_person_constraint": [],
+      "other_contextual_verb_answers": [],
+      "translations": {
+        "ru": "Хороший студент глубоко вникает в содержание курса и учится не только ради экзамена.",
+        "en": "A good student engages deeply with the course content and does not study only for the exam.",
+        "uk": "Хороший студент глибоко занурюється у зміст курсу й навчається не лише заради іспиту."
+      },
+      "vinkki": {
+        "fi": "Opiskelija perehtyy aiheeseen perusteellisesti. Muoto: hän.",
+        "ru": "Студент основательно изучает тему. Форма hän.",
+        "en": "The student studies the subject thoroughly. Use the hän form.",
+        "uk": "Студент ґрунтовно вивчає тему. Форма hän."
+      },
+      "exercise_types": [
+        "täydennä lause",
+        "valitse sopiva verbi"
+      ]
+    },
+    {
+      "id": "oppimateriaali-2026-12-09-verbi-23",
+      "group": 4,
+      "lemma": "keskustella",
+      "rection": "mistä?",
+      "prompt": "Kokouksessa ___ pitkään työhyvinvoinnin kehittämisestä.",
+      "answer": "keskusteltiin",
+      "sentence": "Kokouksessa keskusteltiin pitkään työhyvinvoinnin kehittämisestä.",
+      "alternative_forms_without_tense_or_person_constraint": [
+        "keskustellaan"
+      ],
+      "other_contextual_verb_answers": [],
+      "translations": {
+        "ru": "На совещании долго обсуждали улучшение благополучия на работе.",
+        "en": "Improving well-being at work was discussed at length in the meeting.",
+        "uk": "На нараді довго обговорювали покращення добробуту на роботі."
+      },
+      "vinkki": {
+        "fi": "Kokouksessa vaihdettiin mielipiteitä. Tekijää ei mainita; menneen ajan passiivi sopii.",
+        "ru": "На совещании обменивались мнениями. Подходит пассив прошедшего времени.",
+        "en": "People exchanged opinions in the meeting. The past passive fits.",
+        "uk": "На нараді обмінювалися думками. Підходить пасив минулого часу."
+      },
+      "exercise_types": [
+        "täydennä lause",
+        "valitse sopiva verbi"
+      ]
+    },
+    {
+      "id": "oppimateriaali-2026-12-09-verbi-24",
+      "group": 4,
+      "lemma": "olla riippuvainen",
+      "rection": "mistä?",
+      "prompt": "Projektin onnistuminen ___ riittävästä rahoituksesta.",
+      "answer": "on riippuvainen",
+      "sentence": "Projektin onnistuminen on riippuvainen riittävästä rahoituksesta.",
+      "alternative_forms_without_tense_or_person_constraint": [],
+      "other_contextual_verb_answers": [],
+      "translations": {
+        "ru": "Успех проекта зависит от достаточного финансирования.",
+        "en": "The success of the project depends on adequate funding.",
+        "uk": "Успіх проєкту залежить від достатнього фінансування."
+      },
+      "vinkki": {
+        "fi": "Ilman riittävää rahaa projekti ei ehkä onnistu. Tarvitset kaksi sanaa: olla + adjektiivi.",
+        "ru": "Без достаточных средств проект может не удаться. Нужны два слова: olla и прилагательное.",
+        "en": "Without adequate funding the project might fail. Use two words: olla + an adjective.",
+        "uk": "Без достатніх коштів проєкт може не вдатися. Потрібні два слова: olla та прикметник."
+      },
+      "exercise_types": [
+        "täydennä lause",
+        "valitse sopiva verbi"
+      ]
+    },
+    {
+      "id": "oppimateriaali-2026-12-09-verbi-25",
+      "group": 4,
+      "lemma": "huolehtia",
+      "rection": "mistä?",
+      "prompt": "Kaikkien työntekijöiden täytyy ___ omista työtehtävistään ja niiden määräajoista.",
+      "answer": "huolehtia",
+      "sentence": "Kaikkien työntekijöiden täytyy huolehtia omista työtehtävistään ja niiden määräajoista.",
+      "alternative_forms_without_tense_or_person_constraint": [],
+      "other_contextual_verb_answers": [],
+      "translations": {
+        "ru": "Все сотрудники должны заботиться о выполнении своих рабочих задач и соблюдении сроков.",
+        "en": "All employees must take care of their own tasks and deadlines.",
+        "uk": "Усі працівники мають дбати про виконання своїх завдань і дотримання термінів."
+      },
+      "vinkki": {
+        "fi": "Työntekijöiden pitää varmistaa, että tehtävät valmistuvat ajallaan. Täytyy + perusmuoto.",
+        "ru": "Сотрудники должны следить, чтобы задачи были выполнены вовремя. После täytyy — инфинитив.",
+        "en": "Employees must ensure their tasks are completed on time. Use the infinitive after täytyy.",
+        "uk": "Працівники мають стежити, щоб завдання виконувалися вчасно. Після täytyy — інфінітив."
+      },
+      "exercise_types": [
+        "täydennä lause",
+        "valitse sopiva verbi"
+      ]
+    },
+    {
+      "id": "oppimateriaali-2026-12-09-verbi-26",
+      "group": 4,
+      "lemma": "tinkiä",
+      "rection": "mistä?",
+      "prompt": "Organisaatiossa ei haluta ___ laadusta.",
+      "answer": "tinkiä",
+      "sentence": "Organisaatiossa ei haluta tinkiä laadusta.",
+      "alternative_forms_without_tense_or_person_constraint": [],
+      "other_contextual_verb_answers": [],
+      "translations": {
+        "ru": "В организации не хотят поступаться качеством.",
+        "en": "The organisation does not want to compromise on quality.",
+        "uk": "В організації не хочуть поступатися якістю."
+      },
+      "vinkki": {
+        "fi": "Laatutasoa ei haluta laskea. Ei haluta + perusmuoto.",
+        "ru": "Не хотят снижать уровень качества. После ei haluta — инфинитив.",
+        "en": "They do not want to lower quality standards. Use the infinitive after ei haluta.",
+        "uk": "Не хочуть знижувати рівень якості. Після ei haluta — інфінітив."
+      },
+      "exercise_types": [
+        "täydennä lause",
+        "valitse sopiva verbi"
+      ]
+    },
+    {
+      "id": "oppimateriaali-2026-12-09-verbi-27",
+      "group": 4,
+      "lemma": "pyrkiä",
+      "rection": "tekemään",
+      "prompt": "Minä ___ saamaan harjoittelupaikan kansainvälisestä yrityksestä.",
+      "answer": "pyrin",
+      "sentence": "Minä pyrin saamaan harjoittelupaikan kansainvälisestä yrityksestä.",
+      "alternative_forms_without_tense_or_person_constraint": [],
+      "other_contextual_verb_answers": [],
+      "translations": {
+        "ru": "Я стремлюсь получить место практики в международной компании.",
+        "en": "I aim to get an internship at an international company.",
+        "uk": "Я прагну отримати місце для практики в міжнародній компанії."
+      },
+      "vinkki": {
+        "fi": "Harjoittelupaikan saaminen on tavoitteeni. Muoto: minä.",
+        "ru": "Получение места практики — моя цель. Форма minä.",
+        "en": "Getting an internship is my goal. Use the minä form.",
+        "uk": "Отримання місця для практики — моя мета. Форма minä."
+      },
+      "exercise_types": [
+        "täydennä lause",
+        "valitse sopiva verbi"
+      ]
+    },
+    {
+      "id": "oppimateriaali-2026-12-09-verbi-28",
+      "group": 5,
+      "lemma": "päästä käsiksi",
+      "rection": "mihin?",
+      "prompt": "Opiskelijat eivät ___ tähän tietokantaan ilman käyttäjätunnusta.",
+      "answer": "pääse käsiksi",
+      "sentence": "Opiskelijat eivät pääse käsiksi tähän tietokantaan ilman käyttäjätunnusta.",
+      "alternative_forms_without_tense_or_person_constraint": [],
+      "other_contextual_verb_answers": [],
+      "translations": {
+        "ru": "Студенты не могут получить доступ к этой базе данных без учётной записи.",
+        "en": "Students cannot access this database without a user ID.",
+        "uk": "Студенти не можуть отримати доступ до цієї бази даних без облікового запису."
+      },
+      "vinkki": {
+        "fi": "Tietokantaa ei voi käyttää ilman tunnusta. Tarvitset kaksisanaisen ilmauksen; eivät + kieltomuoto.",
+        "ru": "Без учётной записи базу нельзя использовать. Нужна конструкция из двух слов; после eivät — отрицательная форма.",
+        "en": "The database cannot be used without a user ID. Use a two-word expression and the negative verb form after eivät.",
+        "uk": "Без облікового запису базою не можна користуватися. Потрібна конструкція з двох слів; після eivät — заперечна форма."
+      },
+      "exercise_types": [
+        "täydennä lause",
+        "valitse sopiva verbi"
+      ]
+    },
+    {
+      "id": "oppimateriaali-2026-12-09-verbi-29",
+      "group": 5,
+      "lemma": "kuulua",
+      "rection": "mihin?",
+      "prompt": "Opiskelijoiden harjoittelu ___ tutkinnon pakollisiin opintoihin.",
+      "answer": "kuuluu",
+      "sentence": "Opiskelijoiden harjoittelu kuuluu tutkinnon pakollisiin opintoihin.",
+      "alternative_forms_without_tense_or_person_constraint": [],
+      "other_contextual_verb_answers": [],
+      "translations": {
+        "ru": "Практика студентов входит в обязательную часть образовательной программы.",
+        "en": "The students’ internship is part of the compulsory studies for the degree.",
+        "uk": "Практика студентів входить до обов’язкової частини освітньої програми."
+      },
+      "vinkki": {
+        "fi": "Harjoittelu on pakollinen osa tutkintoa. Subjekti on harjoittelu, ei opiskelijat.",
+        "ru": "Практика — обязательная часть программы. Подлежащее harjoittelu, а не opiskelijat.",
+        "en": "The internship is a compulsory part of the degree. The subject is harjoittelu, not opiskelijat.",
+        "uk": "Практика — обов’язкова частина програми. Підмет harjoittelu, а не opiskelijat."
+      },
+      "exercise_types": [
+        "täydennä lause",
+        "valitse sopiva verbi"
+      ]
+    },
+    {
+      "id": "oppimateriaali-2026-12-09-verbi-30",
+      "group": 5,
+      "lemma": "näkyä",
+      "rection": "missä? / mistä?",
+      "prompt": "Virheen syy ei heti ___ järjestelmän raporteista.",
+      "answer": "näy",
+      "sentence": "Virheen syy ei heti näy järjestelmän raporteista.",
+      "alternative_forms_without_tense_or_person_constraint": [],
+      "other_contextual_verb_answers": [],
+      "translations": {
+        "ru": "Причина ошибки не сразу видна из отчётов системы.",
+        "en": "The cause of the error is not immediately apparent from the system reports.",
+        "uk": "Причину помилки не одразу видно зі звітів системи."
+      },
+      "vinkki": {
+        "fi": "Raporteista ei voi heti havaita syytä. Ei + kieltomuoto, ei persoonapäätettä.",
+        "ru": "Из отчётов нельзя сразу заметить причину. После ei — отрицательная форма без личного окончания.",
+        "en": "The cause cannot be seen immediately in the reports. Use the negative verb form without a personal ending after ei.",
+        "uk": "Зі звітів не можна одразу помітити причину. Після ei — заперечна форма без особового закінчення."
+      },
+      "exercise_types": [
+        "täydennä lause",
+        "valitse sopiva verbi"
+      ]
+    },
+    {
+      "id": "oppimateriaali-2026-12-09-verbi-31",
+      "group": 5,
+      "lemma": "ottaa vastuu",
+      "rection": "mistä?",
+      "prompt": "Tiiminvetäjä ___ projektin viivästymisestä ja ilmoitti asiasta asiakkaalle.",
+      "answer": "otti vastuun",
+      "sentence": "Tiiminvetäjä otti vastuun projektin viivästymisestä ja ilmoitti asiasta asiakkaalle.",
+      "alternative_forms_without_tense_or_person_constraint": [],
+      "other_contextual_verb_answers": [],
+      "translations": {
+        "ru": "Руководитель команды взял на себя ответственность за задержку проекта и сообщил об этом клиенту.",
+        "en": "The team leader took responsibility for the project delay and informed the client.",
+        "uk": "Керівник команди взяв на себе відповідальність за затримку проєкту та повідомив про це клієнта."
+      },
+      "vinkki": {
+        "fi": "Tiiminvetäjä myönsi olevansa vastuussa. Kaksi sanaa; ilmoitti → imperfekti, objekti genetiivissä.",
+        "ru": "Руководитель признал свою ответственность. Два слова; ilmoitti указывает на прошедшее время, объект в генитиве.",
+        "en": "The leader accepted responsibility. Two words; ilmoitti signals past tense, and the object is in the genitive.",
+        "uk": "Керівник визнав свою відповідальність. Два слова; ilmoitti вказує на минулий час, об’єкт у генітиві."
+      },
+      "exercise_types": [
+        "täydennä lause",
+        "valitse sopiva verbi"
+      ]
+    },
+    {
+      "id": "oppimateriaali-2026-12-09-verbi-32",
+      "group": 5,
+      "lemma": "pystyä",
+      "rection": "tekemään",
+      "prompt": "Kaikki eivät ___ osallistumaan koulutukseen työvuorojen vuoksi.",
+      "answer": "pysty",
+      "sentence": "Kaikki eivät pysty osallistumaan koulutukseen työvuorojen vuoksi.",
+      "alternative_forms_without_tense_or_person_constraint": [],
+      "other_contextual_verb_answers": [],
+      "translations": {
+        "ru": "Не все могут участвовать в обучении из-за рабочих смен.",
+        "en": "Not everyone can participate in the training because of their work shifts.",
+        "uk": "Не всі можуть брати участь у навчанні через робочі зміни."
+      },
+      "vinkki": {
+        "fi": "Työvuorot estävät joidenkin osallistumisen. Eivät + kieltomuoto ilman persoonapäätettä.",
+        "ru": "Рабочие смены не позволяют некоторым участвовать. После eivät — отрицательная форма без личного окончания.",
+        "en": "Work shifts prevent some people from participating. Use the negative verb form without a personal ending after eivät.",
+        "uk": "Робочі зміни заважають деяким людям брати участь. Після eivät — заперечна форма без особового закінчення."
+      },
+      "exercise_types": [
+        "täydennä lause",
+        "valitse sopiva verbi"
+      ]
+    }
+  ]
+}

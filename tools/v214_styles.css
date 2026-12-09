@@ -1,0 +1,6 @@
+/* Compact two-stage practice, also on a 360px viewport. */
+.two-stage-summary {margin:0; font-size:.9rem; overflow-wrap:anywhere;}
+.two-stage-summary.bad {font-weight:500;}
+.two-stage-choices {grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px;}
+.two-stage-choices button {min-width:0;overflow-wrap:anywhere;white-space:normal;padding:7px;min-height:44px;font-size:.95rem;}
+@media (max-width:380px) {.two-stage-choices button {font-size:.87rem;padding:5px;} }

@@ -188,6 +188,8 @@ def build():
     )
     (ROOT / 'index.html').write_text(result)
     (ROOT / 'sw.js').write_text((TOOLS / 'sw.js').read_text().replace('__VERSION__', release['version']).replace('__CACHE_DATE__', release_date.strftime('%Y%m%d')))
+    from upgrade_v214 import upgrade
+    upgrade(ROOT)
 
 
 if __name__ == '__main__':
