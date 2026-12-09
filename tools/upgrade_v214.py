@@ -1,4 +1,4 @@
-"""Deterministic post-build integration for SuomiOpas 2.1.3 -> 2.1.5.
+"""Deterministic post-build integration for SuomiOpas 2.1.3 -> 2.1.6.
 Keeps original data, source IDs, review and all legacy quiz modes intact.
 No network calls, no git writes. Run from build.py after base build.
 """
@@ -7,7 +7,7 @@ import json, re, hashlib
 from build_practice import FORM_LABELS
 TOOLS=Path(__file__).parent
 LANGS=('en','ru','uk')
-RELEASE={'version':'2.1.5','date':'2026-12-09'}
+RELEASE={'version':'2.1.6','date':'2026-12-09'}
 # Four choices of the same verb, including the reviewed answer. For the new
 # exercise, tense is made explicit even where the paper permits another tense.
 NEW_FORMS=[
@@ -39,7 +39,7 @@ NEW_WORDS={
  'ilmoittaa':('сообщать, уведомлять','inform, notify','повідомляти','Ilmoittaa + mistä?','Antaa tieto toiselle.'),
  'liittyä':('относиться, присоединяться','relate to, join','стосуватися, приєднуватися','Liittyä + mihin?','Olla yhteydessä johonkin.')}
 NEW_TOPIC='Korkeakouluopinnot'
-LESSON_TOPIC='Oppitunti 9.12.2026'
+LESSON_TOPIC='Opiskelusanat'
 NEW_PHRASES={
 'luottaa':{'fi':'luottaa lääkäriin','en':'trust the doctor','ru':'доверять врачу','uk':'довіряти лікарю'},
 'lisätä':{'fi':'lisätä joku Moodleen','en':'add someone to Moodle','ru':'добавить кого-то в Moodle','uk':'додати когось до Moodle'},
@@ -147,7 +147,7 @@ def extend_data(entries,help_data,bank,source):
 def patch_runtime(js):
     runtime=(TOOLS/'v214_runtime.js').read_text()
     js=replace_once(js,"const kinds = {sekoitus:",runtime+"\nconst kinds = {sekoitus:")
-    js=replace_once(js,"verbi:'Valitse sopiva verbi'};","verbi:'Valitse sopiva verbi', verbi_muoto:'Valitse sopiva verbi ja taivuta se oikein', verbi_muoto_0912:'Oppitunnin tehtävät 9.12. (32)'};")
+    js=replace_once(js,"verbi:'Valitse sopiva verbi'};","verbi:'Valitse sopiva verbi', verbi_muoto:'Valitse sopiva verbi ja taivuta se oikein'};")
     js=replace_once(js, 'sentenceExample(example), ...inflections.map(form', 'sentenceExample(example), ...(item.decemberExamples||[]).filter(s=>s!==example).map(sentenceExample), ...inflections.map(form')
     js=replace_once(js,'examples.push(...learningHelp.practice.questions);','examples.push(...learningHelp.practice.questions);\nexamples.push(...learningHelp.decemberPractice);')
     js=replace_once(js,'function quizAvailable(kind,topic) {','function quizAvailable(kind,topic) {\n  if(isTwoStageKind(kind))return twoStagePool(topic,kind).length;')
@@ -174,13 +174,13 @@ def upgrade_page(page,bank,source):
         page,n=re.subn(pattern,lambda m:m[1]+embed(obj)+m[3],page,count=1,flags=re.S);assert n==1
     page,n=re.subn(r'<script>(.*?)</script>',lambda m:'<script>'+patch_runtime(m[1])+'</script>',page,count=1,flags=re.S);assert n==1
     page=replace_once(page,'</style>',(TOOLS/'v214_styles.css').read_text()+'</style>')
-    page=page.replace('v2.1.3 · 05.12.2026','v2.1.5 · 09.12.2026').replace('Versio 2.1.3, julkaistu 05.12.2026','Versio 2.1.5, julkaistu 09.12.2026')
+    page=page.replace('v2.1.3 · 05.12.2026','v2.1.6 · 09.12.2026').replace('Versio 2.1.3, julkaistu 05.12.2026','Versio 2.1.6, julkaistu 09.12.2026')
     return page
 
 def upgrade(root):
     root=Path(root);page=root/'index.html'
     bank=json.loads((root/'tools/practice-bank.json').read_text());source=json.loads((TOOLS/'verbirektiot-2026-12-09.json').read_text())
     old=page.read_text();new=upgrade_page(old,bank,source);page.write_text(new)
-    sw=root/'sw.js';cache=sw.read_text().replace('v2.1.3-20261205','v2.1.5-20261209');assert 'v2.1.5-20261209' in cache;sw.write_text(cache)
+    sw=root/'sw.js';cache=sw.read_text().replace('v2.1.3-20261205','v2.1.6-20261209');assert 'v2.1.6-20261209' in cache;sw.write_text(cache)
 if __name__=='__main__':
     upgrade(TOOLS.parent)

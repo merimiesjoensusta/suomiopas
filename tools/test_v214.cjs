@@ -10,8 +10,8 @@ const helpData=page.match(/id="learning-help" type="application\/json">(.*?)<\/s
 const records=JSON.parse(lexData), learning=JSON.parse(helpData);
 const source=JSON.parse(fs.readFileSync(path.join(__dirname,'verbirektiot-2026-12-09.json'),'utf8'));
 assert.equal(records.length,443); assert.equal(learning.twoStage.length,444); assert.equal(learning.decemberPractice.length,64);
-assert.equal(learning.release.version,'2.1.5');
-assert.ok(fs.readFileSync(path.join(root,'sw.js'),'utf8').includes('v2.1.5-20261209'));
+assert.equal(learning.release.version,'2.1.6');
+assert.ok(fs.readFileSync(path.join(root,'sw.js'),'utf8').includes('v2.1.6-20261209'));
 const groups=new Map(source.source_groups.map(g=>[g.group,g.lemmas]));
 const sourceRows=learning.twoStage.filter(q=>q.questionId.startsWith('oppimateriaali-2026-12-09-'));
 assert.equal(sourceRows.length,32);
@@ -34,14 +34,30 @@ vm.runInContext(`
 assert.equal(quizAvailable('aukot',''),745);
 assert.equal(quizAvailable('verbi',''),458);
 assert.equal(quizAvailable('verbi_muoto',''),444);
-assert.equal(quizAvailable('verbi_muoto_0912',''),32);
+assert.ok(!Object.hasOwn(kinds,'verbi_muoto_0912'));
+assert.ok(!topics.includes('Oppitunti 9.12.2026'));
+assert.ok(topics.includes('Opiskelusanat'));
+const decemberRows = learningHelp.twoStage.filter(q=>q.questionId.startsWith('oppimateriaali-2026-12-09-'));
+assert.equal(decemberRows.length,32);
+const studentPool=twoStagePool('Opiskelusanat');
+for(const q of decemberRows){
+ assert.ok(byId.get(q.id).topics.includes('Opiskelusanat'));
+ assert.ok(studentPool.some(row=>row.questionId===q.questionId));
+}
+const studentIds=new Set(entries.filter(w=>w.topics.includes('Opiskelusanat')).map(w=>w.id));
+for(const k of ['aukot','verbi']){
+ const rows=examples.filter(q=>q[1]===k&&studentIds.has(q[0]));
+ assert.equal(rows.filter(q=>q[6]?.startsWith('oppimateriaali-2026-12-09-')).length,32);
+ assert.equal(quizAvailable(k,'Opiskelusanat'),rows.length);
+}
+quiz=null;renderQuiz();assert.doesNotMatch(main.innerHTML,/verbi_muoto_0912|Oppitunnin tehtävät 9\.12/);
 assert.equal(quizAvailable('kaannos',''),443);
 assert.equal(quizAvailable('rektio',''),246);
 state.language='ru';screen='harjoitukset';
 for(const n of [10,20,30]){
   state.trainingSize=n;
-  for(const k of [TWO_STAGE,TWO_STAGE_LESSON]){
-    buildQuiz(k,'');assert.equal(quiz.questions.length,n);assert.equal(new Set(quiz.questions.map(q=>q.questionId)).size,n);
+  for(const topic of ['','Opiskelusanat']){
+    buildQuiz(TWO_STAGE,topic);assert.equal(quiz.questions.length,n);assert.equal(new Set(quiz.questions.map(q=>q.questionId)).size,n);
   }
 }
 for(const lang of ['en','ru','uk']){
@@ -58,11 +74,11 @@ for(const lang of ['en','ru','uk']){
      q.verbChoice=null;q.errorRecorded=false;updateStats(q.id,{errors:0,streak:0,due:false});
      quiz={questions:[q],index:0,correct:0,selected:null,kind:TWO_STAGE,topic:'',review:false,language:lang,hasTranslation:false};
      renderQuiz();assert.match(main.innerHTML,/1. Valitse sopiva verbi/);assert.doesNotMatch(main.innerHTML,/data-form-choice=/);
-     assert.ok(main.innerHTML.includes(esc(q.formCue)));assert.match(main.innerHTML,/class="required-form"/);
+     assert.doesNotMatch(main.innerHTML,/class="required-form"/);
      twoStageChooseVerb(q.verbs.findIndex(v=>verbCorrect?v===q.lemma:v!==q.lemma));
      if(verbCorrect){
        assert.match(main.innerHTML,/2. Valitse oikea muoto/);assert.ok(main.innerHTML.includes(esc(q.lemma)));
-       assert.ok(main.innerHTML.includes(esc(q.formCue)));
+       assert.ok(main.innerHTML.includes(esc(q.formCue)));assert.match(main.innerHTML,/class="required-form"/);
        twoStageChooseForm(q.options.findIndex(v=>formCorrect?v===q.answer:v!==q.answer));
      }else{
        assert.doesNotMatch(main.innerHTML,/data-form-choice=|2. Valitse oikea muoto/);
@@ -84,4 +100,4 @@ const deck=cards.deck;cards.index=deck.length-1;const last=deck[cards.index].ite
 const listeners=main.events.click;for(const listener of listeners)listener({target:{closest:()=>({dataset:{action:'next-card'}})}});
 assert.notEqual(cards.deck,deck);assert.equal(cards.index,0);assert.notEqual(cards.deck[0].item.id,last);
 `,context);
-console.log('PASS v2.1.5: counts, 32 original groups, all 444 two-stage questions in 3 languages, error recorded once, 10/20/30, card reshuffle, cache version.');
+console.log('PASS v2.1.6: counts, 32 original groups in Opiskelusanat, form cue only on stage two, all 444 two-stage questions in 3 languages, error recorded once, 10/20/30, card reshuffle, cache version.');
