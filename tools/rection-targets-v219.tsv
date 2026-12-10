@@ -1,0 +1,221 @@
+# word|pattern key|target span|three alternatives separated by ;|visible form cue for ambiguous forms (P=partitiivi, G=genetiivi, N=nom, A=accusative)
+aikoa|A|hakea|hakemaan;hakenut;hakemasta|
+ansaita|O|palkkaa|palkan;palkasta;palkkaan|P
+antaa|D|opiskelijoille|opiskelijoilta;opiskelijoissa;opiskelijoiden|
+antaa|O|palautetta|palautteen;palautteesta;palautteeseen|P
+arvioida|O|omaa osaamistani|omaan osaamiseeni;omasta osaamisestani;omalla osaamisellani|P
+arvioida tekoälyn vastauksia|O|tekoälyn vastauksia|tekoälyn vastauksista;tekoälyn vastauksiin;tekoälyn vastauksilla|P
+auttaa|MA|oppimaan|oppia;oppinut;oppimasta|
+auttaa|O|muita opiskelijoita|muiden opiskelijoiden;muille opiskelijoille;muista opiskelijoista|P
+edellyttää|O|itsenäistä työskentelyä|itsenäisestä työskentelystä;itsenäiseen työskentelyyn;itsenäisellä työskentelyllä|P
+etsiä|O|tietoa|tiedosta;tietoon;tiedolla|P
+hakea|I|teatterikorkeakouluun|teatterikorkeakoulusta;teatterikorkeakoulussa;teatterikorkeakoulun|
+hakea|O|opiskelupaikkaa|opiskelupaikasta;opiskelupaikkaan;opiskelupaikan|P
+hakea tietoa|O|tietoa|tiedosta;tietoon;tiedolla|P
+hakea tietoa|F|oppilaitoksen sivuilta|oppilaitoksen sivuilla;oppilaitoksen sivuille;oppilaitoksen sivujen|
+haluta|A|opiskella|opiskelemaan;opiskellut;opiskelemasta|
+haluta|O|uuden opiskelupaikan|uuteen opiskelupaikkaan;uudesta opiskelupaikasta;uudella opiskelupaikalla|G
+harjoitella|O|puhumista|puhumisesta;puhumiseen;puhumisella|P
+huolehtia|F|aikataulustani|aikatauluuni;aikataulullani;aikatauluni|
+huolehtia tietosuojasta|F|tietosuojasta|tietosuojaan;tietosuojalla;tietosuojan|
+huomioida|O|tekijänoikeudet|tekijänoikeuksista;tekijänoikeuksiin;tekijänoikeuksilla|NPL
+huomioida tekijänoikeudet|O|tekijänoikeudet|tekijänoikeuksista;tekijänoikeuksiin;tekijänoikeuksilla|NPL
+hyödyntää|O|tekoälyä|tekoälyn;tekoälystä;tekoälyyn|P
+hyödyntää tekoälyä opinnoissa|O|tekoälyä|tekoälyn;tekoälystä;tekoälyyn|P
+ilmoittautua|I|kurssille|kurssilta;kurssilla;kurssin|
+innostua|F|uusien asioiden oppimisesta|uusien asioiden oppimiseen;uusien asioiden oppimisella;uusien asioiden oppimisen|
+jakaa|I|kolmeen osaan|kolmesta osasta;kolmella osalla;kolmen osan|
+jakaa|O|työn|työtä;työstä;työhön|G
+johtua|F|kiireestä|kiireeseen;kiireellä;kiireen|
+juuttua|I|yhteen vaiheeseen|yhdestä vaiheesta;yhdellä vaiheella;yhdessä vaiheessa|
+järjestyä|HOW|joustavasti|joustava;joustavan;joustavaa|
+järjestää|O|opetuksen|opetusta;opetuksesta;opetukseen|G
+katsoa|O|luentoa|luennon;luennosta;luentoon|P
+kehittyä|L|opiskelutaidoissa|opiskelutaidoista;opiskelutaitoihin;opiskelutaitojen|
+kehittää|O|opiskelutaitojani|opiskelutaidoistani;opiskelutaitoihini;opiskelutaidoillani|P
+kertoa|F|opiskelustani|opiskeluuni;opiskelullani;opiskeluni|
+kertoa|D|ryhmälle|ryhmältä;ryhmässä;ryhmän|
+keskittyä|I|suomen kielen oppimiseen|suomen kielen oppimisesta;suomen kielen oppimisella;suomen kielen oppimisen|
+keskustella|F|tehtävästä|tehtävään;tehtävällä;tehtävän|
+keskustella|WITH|ryhmän|ryhmää;ryhmään;ryhmästä|
+kestää|TIME|neljä vuotta|neljässä vuodessa;neljästä vuodesta;neljään vuoteen|
+kiinnostua|F|talotekniikasta|talotekniikkaan;talotekniikalla;talotekniikan|
+kulua|I|opiskeluun|opiskelusta;opiskelulla;opiskelun|
+kuulostaa|FEEL|hyvältä|hyvään;hyvästä;hyvässä|
+kuulua|I|opiskelijaryhmään|opiskelijaryhmästä;opiskelijaryhmällä;opiskelijaryhmän|
+kuunnella|O|luentoa|luennosta;luentoon;luennolla|P
+kuvailla|O|opiskelijan arkea|opiskelijan arjesta;opiskelijan arkeen;opiskelijan arjella|P
+kyetä|MA|ratkaisemaan|ratkaista;ratkaissut;ratkaisemasta|
+kysyä|FROM|opettajalta|opettajalle;opettajassa;opettajan|
+kysyä|O|neuvoa|neuvoon;neuvosta;neuvolla|P
+kysyä lisää|F|harjoittelusta|harjoitteluun;harjoittelulla;harjoittelun|
+kysyä lisää|FROM|opettajalta|opettajalle;opettajassa;opettajan|
+käyttää|I|tiedonhakuun|tiedonhausta;tiedonhaulla;tiedonhaun|
+käyttää|O|tekoälyä|tekoälyn;tekoälystä;tekoälyyn|P
+käyttää tekoälyä kuvien tekemiseen|O|tekoälyä|tekoälyn;tekoälystä;tekoälyyn|P
+käyttää tekoälyä kuvien tekemiseen|I|kuvien tekemiseen|kuvien tekemisestä;kuvien tekemisellä;kuvien tekemisen|
+käyttää tekoälyä tiedonhakuun|O|tekoälyä|tekoälyn;tekoälystä;tekoälyyn|P
+käyttää tekoälyä tiedonhakuun|I|tiedonhakuun|tiedonhausta;tiedonhaulla;tiedonhaun|
+liittää|I|hakemukseen|hakemuksesta;hakemuksella;hakemuksen|
+liittää|O|todistuksen|todistusta;todistuksesta;todistukseen|G
+läpäistä|O|kokeen|koetta;kokeesta;kokeeseen|G
+löytää|O|vakituisen työn|vakituista työtä;vakituiseen työhön;vakituisesta työstä|G
+miettiä|O|tulevaisuuttani|tulevaisuudestani;tulevaisuuteeni;tulevaisuudellani|P
+motivoida|O|minua|minulle;minusta;minuun|P
+motivoida|MA|opiskelemaan|opiskella;opiskellut;opiskelemasta|
+muistaa|A|palauttaa|palauttamaan;palauttanut;palauttamasta|
+muistaa|O|tämän säännön|tätä sääntöä;tähän sääntöön;tästä säännöstä|G
+mä oon samaa mieltä|F|tästä asiasta|tähän asiaan;tällä asialla;tämän asian|
+mä oon samaa mieltä|WITH|sun|sua;sulle;susta|
+neuvotella|F|työnjaosta|työnjakoon;työnjaolla;työnjaon|
+neuvotella|WITH|työnantajan|työnantajaa;työnantajalle;työnantajasta|
+näkyä|L|opiskelussa|opiskeluun;opiskelusta;opiskelun|
+näkyä|ESS|aktiivisuutena|aktiivisuuteen;aktiivisuudesta;aktiivisuudella|
+olla hyvä|MIN|ongelmien ratkaisemisessa|ongelmien ratkaisemiseen;ongelmien ratkaisemisesta;ongelmien ratkaisemisen|
+olla hyvä|MA2|kirjoittamaan|kirjoittaa;kirjoittanut;kirjoittamasta|
+olla kiinnostunut|F|automaatiosta|automaatioon;automaatiolla;automaation|
+olla riippuvainen|F|johtajasta|johtajaan;johtajalla;johtajan|
+olla samaa mieltä|F|tästä asiasta|tähän asiaan;tällä asialla;tämän asian|
+olla samaa mieltä|WITH|opettajan|opettajaa;opettajalle;opettajasta|
+olla vastuussa|F|projektista|projektiin;projektilla;projektin|
+opiskella|O|suomea|suomen;suomesta;suomeen|P
+oppia|MA|kirjoittamaan|kirjoittaa;kirjoittanut;kirjoittamasta|
+oppia|O|suomea|suomen;suomesta;suomeen|P
+osallistua|I|ryhmän tapaamisiin|ryhmän tapaamisista;ryhmän tapaamisilla;ryhmän tapaamisten|
+osata|A|käyttää|käyttämään;käyttänyt;käyttämästä|
+ottaa vastuu|F|omasta oppimisestani|omaan oppimiseeni;omalla oppimisellani;oman oppimiseni|
+paneutua|I|kielioppiin|kieliopista;kieliopilla;kieliopin|
+parantaa|O|kielitaitoani|kielitaidostani;kielitaitooni;kielitaidollani|P
+perustua|I|tutkimukseen|tutkimuksesta;tutkimuksella;tutkimuksen|
+pohtia|O|koulutusvaihtoehtoja|koulutusvaihtoehdoista;koulutusvaihtoehtoihin;koulutusvaihtoehdoilla|P
+puhua|F|opiskelusta|opiskeluun;opiskelulla;opiskelun|
+puhua|WITH|opettajan|opettajaa;opettajalle;opettajasta|
+pyrkiä|I|ammattikorkeakouluun|ammattikorkeakoulusta;ammattikorkeakoululla;ammattikorkeakoulun|
+pyrkiä|MA|kehittämään|kehittää;kehittänyt;kehittämästä|
+pystyä|MA|ratkaisemaan|ratkaista;ratkaissut;ratkaisemasta|
+pystyä|I|vaativaan työhön|vaativasta työstä;vaativalla työllä;vaativan työn|
+päästä|I|korkeakouluun|korkeakoulusta;korkeakoululla;korkeakoulun|
+päästä|MA|opiskelemaan|opiskella;opiskellut;opiskelemasta|
+päästä käsiksi|I|aineistoon|aineistosta;aineistolla;aineiston|
+päästä läpi|F|kokeesta|kokeeseen;kokeella;kokeen|
+ratkaista|O|ongelman|ongelmaa;ongelmasta;ongelmaan|G
+ratketa|HOW|nopeasti|nopea;nopean;nopeaa|
+riippua|F|monista tekijöistä|moniin tekijöihin;monilla tekijöillä;monien tekijöiden|
+saada|FROM|opettajalta|opettajalle;opettajassa;opettajan|
+saada|O|palautetta|palautteen;palautteesta;palautteeseen|P
+saavuttaa|O|tavoitteeni|tavoitteestani;tavoitteeseeni;tavoitteellani|TOTAL
+selittää|D|opiskelijalle|opiskelijalta;opiskelijassa;opiskelijan|
+selittää|O|sanan merkityksen|sanan merkitystä;sanan merkityksestä;sanan merkitykseen|G
+selvittää|O|alan työllistymistilanteen|alan työllistymistilannetta;alan työllistymistilanteesta;alan työllistymistilanteeseen|G
+selvitä|F|vaikeasta tehtävästä|vaikeaan tehtävään;vaikealla tehtävällä;vaikean tehtävän|
+sisältää|O|harjoituksia|harjoituksista;harjoituksiin;harjoituksilla|P
+sitoutua|I|yhteiseen tavoitteeseen|yhteisestä tavoitteesta;yhteisellä tavoitteella;yhteisen tavoitteen|
+soveltaa|I|käytäntöön|käytännöstä;käytännöllä;käytännön|
+soveltaa|O|teoriaa|teorian;teoriasta;teoriaan|P
+suhtautua|I|opiskeluun|opiskelusta;opiskelulla;opiskelun|
+suorittaa|O|opintojakson|opintojaksoa;opintojaksosta;opintojaksoon|G
+suorittaa tehtäviä|O|tehtäviä|tehtävistä;tehtäviin;tehtävillä|P
+suostua|I|ehdotukseen|ehdotuksesta;ehdotuksella;ehdotuksen|
+suostua|MA|tekemään|tehdä;tehnyt;tekemästä|
+suunnata|I|työelämään|työelämästä;työelämällä;työelämän|
+suunnitella|O|opintojani|opinnoistani;opintoihini;opinnoillani|P
+syöttää|I|tekoälyyn|tekoälystä;tekoälyllä;tekoälyn|
+syöttää|O|kysymyksen|kysymystä;kysymyksestä;kysymykseen|G
+syöttää tietoa|O|tietoa|tiedosta;tietoon;tiedolla|P
+syöttää tietoa|I|järjestelmään|järjestelmästä;järjestelmässä;järjestelmän|
+tallentaa|I|tietokantaan|tietokannasta;tietokannalla;tietokannan|
+tallentaa|O|tiedot|tietoja;tiedoista;tietoihin|NPL
+tarkastella|O|tuloksia|tuloksista;tuloksiin;tuloksilla|P
+tarkoittaa|O|Mitä|Mihin;Mistä;Millä|P
+tehdä|O|tehtävän|tehtävää;tehtävästä;tehtävään|G
+tehdä yhteistyötä|WITH|muiden opiskelijoiden|muita opiskelijoita;muille opiskelijoille;muista opiskelijoista|
+testata|O|uutta menetelmää|uuteen menetelmään;uudesta menetelmästä;uudella menetelmällä|P
+tinkiä|F|tavoitteistani|tavoitteisiini;tavoitteillani;tavoitteeni|
+toimia|HOW|hyvin|hyvä;hyvän;hyvää|
+tulkita|O|tilastoja|tilastoista;tilastoihin;tilastoilla|P
+tulkita tietoa|O|tietoa|tiedosta;tietoon;tiedolla|P
+tuntua|FEEL|kiinnostavalta|kiinnostavaan;kiinnostavasta;kiinnostavassa|
+tuottaa|O|vastauksen|vastausta;vastauksesta;vastaukseen|G
+tutkia|O|hakijamääriä|hakijamääristä;hakijamääriin;hakijamäärillä|P
+tutustua|I|koulutukseen|koulutuksesta;koulutuksella;koulutuksen|
+työllistyä|I|rakennusalalle|rakennusalalta;rakennusalalla;rakennusalan|
+työllistyä|TRA|sähköasentajaksi|sähköasentajana;sähköasentajalle;sähköasentajasta|
+työskennellä|L|ammattikorkeakoulussa|ammattikorkeakouluun;ammattikorkeakoulusta;ammattikorkeakoulun|
+työskennellä|ESS|teknisenä asiantuntijana|tekniseksi asiantuntijaksi;tekniselle asiantuntijalle;teknisestä asiantuntijasta|
+tähdätä|I|opiskelupaikkaan|opiskelupaikasta;opiskelupaikalla;opiskelupaikan|
+unohtaa|A|lähettää|lähettämään;lähettänyt;lähettämästä|
+unohtaa|O|tehtävän|tehtävää;tehtävästä;tehtävään|G
+vaatia|FROM|opiskelijalta|opiskelijalle;opiskelijassa;opiskelijan|
+vaatia|O|paljon aikaa|paljosta ajasta;paljoon aikaan;paljolla ajalla|P
+vaihtaa|I|uuteen|uudesta;uudella;uuden|
+vaihtaa|O|alaa|alan;alasta;alaan|P
+vaikuttaa|I|oppimiseen|oppimisesta;oppimisella;oppimisen|
+vaikuttaa|FEEL|hyvältä|hyvään;hyvästä;hyvässä|
+valita|TRA|puheenjohtajaksi|puheenjohtajana;puheenjohtajalle;puheenjohtajasta|
+valita|O|sopivan alan|sopivaa alaa;sopivalle alalle;sopivasta alasta|G
+valmistautua|I|kokeeseen|kokeesta;kokeella;kokeen|
+valmistua|F|ammattikorkeakoulusta|ammattikorkeakouluun;ammattikorkeakoululla;ammattikorkeakoulun|
+valmistua|TRA|kartoittajaksi|kartoittajana;kartoittajalle;kartoittajasta|
+valvoa|O|tekoälyn toimintaa|tekoälyn toiminnasta;tekoälyn toimintaan;tekoälyn toiminnalla|P
+valvoa tekoälyä|O|tekoälyä|tekoälyn;tekoälystä;tekoälyyn|P
+vastata|I|kysymykseen|kysymyksestä;kysymyksellä;kysymyksen|
+vastata|F|projektista|projektiin;projektilla;projektin|
+vastata kysymyksiin|I|kysymyksiin|kysymyksistä;kysymyksillä;kysymysten|
+verrata|I|Venäjän järjestelmään|Venäjän järjestelmästä;Venäjän järjestelmällä;Venäjän järjestelmän|
+verrata|O|Suomen järjestelmää|Suomen järjestelmän;Suomen järjestelmästä;Suomen järjestelmään|P
+vertailla|O|eri ammattien palkkoja|eri ammattien palkoista;eri ammattien palkkoihin;eri ammattien palkoilla|P
+tarvita|O|apua|avun;avusta;apuun|P
+tarjota|O|apua|avun;avusta;apuun|P
+tarjota|D|opiskelijoille|opiskelijoilta;opiskelijoissa;opiskelijoiden|
+tavata|O|opiskelijoita|opiskelijoista;opiskelijoihin;opiskelijoilla|P
+lukea|O|tekstiä|tekstin;tekstistä;tekstiin|P
+viheltää|O|tämän laulun melodian|tämän laulun melodiaa;tämän laulun melodiasta;tämän laulun melodiaan|G
+matkia|O|kyyhkyn ääntä|kyyhkyn äänen;kyyhkyn äänestä;kyyhkyn ääneen|P
+pitää puhe|O|lyhyen puheen|lyhyttä puhetta;lyhyestä puheesta;lyhyeen puheeseen|G
+nukahtaa|I|sohvalle|sohvalta;sohvalla;sohvan|
+keksiä|O|uuden pelin|uutta peliä;uudesta pelistä;uuteen peliin|G
+eksyä|I|metsään|metsästä;metsällä;metsän|
+meloa|TOOL|kanootilla|kanootille;kanootilta;kanootin|
+halata|O|ystävääni|ystävästäni;ystäväkseni;ystävälleni|P
+kerätä|F|metsästä|metsään;metsällä;metsän|
+kerätä|O|sieniä ja marjoja|sienistä ja marjoista;sieniin ja marjoihin;sienillä ja marjoilla|P
+kutoa|O|mattoa|maton;matosta;mattoon|P
+kutoa|TOOL|kangaspuilla|kangaspuille;kangaspuista;kangaspuiden|
+kadottaa|O|sateenvarjoni|sateenvarjostani;sateenvarjooni;sateenvarjollani|TOTAL
+nukkua|L|teltassa|telttaan;teltasta;teltan|
+ravustaa|L|järvellä|järvelle;järveltä;järven|
+ajaa|O|traktoria|traktorin;traktorista;traktoriin|P
+ajaa|TOOL|autolla|autolle;autolta;auton|
+viihtyä|L|luonnossa|luontoon;luonnosta;luonnon|
+viihtyä|WITH|ystävieni|ystäviäni;ystävilleni;ystävistäni|
+jutella|F|matkasuunnitelmista|matkasuunnitelmiin;matkasuunnitelmilla;matkasuunnitelmien|
+jutella|WITH|ystäväni|ystävääni;ystävälleni;ystävästäni|
+laskea kalaverkot veteen|I|veteen|vedestä;vedellä;veden|
+laskea kalaverkot veteen|O|kalaverkot|kalaverkkoja;kalaverkoista;kalaverkkoihin|NPL
+hypätä|I|veteen|vedestä;vedellä;veden|
+hypätä|F|laiturilta|laiturille;laiturilla;laiturin|
+hypätä|TOOL|laskuvarjolla|laskuvarjolle;laskuvarjolta;laskuvarjon|
+laulaa|O|tutun laulun|tuttua laulua;tutusta laulusta;tuttuun lauluun|G
+tykätä|F|suomalaisista kansantansseista|suomalaisiin kansantansseihin;suomalaisilla kansantansseilla;suomalaisten kansantanssien|
+tykätä|A|tanssia|tanssimaan;tanssinut;tanssimasta|
+soittaa|D|ystävälleni|ystävältäni;ystävässäni;ystäväni|
+soittaa|O|nokkahuilua|nokkahuilusta;nokkahuiluun;nokkahuilulla|P
+kokeilla|O|naurujoogaa|naurujoogasta;naurujoogaan;naurujoogalla|P
+kuvata|O|lintuja|linnuista;lintuihin;linnuilla|P
+tanssia|WITH|ystäväni|ystävääni;ystävälleni;ystävästäni|
+tanssia|O|tangoa|tangosta;tangoon;tangolla|P
+syödä|O|kalakukkoa|kalakukon;kalakukosta;kalakukkoon|P
+nähdä|O|tähdenlentoa|tähdenlennon;tähdenlennosta;tähdenlentoon|P
+matkustaa|I|saareen|saaresta;saarella;saaren|
+matkustaa|TOOL|vesibussilla|vesibussille;vesibussilta;vesibussin|
+kirjoittaa|F|opiskelusta|opiskeluun;opiskelulla;opiskelun|
+kirjoittaa|D|opettajalle|opettajalta;opettajassa;opettajan|
+kirjoittaa|O|runoja|runoista;runoihin;runoilla|P
+pelata|O|mölkkyä|mölkystä;mölkkyyn;mölkyllä|P
+istua|L|torikahvilassa|torikahvilaan;torikahvilasta;torikahvilan|
+luottaa|I|lääkäriin|lääkäristä;lääkärillä;lääkärin|
+lisätä|I|Moodleen|Moodlesta;Moodlella;Moodlen|
+lisätä|O|minut|minua;minulle;minusta|ACC
+ilmoittaa|F|kurssin aikataulusta|kurssin aikatauluun;kurssin aikataululla;kurssin aikataulun|
+ilmoittaa|D|opiskelijoille|opiskelijoilta;opiskelijoissa;opiskelijoiden|
+liittyä|I|ilmastonmuutokseen|ilmastonmuutoksesta;ilmastonmuutoksella;ilmastonmuutoksen|

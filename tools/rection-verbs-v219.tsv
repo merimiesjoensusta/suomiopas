@@ -1,0 +1,28 @@
+# word id|sentence|target|lemma|form key|three wrong lemmas ; separated|three conjugated wrong lemmas|three wrong forms of correct lemma|meaning cue FI
+haluta|Haluan uuden opiskelupaikan.|Haluan|haluta|pr1|valvoa;tinkiä;perustua|valvon;tingin;perustun|haluat;halusin;haluamme|Puhujalla on toive saada uusi opiskelupaikka.
+kysyä lisää|Kysyn lisää opettajalta.|Kysyn|kysyä|pr1|suorittaa;selvitä;tinkiä|suoritan;selviän;tingin|kysyt;kysyin;kysymme|Puhuja pyytää opettajalta lisätietoa.
+motivoida|Opettaja motivoi meitä opiskelemaan.|motivoi|motivoida|pr3|vertailla;arvioida;testata|vertailee;arvioi;testaa|motivoin;motivoivat;motivoida|Opettaja lisää opiskeluintoamme.
+muistaa|Muistan palauttaa tehtävän ajoissa.|Muistan|muistaa|pr1|unohtaa;valvoa;verrata|unohdan;valvon;vertaan|muistat;muistin;muistamme|Puhuja pitää mielessään palauttamisen.
+mä oon samaa mieltä|Mä oon samaa mieltä tästä asiasta.|oon samaa mieltä|olla samaa mieltä|col1|olla eri mieltä;olla vastuussa;olla riippuvainen|oon eri mieltä;oon vastuussa;oon riippuvainen|oot samaa mieltä;on samaa mieltä;ollaan samaa mieltä|Puhuja kannattaa toisen näkemystä. Puhekieli.
+mä oon samaa mieltä|Mä oon samaa mieltä sun kanssa.|oon samaa mieltä|olla samaa mieltä|col1|olla eri mieltä;olla vastuussa;olla riippuvainen|oon eri mieltä;oon vastuussa;oon riippuvainen|oot samaa mieltä;on samaa mieltä;ollaan samaa mieltä|Puhuja on asiasta samalla kannalla kuin toinen. Puhekieli.
+neuvotella|Neuvottelemme työnantajan kanssa työajoista.|Neuvottelemme|neuvotella|pr4|tutkia;suorittaa;valmistua|tutkimme;suoritamme;valmistumme|neuvottelen;neuvottelette;neuvottelevat|Tavoitteena on päästä yhteiseen sopimukseen työajoista.
+olla samaa mieltä|Olen samaa mieltä tästä asiasta.|Olen samaa mieltä|olla samaa mieltä|pr1|olla eri mieltä;olla vastuussa;olla riippuvainen|olen eri mieltä;olen vastuussa;olen riippuvainen|olet samaa mieltä;on samaa mieltä;olemme samaa mieltä|Puhuja kannattaa toisen näkemystä.
+olla samaa mieltä|Olen samaa mieltä opettajan kanssa.|Olen samaa mieltä|olla samaa mieltä|pr1|olla eri mieltä;olla vastuussa;olla riippuvainen|olen eri mieltä;olen vastuussa;olen riippuvainen|olet samaa mieltä;on samaa mieltä;olemme samaa mieltä|Puhuja on asiasta samalla kannalla kuin opettaja.
+puhua|Puhun opettajan kanssa.|Puhun|puhua|pr1|läpäistä;laskea;perustua|läpäisen;lasken;perustun|puhut;puhuin;puhumme|Puhuja käyttää kieltä suulliseen viestintään.
+päästä|Pääsin opiskelemaan talotekniikkaa.|Pääsin|päästä|im1|tinkiä;arvioida;vertailla|tingin;arvioin;vertailin|pääsen;pääsit;pääsimme|Puhuja sai mahdollisuuden aloittaa haluamansa opinnot.
+selittää|Selitän asian opiskelijalle.|Selitän|selittää|pr1|perustua;tinkiä;juuttua|perustun;tingin;juutun|selität;selitin;selitämme|Puhuja tekee asian ymmärrettäväksi opiskelijalle.
+työllistyä|Hän työllistyi sähköasentajaksi.|työllistyi|työllistyä|im3|valvoa;arvioida;tykätä|valvoi;arvioi;tykkäsi|työllistyy;työllistyin;työllistyivät|Henkilö sai työpaikan sähköasentajan ammatissa.
+työskennellä|Työskentelen ammattikorkeakoulussa.|Työskentelen|työskennellä|pr1|tinkiä;kuulua;perustua|tingin;kuulun;perustun|työskentelet;työskentelin;työskentelemme|Puhujalla on työpaikka ammattikorkeakoulussa.
+unohtaa|Unohdin lähettää hakemuksen.|Unohdin|unohtaa|im1|muistaa;suorittaa;valmistua|muistin;suoritin;valmistuin|unohdan;unohdit;unohdimme|Puhuja ei muistanut lähettää hakemusta.
+vaatia|Opiskelu vaatii opiskelijalta itsenäisyyttä.|vaatii|vaatia|pr3|tutkia;valvoa;läpäistä|tutkii;valvoo;läpäisee|vaadin;vaati;vaativat|Itsenäisyys on välttämätöntä opiskelussa.
+vaihtaa|Vaihdoin vanhan tietokoneen uuteen.|Vaihdoin|vaihtaa|im1|tutkia;valvoa;kehittää|tutkin;valvoin;kehitin|vaihdan;vaihdoit;vaihdoimme|Puhuja korvasi vanhan laitteen uudella.
+valita|Ryhmämme valitsi hänet puheenjohtajaksi.|valitsi|valita|im3|kuunnella;valvoa;tutkia|kuunteli;valvoi;tutki|valitsee;valitsin;valitsivat|Ryhmä päätti, kenestä tulee puheenjohtaja.
+ajaa|Ajan autolla töihin.|Ajan|ajaa|pr1|tinkiä;huolehtia;verrata|tingin;huolehdin;vertaan|ajat;ajoin;ajamme|Puhuja kuljettaa autoa matkalla työpaikalleen.
+viihtyä|Viihdyn ystävieni kanssa.|Viihdyn|viihtyä|pr1|tinkiä;kuulua;perustua|tingin;kuulun;perustun|viihdyt;viihdyin;viihdymme|Puhujalla on hyvä olla ystäviensä seurassa.
+hypätä|Hyppäsin veteen.|Hyppäsin|hypätä|im1|kuvata;valvoa;arvioida|kuvasin;valvoin;arvioin|hyppään;hyppäsit;hyppäsimme|Puhuja ponnisti ja siirtyi ilmaan ennen veteen joutumista.
+hypätä|Hyppäsin laiturilta veteen.|Hyppäsin|hypätä|im1|kuvata;valvoa;arvioida|kuvasin;valvoin;arvioin|hyppään;hyppäsit;hyppäsimme|Puhuja ponnisti laiturilta ilmaan ja päätyi veteen.
+tanssia|Tanssin ystäväni kanssa.|Tanssin|tanssia|im1|tutkia;suorittaa;valvoa|tutkin;suoritin;valvoin|tanssit;tanssimme;tanssia|Puhuja liikkui musiikin tahdissa ystävänsä seurassa.
+tanssia|Tanssimme tangoa.|Tanssimme|tanssia|pr4|arvioida;valvoa;perustua|arvioimme;valvomme;perustumme|tanssin;tanssitte;tanssivat|Puhujat liikkuvat yhdessä tangomusiikin tahdissa.
+kirjoittaa|Kirjoitan artikkelin opiskelusta.|Kirjoitan|kirjoittaa|pr1|tinkiä;selvitä;perustua|tingin;selviän;perustun|kirjoitat;kirjoitin;kirjoitamme|Puhuja tuottaa kirjallisen tekstin.
+kirjoittaa|Kirjoitan opettajalle sähköpostin.|Kirjoitan|kirjoittaa|pr1|tinkiä;selvitä;perustua|tingin;selviän;perustun|kirjoitat;kirjoitin;kirjoitamme|Puhuja laatii sähköisen viestin.
+ilmoittaa|Ilmoitan muutoksesta opiskelijoille.|Ilmoitan|ilmoittaa|pr1|tinkiä;perustua;valmistua|tingin;perustun;valmistun|ilmoitat;ilmoitin;ilmoitamme|Puhuja antaa opiskelijoille tiedon muutoksesta.

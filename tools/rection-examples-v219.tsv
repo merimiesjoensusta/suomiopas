@@ -1,0 +1,56 @@
+# id|pattern|example FI|EN|RU|UK|operation (set/add/rename old pattern)
+auttaa|A-infinitiivi|||||remove
+haluta|Objekti|Haluan uuden opiskelupaikan.|I want a new study place.|Я хочу получить новое место учёбы.|Я хочу отримати нове місце навчання.|set
+kestää|Kuinka kauan?|Koulutus kestää neljä vuotta.||||rename:Objekti
+muistaa|A-infinitiivi|Muistan palauttaa tehtävän ajoissa.|I remember to submit the assignment on time.|Я помню, что нужно сдать задание вовремя.|Я пам’ятаю, що потрібно здати завдання вчасно.|set
+selittää|Kenelle?|Selitän asian opiskelijalle.|I explain the matter to the student.|Я объясняю это студенту.|Я пояснюю це студентові.|set
+työllistyä|-ksi|Hän työllistyi sähköasentajaksi.|They found employment as an electrician.|Он устроился на работу электромонтажником.|Він працевлаштувався електромонтажником.|set
+työskennellä|Missä?|Työskentelen ammattikorkeakoulussa.|I work at a university of applied sciences.|Я работаю в университете прикладных наук.|Я працюю в університеті прикладних наук.|set
+unohtaa|A-infinitiivi|Unohdin lähettää hakemuksen.|I forgot to send the application.|Я забыл отправить заявление.|Я забув надіслати заяву.|set
+vaatia|Keneltä?|Opiskelu vaatii opiskelijalta itsenäisyyttä.|Studying requires independence from the student.|Учёба требует от студента самостоятельности.|Навчання вимагає від студента самостійності.|set
+vaihtaa|Mihin?|Vaihdoin vanhan tietokoneen uuteen.|I exchanged my old computer for a new one.|Я поменял старый компьютер на новый.|Я обміняв старий комп’ютер на новий.|set
+valita|-ksi|Ryhmämme valitsi hänet puheenjohtajaksi.|Our group elected them as chairperson.|Наша группа выбрала его председателем.|Наша група обрала його головою.|set
+ajaa|Millä?|Ajan autolla töihin.|I drive to work by car.|Я езжу на работу на машине.|Я їжджу на роботу автомобілем.|set
+viihtyä|Kenen kanssa?|Viihdyn ystävieni kanssa.|I enjoy spending time with my friends.|Мне хорошо с моими друзьями.|Мені добре з моїми друзями.|set
+hypätä|Mihin?|Hyppäsin veteen.|I jumped into the water.|Я прыгнул в воду.|Я стрибнув у воду.|set
+hypätä|Mistä?|Hyppäsin laiturilta veteen.|I jumped from the pier into the water.|Я прыгнул с причала в воду.|Я стрибнув з причалу у воду.|set
+hypätä|Millä?|En ole koskaan hypännyt laskuvarjolla.||||add
+tanssia|Kenen kanssa?|Tanssin ystäväni kanssa.|I danced with my friend.|Я танцевал с другом.|Я танцював з другом.|set
+tanssia|Objekti|Tanssimme tangoa.|We dance tango.|Мы танцуем танго.|Ми танцюємо танго.|set
+kirjoittaa|Mistä?|Kirjoitan artikkelin opiskelusta.|I am writing an article about studying.|Я пишу статью об учёбе.|Я пишу статтю про навчання.|set
+kirjoittaa|Kenelle?|Kirjoitan opettajalle sähköpostin.|I am writing an email to the teacher.|Я пишу преподавателю электронное письмо.|Я пишу викладачеві електронного листа.|set
+luottaa|Mihin?|Potilaat voivat luottaa lääkäriin.||||rename:Mihin? / keneen?
+lisätä|Mihin?|Voitko lisätä minut Moodleen?||||rename:Mitä/kenet? + mihin?
+lisätä|Objekti|Voitko lisätä minut Moodleen?||||add
+arvioida tekoälyn vastauksia|Objekti|Opiskelijan pitää arvioida tekoälyn vastauksia kriittisesti.||||add
+hakea tietoa|Objekti|Haen tietoa koulutuksesta oppilaitoksen sivuilta.||||add
+hakea tietoa|Mistä?|Haen tietoa koulutuksesta oppilaitoksen sivuilta.||||add
+huolehtia tietosuojasta|Mistä?|Meidän pitää huolehtia tietosuojasta myös ryhmätyössä.||||add
+huomioida tekijänoikeudet|Objekti|Huomioin tekijänoikeudet, kun käytän kuvia esityksessä.||||add
+hyödyntää tekoälyä opinnoissa|Objekti|Hyödynnän tekoälyä opinnoissani sanaston kertaamiseen.||||add
+järjestyä|Miten?|Opiskelu järjestyy joustavasti.||||add
+käyttää tekoälyä kuvien tekemiseen|Objekti|Käytän tekoälyä kuvien tekemiseen esitystä varten.||||add
+käyttää tekoälyä kuvien tekemiseen|Mihin?|Käytän tekoälyä kuvien tekemiseen esitystä varten.||||add
+käyttää tekoälyä tiedonhakuun|Objekti|Käytän tekoälyä tiedonhakuun opintojeni aikana.||||add
+käyttää tekoälyä tiedonhakuun|Mihin?|Käytän tekoälyä tiedonhakuun opintojeni aikana.||||add
+mä oon samaa mieltä|Mistä?|Mä oon samaa mieltä tästä asiasta.|I agree about this matter (colloquial).|Я согласен по этому вопросу (разг.).|Я згоден щодо цього питання (розм.).|add
+mä oon samaa mieltä|Kenen kanssa?|Mä oon samaa mieltä sun kanssa.|I agree with you (colloquial).|Я с тобой согласен (разг.).|Я з тобою згоден (розм.).|add
+olla samaa mieltä|Mistä?|Olen samaa mieltä tästä asiasta.|I agree about this matter.|Я согласен по этому вопросу.|Я згоден щодо цього питання.|add
+olla samaa mieltä|Kenen kanssa?|Olen samaa mieltä opettajan kanssa.|I agree with the teacher.|Я согласен с преподавателем.|Я згоден з викладачем.|add
+ratketa|Miten?|Ongelma ratkesi nopeasti.||||add
+suorittaa tehtäviä|Objekti|Suoritamme tehtäviä yhdessä parin kanssa.||||add
+syöttää tietoa|Objekti|Syötän tietoa järjestelmään huolellisesti.||||add
+syöttää tietoa|Mihin?|Syötän tietoa järjestelmään huolellisesti.||||add
+toimia|Miten?|Ryhmä toimii hyvin.||||add-core
+tulkita tietoa|Objekti|Opimme tulkitsemaan tietoa kriittisesti.||||add
+valvoa tekoälyä|Objekti|Ihmisen pitää valvoa tekoälyä ja tarkistaa sen vastaukset.||||add
+vastata kysymyksiin|Mihin?|Vastaan kysymyksiin kokonaisilla lauseilla.||||add
+jakaa|Objekti|Jaamme työn kolmeen osaan.||||add
+liittää|Objekti|Liitän todistuksen hakemukseen.||||add
+motivoida|MA-infinitiivi|Opettaja motivoi meitä opiskelemaan.|The teacher motivates us to study.|Преподаватель мотивирует нас учиться.|Викладач мотивує нас навчатися.|add
+neuvotella|Kenen kanssa?|Neuvottelemme työnantajan kanssa työajoista.|We negotiate working hours with the employer.|Мы обсуждаем с работодателем рабочее время.|Ми обговорюємо з роботодавцем робочий час.|add
+puhua|Kenen kanssa?|Puhun opettajan kanssa.|I talk to the teacher.|Я разговариваю с преподавателем.|Я розмовляю з викладачем.|add
+päästä|MA-infinitiivi|Pääsin opiskelemaan talotekniikkaa.|I got into building services engineering studies.|Я поступил на обучение по инженерным системам зданий.|Я вступив на навчання з інженерних систем будівель.|add
+tarjota|Kenelle?|Opettaja tarjoaa apua opiskelijoille.||||add
+kysyä lisää|Keneltä?|Kysyn lisää opettajalta.|I ask the teacher for more information.|Я спрашиваю дополнительные сведения у преподавателя.|Я запитую додаткову інформацію у викладача.|add
+ilmoittaa|Kenelle?|Ilmoitan muutoksesta opiskelijoille.|I inform the students about the change.|Я сообщаю студентам об изменении.|Я повідомляю студентам про зміну.|add

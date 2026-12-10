@@ -15,7 +15,7 @@ assert.equal(revision.gapCoveredEntries,448);
 assert.deepEqual(revision.counts,{aukot:48,verbi:16,twoStage:16});
 assert.equal(learning.definitions.rows.length,184);
 assert.equal(new Set(learning.definitions.rows.map(r=>r.id)).size,178);
-assert.equal(learning.twoStage.length,460);
+assert.equal(learning.twoStage.length,487);
 assert.equal(learning.decemberPractice.length,64);
 assert.equal(records.filter(w=>w.topics.includes('Suomi ja perinteet')).length,95);
 assert.ok(!page.includes('Uutta: Suomi ja perinteet'));
@@ -48,7 +48,7 @@ assert.ok(!state.progress.has('ala-aste'));assert.ok(!state.progress.has('yläas
 assert.equal(JSON.parse(localStorage.getItem('suomiopas-v1')).progress.alakoulu.errors,5);
 const imported=cleanWordProgress({language:'uk',trainingSize:30,progress:{ammattikoulu:{known:true,due:true,errors:4,streak:0},ammattioppilaitos:{known:false,due:false,errors:3,streak:2}}});
 assert.equal(imported.progress.ammattioppilaitos.errors,7);assert.equal(imported.progress.ammattioppilaitos.due,true);assert.ok(!Object.hasOwn(imported.progress,'ammattikoulu'));
-assert.equal(quizAvailable('aukot',''),793);assert.equal(quizAvailable('verbi',''),474);assert.equal(quizAvailable(TWO_STAGE,''),460);assert.equal(quizAvailable(DEF_KIND,''),184);assert.equal(quizAvailable('kaannos',''),448);assert.equal(quizAvailable('rektio',''),246);
+assert.equal(quizAvailable('aukot',''),820);assert.equal(quizAvailable('verbi',''),501);assert.equal(quizAvailable(TWO_STAGE,''),487);assert.equal(quizAvailable(DEF_KIND,''),184);assert.equal(quizAvailable('kaannos',''),448);assert.equal(quizAvailable('rektio',''),464);
 assert.match(topicOptions(''),/Kaikki aiheet \\(448 sanaa\\)/);assert.match(topicOptions(''),/Korkeakoulusanasto \\(169\\)/);assert.match(topicOptions(''),/Opiskelusanat \\(71\\)/);
 screen='sanastot';filters.sanastot.topic='';renderDictionary(false);assert.doesNotMatch(main.innerHTML,/Uutta: Suomi ja perinteet/);assert.match(query('#more').innerHTML,/Näytä kaikki \\(448\\)/);
 const searchTests=[['ala-aste','alakoulu'],['yläaste','yläkoulu'],['ammattikoulu','ammattioppilaitos'],['opiskeluterveydenhuolto','opiskelijaterveydenhuolto'],['ekaa kertaa','ensimmäistä kertaa'],['Perusopetuksen luokat 1–6','alakoulu'],['higher education opens opportunities','korkea-asteen koulutus'],['базовая профессиональная квалификация','ammatillinen perustutkinto'],['vuodesta 2008 vuoteen 2011','vuodesta … vuoteen …']];
@@ -64,4 +64,4 @@ for(const lang of ['ru','en','uk'])for(const [id,kind,text,answerText,alts,expla
 storage['suomiopas-v1']=JSON.stringify({language:'ru',progress:{'ala-aste':{errors:3,known:true,due:true,streak:0},alakoulu:{errors:2,known:false,due:false,streak:2}}});
 c=context();vm.runInContext(js,c);assert.equal(JSON.parse(storage['suomiopas-v1']).progress.alakoulu.errors,5);
 c=context();vm.runInContext(js,c);assert.equal(JSON.parse(storage['suomiopas-v1']).progress.alakoulu.errors,5);
-console.log('PASS v2.1.8: all 448 canonical vocabulary IDs; four merge migrations and backup import; 184 definitions; source-topic assignment; multilingual search; '+revision.questions.length*3*2+' new gap/verb answer scenarios; complete gap coverage; obsolete shortcut removed.');
+console.log('PASS v2.1.9: all 448 canonical vocabulary IDs; four merge migrations and backup import; 184 definitions; source-topic assignment; multilingual search; '+revision.questions.length*3*2+' new gap/verb answer scenarios; complete gap coverage; obsolete shortcut removed.');
