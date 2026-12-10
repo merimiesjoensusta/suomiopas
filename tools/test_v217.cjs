@@ -8,12 +8,12 @@ const page=fs.readFileSync(path.join(root,'index.html'),'utf8');
 const lexData=page.match(/id="lexicon" type="application\/json">(.*?)<\/script>/s)[1];
 const helpData=page.match(/id="learning-help" type="application\/json">(.*?)<\/script>/s)[1];
 const records=JSON.parse(lexData), learning=JSON.parse(helpData), rows=learning.definitions.rows;
-assert.equal(records.length,449);assert.equal(new Set(records.map(w=>w.id)).size,449);
+assert.equal(records.length,448);assert.equal(new Set(records.map(w=>w.id)).size,448);
 assert.equal(rows.length,184);assert.deepEqual(learning.definitions.counts,{legacy:155,lesson:22,ai:7,total:184});
 assert.equal(records.flatMap(w=>w.definitions).length,184);
 assert.equal(new Set(rows.map(r=>r.questionId)).size,184);
 assert.equal(new Set(rows.map(r=>r.text.trim().toLowerCase())).size,184);
-assert.equal(learning.release.version,'2.1.7');assert.ok(fs.readFileSync(path.join(root,'sw.js'),'utf8').includes('v2.1.7-20261210'));
+assert.equal(learning.release.version,'2.1.8');assert.ok(fs.readFileSync(path.join(root,'sw.js'),'utf8').includes('v2.1.8-20261210'));
 const source=fs.readFileSync(path.join(__dirname,'definitions_1012.tsv'),'utf8').trimEnd().split('\n').map(l=>l.split('|'));
 for(const line of source){
  const [id,term,aliases,original,ru,en,uk,dru,den,duk,example,eru,een,euk,...hints]=line;
@@ -38,8 +38,8 @@ element('#lexicon').textContent=lexData;element('#learning-help').textContent=he
 const context=vm.createContext({document:{querySelector:element,querySelectorAll:()=>[],documentElement:{dataset:{}}},navigator:{},location:{hash:'',protocol:'file:'},window:{addEventListener(){}},matchMedia:()=>({matches:false}),setInterval:()=>{},localStorage:{getItem:k=>storage[k]??null,setItem:(k,v)=>{storage[k]=v},removeItem:k=>delete storage[k]},assert});
 vm.runInContext(page.match(/<script>([\s\S]*?)<\/script>/)[1],context);
 vm.runInContext(`
-assert.equal(quizAvailable(DEF_KIND,''),184);assert.equal(quizAvailable('aukot',''),745);assert.equal(quizAvailable('verbi',''),458);assert.equal(quizAvailable(TWO_STAGE,''),444);
-assert.equal(quizAvailable('kaannos',''),449);assert.equal(quizAvailable('rektio',''),246);
+assert.equal(quizAvailable(DEF_KIND,''),184);assert.equal(quizAvailable('aukot',''),793);assert.equal(quizAvailable('verbi',''),474);assert.equal(quizAvailable(TWO_STAGE,''),460);
+assert.equal(quizAvailable('kaannos',''),448);assert.equal(quizAvailable('rektio',''),246);
 assert.ok(!topics.some(t=>t.includes('10.12')));assert.ok(topics.includes('Korkeakouluopinnot'));assert.match(topicOptions(''),/Korkeakoulusanasto/);
 assert.equal(definitionPool('Tekoäly').filter(r=>r.origin==='ai').length,7);
 screen='harjoitukset';quiz=null;renderQuiz();assert.match(main.innerHTML,/Yhdistä selitys ja sana/);assert.match(main.innerHTML,/Selitys → sana \\(8 vaihtoehtoa\\)/);assert.match(main.innerHTML,/Sana → selitys \\(4 vaihtoehtoa\\)/);
@@ -81,4 +81,4 @@ assert.ok(definitionPool('',true).every(r=>r.id===first.id));definitionDirection
 for(const r of definitionRows){const w=byId.get(r.id);assert.ok(definitionDetails(w).includes(esc(r.original)));assert.ok(definitionDetails(w).includes(esc(r.originalTranslations.ru)));assert.ok(definitionCardDetails(w).includes(esc(r.original)));}
 var totalScenarios=total;
 `,context);
-console.log('PASS v2.1.7: 184 source definitions, 22 lesson terms, 7 AI definitions; '+vm.runInContext('totalScenarios',context)+' question/answer scenarios, 8/4 choices, 3 languages, sizes, topics, priority distractors, duplicate safeguards, review and cards.');
+console.log('PASS v2.1.8: 184 source definitions, 22 lesson terms, 7 AI definitions; '+vm.runInContext('totalScenarios',context)+' question/answer scenarios, 8/4 choices, 3 languages, sizes, topics, priority distractors, duplicate safeguards, review and cards.');

@@ -9,9 +9,9 @@ const lexData=page.match(/id="lexicon" type="application\/json">(.*?)<\/script>/
 const helpData=page.match(/id="learning-help" type="application\/json">(.*?)<\/script>/s)[1];
 const records=JSON.parse(lexData), learning=JSON.parse(helpData);
 const source=JSON.parse(fs.readFileSync(path.join(__dirname,'verbirektiot-2026-12-09.json'),'utf8'));
-assert.equal(records.length,449); assert.equal(learning.twoStage.length,444); assert.equal(learning.decemberPractice.length,64);
-assert.equal(learning.release.version,'2.1.7');
-assert.ok(fs.readFileSync(path.join(root,'sw.js'),'utf8').includes('v2.1.7-20261210'));
+assert.equal(records.length,448); assert.equal(learning.twoStage.length,460); assert.equal(learning.decemberPractice.length,64);
+assert.equal(learning.release.version,'2.1.8');
+assert.ok(fs.readFileSync(path.join(root,'sw.js'),'utf8').includes('v2.1.8-20261210'));
 const groups=new Map(source.source_groups.map(g=>[g.group,g.lemmas]));
 const sourceRows=learning.twoStage.filter(q=>q.questionId.startsWith('oppimateriaali-2026-12-09-'));
 assert.equal(sourceRows.length,32);
@@ -31,9 +31,9 @@ element('#lexicon').textContent=lexData;element('#learning-help').textContent=he
 const context=vm.createContext({document:{querySelector:element,querySelectorAll:()=>[],documentElement:{dataset:{}}},navigator:{},location:{hash:'',protocol:'file:'},window:{addEventListener(){}},matchMedia:()=>({matches:false}),setInterval:()=>{},localStorage:{getItem:k=>storage[k]??null,setItem:(k,v)=>{storage[k]=v},removeItem:k=>delete storage[k]},assert});
 vm.runInContext(page.match(/<script>([\s\S]*?)<\/script>/)[1],context);
 vm.runInContext(`
-assert.equal(quizAvailable('aukot',''),745);
-assert.equal(quizAvailable('verbi',''),458);
-assert.equal(quizAvailable('verbi_muoto',''),444);
+assert.equal(quizAvailable('aukot',''),793);
+assert.equal(quizAvailable('verbi',''),474);
+assert.equal(quizAvailable('verbi_muoto',''),460);
 assert.ok(!Object.hasOwn(kinds,'verbi_muoto_0912'));
 assert.ok(!topics.includes('Oppitunti 9.12.2026'));
 assert.ok(topics.includes('Opiskelusanat'));
@@ -51,7 +51,7 @@ for(const k of ['aukot','verbi']){
  assert.equal(quizAvailable(k,'Opiskelusanat'),rows.length);
 }
 quiz=null;renderQuiz();assert.doesNotMatch(main.innerHTML,/verbi_muoto_0912|Oppitunnin tehtävät 9\.12/);
-assert.equal(quizAvailable('kaannos',''),449);
+assert.equal(quizAvailable('kaannos',''),448);
 assert.equal(quizAvailable('rektio',''),246);
 state.language='ru';screen='harjoitukset';
 for(const n of [10,20,30]){
@@ -95,9 +95,9 @@ for(const lang of ['en','ru','uk']){
 // Check the card cycle; initial deck contains each ID once and the next cycle
 // is regenerated, without immediately repeating the last card.
 cards={topic:'',mode:'kaikki',direction:'fi',onlyMistakes:false,index:0,flipped:false,deck:[]};buildDeck();
-assert.equal(new Set(cards.deck.map(c=>c.item.id)).size,449);
+assert.equal(new Set(cards.deck.map(c=>c.item.id)).size,448);
 const deck=cards.deck;cards.index=deck.length-1;const last=deck[cards.index].item.id;
 const listeners=main.events.click;for(const listener of listeners)listener({target:{closest:()=>({dataset:{action:'next-card'}})}});
 assert.notEqual(cards.deck,deck);assert.equal(cards.index,0);assert.notEqual(cards.deck[0].item.id,last);
 `,context);
-console.log('PASS v2.1.7 regression: counts, 32 original groups in Opiskelusanat, form cue only on stage two, all 444 two-stage questions in 3 languages, error recorded once, 10/20/30, card reshuffle, cache version.');
+console.log('PASS v2.1.8 regression: counts, 32 original groups in Opiskelusanat, form cue only on stage two, all 460 two-stage questions in 3 languages, error recorded once, 10/20/30, card reshuffle, cache version.');

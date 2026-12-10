@@ -194,6 +194,8 @@ def build():
     upgrade(ROOT)
     from upgrade_v217 import upgrade as upgrade_definitions
     upgrade_definitions(ROOT)
+    from upgrade_v218 import upgrade as upgrade_audit
+    upgrade_audit(ROOT)
 
 
 if __name__ == '__main__':

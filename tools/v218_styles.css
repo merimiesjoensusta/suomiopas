@@ -1,0 +1,7 @@
+/* Keep the selected topic and its count legible on a phone. */
+.dictionary-filters select[data-filter="topic"]{flex:1 1 14rem}
+.dictionary-filters select[data-filter="sort"]{flex:0 1 7rem}
+@media(max-width:739px){
+ .dictionary-filters select[data-filter="topic"]{flex:1 1 100%;width:100%}
+ .dictionary-filters select[data-filter="sort"]{flex:0 0 7rem}
+}
