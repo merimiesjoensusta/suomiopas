@@ -121,3 +121,21 @@ node tools/test.cjs
 - [Kotus: выбор падежа объекта](https://kielitoimistonohjepankki.fi/ohje/objekti-han-luki-kirjaa-kirjan-milloin-partitiivi-milloin-ei/)
 - [Uusi kielemme: partitiivi monikko](https://uusikielemme.fi/finnish-grammar/finnish-cases/grammatical-cases/the-partitive-plural-monikon-partitiivi)
 - [Uusi kielemme: genetiivi monikko](https://uusikielemme.fi/finnish-grammar/finnish-cases/grammatical-cases/the-genitive-plural-monikon-genetiivi)
+
+## Выпуск v2.1.7 · 10.12.2026
+
+- 449 словарных записей (443 предыдущих + 6 новых). 16 из 22 понятий урока дополняют прежние карточки; для `esiopetus` и `lisensiaatin tutkinto` используются прежние id `esikoulu` и `lisensiaatti` с уточнёнными отображаемыми названиями. Синонимы и сокращения доступны в карточках и поиске; идентификаторы прогресса не удалялись.
+- 184 определения для 178 слов: 155 из v2.1.6, 22 из урока Suomalainen koulutusjärjestelmä, 7 из оригинального упражнения Tekoälysanastoa. Переводы на русский, английский и украинский. Оригинальные определения остаются в словаре; отдельные формулировки тестов уточнены там, где исходник неоднозначен или раскрывает ответ. Три ранее обрезанных заголовка определений привязаны к существующим полным терминам monimuoto-opiskelu, opinto-ohjaaja и vaihto-opinnot.
+- В Harjoitukset — один новый режим Yhdistä selitys ja sana с выбором направления: Selitys → sana (8 вариантов) / Sana → selitys (4 варианта). Настройки 10/20/30, перемешивание, темы, объяснение, перевод по запросу и общая статистика Kertaus. В Kertaus можно выбрать Kertaa selitykset.
+- Сохранён внутренний ключ категории Korkeakouluopinnot, в меню отображается Korkeakoulusanasto. Отдельных категорий по датам нет. 745 заданий с пропусками, 458 заданий на выбор глагола и 444 двухэтапных задания остались без изменения.
+- Источник 22 определений: Mariia Baliasina (2021), *Suomen koulutusjärjestelmä maahanmuuttajien silmin*, задание от 10.12.2026 (транскрипция, предоставленная пользователем). Источник 7 определений: Tekoälysanastoa.docx, Yhdistä sana ja selitys. Примеры, переводы, пояснения и уточнения тестов подготовлены для приложения.
+
+### Воспроизводимая сборка v2.1.7
+
+```sh
+python3 tools/build.py
+node tools/test.cjs
+node tools/test_v217.cjs
+```
+
+Файлы `tools/definitions_1012.tsv`, `tools/definitions_ai.tsv`, `tools/definitions_legacy_translations.tsv` содержат материал; `tools/definitions_legacy.sha256` защищает соответствие переводов исходным определениям; `tools/definitions_legacy_quiz.tsv` хранит отдельные уточнения формулировок. `tools/upgrade_v217.py` объединяет данные, а `tools/v217_runtime.js` и `tools/v217_styles.css` реализуют новый режим поверх существующей логики. Сборка не пишет в GitHub. Все старые тесты и 2208 сценариев нового режима прошли. Мобильное отображение проверено в Chromium с локальной HTML-разметкой, имитацией localStorage и размерами 360×640 и 430×932; проверка физического iPhone/Safari и live-обновления service worker остаётся после публикации. При ручном обновлении загружайте архив changed-files, сохраняя относительные пути. Если текущая версия старше v2.1.6, используйте полный архив.

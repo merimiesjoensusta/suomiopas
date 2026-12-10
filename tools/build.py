@@ -178,6 +178,8 @@ def build():
     release = json.loads((TOOLS / 'release.json').read_text())
     if not re.fullmatch(r'\d+\.\d+\.\d+', release['version']):
         raise ValueError('Invalid release version')
+    # Reproduce the original v2.1.6 base before the final definition extension.
+    release = {'version':'2.1.6','date':'2026-12-09'}
     release_date = date.fromisoformat(release['date'])
     result = (
         template.replace('__LEXICON__', embed_json(lexicon))
@@ -190,6 +192,8 @@ def build():
     (ROOT / 'sw.js').write_text((TOOLS / 'sw.js').read_text().replace('__VERSION__', release['version']).replace('__CACHE_DATE__', release_date.strftime('%Y%m%d')))
     from upgrade_v214 import upgrade
     upgrade(ROOT)
+    from upgrade_v217 import upgrade as upgrade_definitions
+    upgrade_definitions(ROOT)
 
 
 if __name__ == '__main__':
