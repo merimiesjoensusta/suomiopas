@@ -64,4 +64,4 @@ for(const lang of ['ru','en','uk'])for(const [id,kind,text,answerText,alts,expla
 storage['suomiopas-v1']=JSON.stringify({language:'ru',progress:{'ala-aste':{errors:3,known:true,due:true,streak:0},alakoulu:{errors:2,known:false,due:false,streak:2}}});
 c=context();vm.runInContext(js,c);assert.equal(JSON.parse(storage['suomiopas-v1']).progress.alakoulu.errors,5);
 c=context();vm.runInContext(js,c);assert.equal(JSON.parse(storage['suomiopas-v1']).progress.alakoulu.errors,5);
-console.log('PASS v2.1.9: all 448 canonical vocabulary IDs; four merge migrations and backup import; 184 definitions; source-topic assignment; multilingual search; '+revision.questions.length*3*2+' new gap/verb answer scenarios; complete gap coverage; obsolete shortcut removed.');
+console.log('PASS v2.1.10: all 448 canonical vocabulary IDs; four merge migrations and backup import; 184 definitions; source-topic assignment; multilingual search; '+revision.questions.length*3*2+' new gap/verb answer scenarios; complete gap coverage; obsolete shortcut removed.');

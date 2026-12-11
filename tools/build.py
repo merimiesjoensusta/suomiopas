@@ -198,6 +198,8 @@ def build():
     upgrade_audit(ROOT)
     from upgrade_v219 import upgrade as upgrade_rections
     upgrade_rections(ROOT)
+    from upgrade_v2110 import upgrade as upgrade_focus
+    upgrade_focus(ROOT)
 
 
 if __name__ == '__main__':

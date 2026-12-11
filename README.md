@@ -167,3 +167,13 @@ node tools/test_v218.cjs
 ```
 
 Слой `tools/upgrade_v218.py` после воспроизводимой сборки v2.1.7 отвечает за проверенные объединения, дополнительные задания и корректировки источников. `tools/v218_runtime.js` и `tools/v218_styles.css` реализуют миграцию прогресса, поиск и мобильное отображение. `tools/test_v218.cjs` проверяет полное покрытие, отсутствие конфликтов синонимов, миграцию и импорт старой статистики, тематические фильтры, поиск и 384 сценария новых заданий. Старые тесты адаптированы к новому числу слов и объединённым ID без исключения прежних вопросов. Все тесты прошли. Мобильное отображение проверено в Chromium с HTML, загруженным в тестовую страницу, и имитацией localStorage на 360×640 и 430×932; живой Safari/iPhone, загрузка с GitHub Pages и обновление service worker на физическом устройстве пока не проверены. Публикация выполняется вручную.
+
+## v2.1.10 · 11.12.2026
+
+- Nominien taivutus: uusi harjoitustapa **Genetiivi, partitiivi ja monikko (8 vaihtoehtoa)**.
+- 172 tehtävää 35 tarkistetusta sanasta: yksikön genetiivi ja partitiivi (35 + 35), monikon nominatiivi, genetiivi ja partitiivi (34 + 34 + 34). Erisnimelle Moodle vain yksikkö.
+- Valitse kaikki muodot, vain monikko tai yksittäinen sijamuoto; 10/20/30 tehtävää ja mukautuva/virheiden kertaus säilyvät.
+- Kahdeksan erillistä vaihtoehtoa samasta sanasta; hyväksytyt rinnakkaismuodot eivät ole virheellisiä vaihtoehtoja.
+- Vinkki antaa yleisen sanatyypin ja sijamuodon säännön suomeksi ja valitulla käännöskielellä. Vastauksen jälkeen näytetään vartalo, pääte ja astevaihtelu tarvittaessa sekä kaikki hyväksytyt muodot.
+- Vanhat tehtävät, tehtävätunnukset ja paikallinen edistyminen säilyvät.
+- Testit: `node tools/test_v2110.cjs` (1032 vastaustilannetta), `python tools/test_mobile_v2110.py` (Chromium, 360 × 640 ja 430 × 932).

@@ -13,7 +13,7 @@ assert.equal(rows.length,184);assert.deepEqual(learning.definitions.counts,{lega
 assert.equal(records.flatMap(w=>w.definitions).length,184);
 assert.equal(new Set(rows.map(r=>r.questionId)).size,184);
 assert.equal(new Set(rows.map(r=>r.text.trim().toLowerCase())).size,184);
-assert.equal(learning.release.version,'2.1.9');assert.ok(fs.readFileSync(path.join(root,'sw.js'),'utf8').includes('v2.1.9-20261210'));
+assert.equal(learning.release.version,'2.1.10');assert.ok(fs.readFileSync(path.join(root,'sw.js'),'utf8').includes('v2.1.10-20261211'));
 const source=fs.readFileSync(path.join(__dirname,'definitions_1012.tsv'),'utf8').trimEnd().split('\n').map(l=>l.split('|'));
 for(const line of source){
  const [id,term,aliases,original,ru,en,uk,dru,den,duk,example,eru,een,euk,...hints]=line;
@@ -81,4 +81,4 @@ assert.ok(definitionPool('',true).every(r=>r.id===first.id));definitionDirection
 for(const r of definitionRows){const w=byId.get(r.id);assert.ok(definitionDetails(w).includes(esc(r.original)));assert.ok(definitionDetails(w).includes(esc(r.originalTranslations.ru)));assert.ok(definitionCardDetails(w).includes(esc(r.original)));}
 var totalScenarios=total;
 `,context);
-console.log('PASS v2.1.9: 184 source definitions, 22 lesson terms, 7 AI definitions; '+vm.runInContext('totalScenarios',context)+' question/answer scenarios, 8/4 choices, 3 languages, sizes, topics, priority distractors, duplicate safeguards, review and cards.');
+console.log('PASS v2.1.10: 184 source definitions, 22 lesson terms, 7 AI definitions; '+vm.runInContext('totalScenarios',context)+' question/answer scenarios, 8/4 choices, 3 languages, sizes, topics, priority distractors, duplicate safeguards, review and cards.');

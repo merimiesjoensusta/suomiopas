@@ -249,7 +249,7 @@ assert.equal(new Set(records.map(w=>w.id.normalize('NFC').toLocaleLowerCase('fi'
 assert.ok(learning.culture.added.every(id=>allSourceIds.has(id)));
 const release=JSON.parse(fs.readFileSync(path.join(__dirname,'release.json'),'utf8'));
 assert.deepEqual(learning.release,release);
-assert.match(page,/class="app-version"[^>]*>v2\.1\.9 · 10\.12\.2026<\/small>/);
+assert.match(page,/class="app-version"[^>]*>v2\.1\.10 · 11\.12\.2026<\/small>/);
 assert.ok(fs.readFileSync(path.join(root,'sw.js'),'utf8').includes(':v'+release.version+'-'+release.date.replaceAll('-','')));
 assert.doesNotMatch(page,/__VERSION__|__RELEASE_DATE__|__LEXICON__|__APP__/);
 

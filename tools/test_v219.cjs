@@ -1,4 +1,4 @@
-/* v2.1.9: rection audit, cross-module integrity and multilingual answer handling. */
+/* v2.1.10: rection audit, cross-module integrity and multilingual answer handling. */
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const vm=require('node:vm');
@@ -10,7 +10,7 @@ const helpData=page.match(/id="learning-help" type="application\/json">(.*?)<\/s
 const records=JSON.parse(lexData), learning=JSON.parse(helpData),audit=learning.rectionAudit;
 const norm=s=>s.normalize('NFC').trim().toLowerCase();
 const lang=['ru','en','uk'];
-assert.equal(learning.release.version,'2.1.9');
+assert.equal(learning.release.version,'2.1.10');
 assert.equal(records.length,448);assert.equal(audit.wordCount,160);assert.equal(audit.rowCount,220);assert.equal(audit.coreWordCount,46);assert.equal(audit.coreRowCount,50);
 assert.equal(audit.questions.length,218);assert.equal(audit.reusedQuestions.length,2);assert.equal(audit.exampleQuestions.length,54);assert.equal(learning.twoStage.length,487);assert.equal(learning.definitions.rows.length,184);
 assert.deepEqual(audit.typeCounts,{complement:108,object:88,modifier:24});
@@ -83,4 +83,4 @@ assert.ok(examRecords.every(q=>q.lexemeIds.every(id=>byId.has(id))&&q.translatio
 for(const topic of examTopics.keys()){examStart('practice',topic);assert.ok(examRun.questions.length);assert.equal(examRun.questions.length,Math.min(state.trainingSize,examPracticeAvailable(topic)));}examStart('exam');assert.equal(examRun.questions.length,25);
 var finalAudit={scenarioCount,nominalWords:nominalWords.length,grammarQuestions:grammarBank.length,grammarModes:Object.fromEntries(Object.keys(grammarModes).map(m=>[m,grammarBank.filter(q=>q.mode===m).length])),examRecords:examRecords.length,examTopics:examTopics.length,examTest:examRun.questions.length,topicCount:topics.length};
 `,context);
-console.log('PASS v2.1.9: '+JSON.stringify(vm.runInContext('finalAudit',context)));
+console.log('PASS v2.1.10: '+JSON.stringify(vm.runInContext('finalAudit',context)));
